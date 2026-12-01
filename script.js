@@ -60,7 +60,7 @@ const flowVideos = [...document.querySelectorAll('.flow-video')];
 const startedVideos = new WeakSet();
 
 function startFlowVideo(video) {
-  if (reducedMotion.matches || document.hidden || startedVideos.has(video)) return;
+  if (!video.isConnected || reducedMotion.matches || document.hidden || startedVideos.has(video)) return;
   video.defaultMuted = true;
   video.muted = true;
   video.loop = true;
@@ -105,3 +105,32 @@ function retryFlowPlayback() {
 }
 document.addEventListener('pointerdown', retryFlowPlayback, { once: true, passive: true });
 document.addEventListener('keydown', retryFlowPlayback, { once: true });
+
+// Prefer the looping GIF assets once they are available, retaining MP4 as a fallback.
+function loadFlowGifs() {
+  if (reducedMotion.matches) return;
+  document.querySelectorAll('.flow-media[data-gif]').forEach((media) => {
+    const video = media.querySelector('video');
+    if (!video || media.dataset.gifRequested) return;
+    media.dataset.gifRequested = 'true';
+    const image = new Image();
+    image.className = 'flow-gif';
+    image.alt = video.getAttribute('aria-label') || 'Animated wind field';
+    image.decoding = 'async';
+    image.addEventListener('load', () => {
+      const picture = document.createElement('picture');
+      const still = document.createElement('source');
+      still.media = '(prefers-reduced-motion: reduce)';
+      still.srcset = video.poster;
+      picture.append(still, image);
+      video.pause();
+      media.replaceChildren(picture);
+    }, { once: true });
+    // Keep the existing playable video if the GIF has not been uploaded yet.
+    image.src = media.dataset.gif;
+  });
+}
+loadFlowGifs();
+if (reducedMotion.addEventListener) {
+  reducedMotion.addEventListener('change', loadFlowGifs);
+}
