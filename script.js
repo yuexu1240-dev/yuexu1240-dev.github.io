@@ -54,12 +54,54 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', updateNavigation);
 updateNavigation();
 
-// Respect visitors who prefer reduced motion while keeping playback controls available.
+// Start muted, looping flow animations; retain native playback controls.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const flowVideos = [...document.querySelectorAll('.flow-video')];
+const startedVideos = new WeakSet();
+
+function startFlowVideo(video) {
+  if (reducedMotion.matches || document.hidden || startedVideos.has(video)) return;
+  video.defaultMuted = true;
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.autoplay = true;
+  const playback = video.play();
+  if (playback) playback.catch(() => {
+    // Browser autoplay policy may require a user gesture; native controls remain available.
+  });
+}
+
+flowVideos.forEach((video) => {
+  video.addEventListener('playing', () => startedVideos.add(video));
+  video.addEventListener('canplay', () => startFlowVideo(video), { once: true });
+});
+
 function applyFlowMotionPreference() {
-  document.querySelectorAll('.flow-video').forEach((video) => {
+  flowVideos.forEach((video) => {
+    video.autoplay = !reducedMotion.matches;
     if (reducedMotion.matches) video.pause();
+    else startFlowVideo(video);
   });
 }
 applyFlowMotionPreference();
-if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', applyFlowMotionPreference);
+if (reducedMotion.addEventListener) {
+  reducedMotion.addEventListener('change', applyFlowMotionPreference);
+}
+
+if ('IntersectionObserver' in window) {
+  const flowObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) startFlowVideo(entry.target);
+    });
+  });
+  flowVideos.forEach((video) => flowObserver.observe(video));
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) flowVideos.forEach(startFlowVideo);
+});
+function retryFlowPlayback() {
+  flowVideos.forEach(startFlowVideo);
+}
+document.addEventListener('pointerdown', retryFlowPlayback, { once: true, passive: true });
+document.addEventListener('keydown', retryFlowPlayback, { once: true });
