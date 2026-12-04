@@ -29,7 +29,7 @@
     /* Architectural silhouettes and illustrative wind animation. */
     .hero .urban-banner {
       grid-column:1 / -1; position:relative; overflow:hidden; isolation:isolate;
-      min-width:0; min-height:300px; margin:0; border-radius:17px;
+      min-width:0; min-height:254px; margin:0; border-radius:17px;
       background:#eaf2f9; border:1px solid #d8e5ef;
     }
     .hero:has(.urban-banner) { row-gap:28px; padding-top:28px; }
@@ -50,9 +50,9 @@
     .urban-banner.wind-ready .wind-fallback { opacity:.09; }
     @media(max-width:760px) {
       .hero:has(.urban-banner) { padding-top:20px; row-gap:22px; }
-      .hero .urban-banner { min-height:330px; }
+      .hero .urban-banner { min-height:292px; }
       .urban-banner .urban-caption { width:100%; padding:15px 17px 0; background:linear-gradient(180deg,#eaf2f9 0%,rgba(234,242,249,.9) 66%,transparent 100%); }
-      .urban-banner .urban-art,.urban-banner .urban-wind-canvas { top:auto; height:220px; }
+      .urban-banner .urban-art,.urban-banner .urban-wind-canvas { top:auto; height:184px; }
       .urban-banner .urban-motto { font-size:1.55rem; }
       .urban-banner .urban-kicker { margin-bottom:6px; }
       .urban-banner .urban-subtitle { margin-top:7px; }
@@ -79,15 +79,35 @@
       <section id="about" class="about-section" aria-labelledby="about-heading">
         <div class="hero">
           <figure class="urban-banner" tabindex="0" aria-label="Architectural city silhouettes with continuously animated illustrative wind. Press Space to pause or resume.">
-            <svg class="urban-art" viewBox="0 0 1000 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <svg class="urban-art" viewBox="0 0 1000 254" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="cover-sky-blend"><stop stop-color="#eaf2f9"/><stop offset=".57" stop-color="#eaf2f9"/><stop offset=".72" stop-color="#6ca3c8"/><stop offset="1" stop-color="#6ca3c8"/></linearGradient>
-                <linearGradient id="cover-edge-fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".065" stop-color="white"/><stop offset="1" stop-color="white"/></linearGradient>
-                <mask id="cover-edge-mask"><rect x="585.185185" y="0" width="414.814815" height="300" fill="url(#cover-edge-fade)"/></mask>
+                <linearGradient id="city-cover-gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#f9b330"/><stop offset="1" stop-color="#f9ce3f"/></linearGradient>
+                <path id="city-back-shape" d="M0 207V173H27V159H50V181H81V147H106V164H132V129H158V111H186V160H220V139H245V95H269V84H300V151H335V123H365V133H390V169H421V95H443V75H465V95H477V159H502V123H531V113H553V149H571V74H594V51H615V149H643V111H667V102H693V167H714V83Q714 58 732 48Q750 58 750 83V153H778V92H803V79H819V153H839V68L855 49L865 26L875 49L891 68V146H918V103H943V115H965V148H1000V207Z"/>
+                <path id="city-front-shape" d="M0 207V188H36V169H69V185H104V156H136V184H172V147H192V133H219V147H231V183H266V158H300V175H337V141H369V130H389V140H405V186H441V156H468V118H498V156H513V181H543V151H568V130H596V151H613V178H640V133H667V121H688V132H706V173H728V151H759V136H782V150H799V181H826V145H854V138H879V151H896V182H924V158H957V147H978V159H1000V207Z"/>
+                <clipPath id="city-water-clip"><rect x="0" y="207" width="1000" height="47"/></clipPath>
+                <linearGradient id="city-reflect-fade" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="white" stop-opacity=".91"/><stop offset="1" stop-color="white" stop-opacity=".34"/></linearGradient>
+                <mask id="city-reflect-mask" maskUnits="userSpaceOnUse" x="0" y="207" width="1000" height="47"><rect x="0" y="207" width="1000" height="47" fill="url(#city-reflect-fade)"/></mask>
               </defs>
-              <rect width="1000" height="300" fill="url(#cover-sky-blend)"/>
-              <!-- User-provided reference artwork, compressed for the web, original proportions preserved. -->
-              <image href="data:image/webp;base64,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" x="585.185185" y="0" width="414.814815" height="300" preserveAspectRatio="xMidYMid meet" mask="url(#cover-edge-mask)"/>
+              <rect width="1000" height="254" fill="#eaf2f9"/>
+              <use href="#city-back-shape" fill="#363643" opacity=".25" transform="translate(3 3)"/>
+              <use href="#city-back-shape" fill="#6b6975"/>
+              <use href="#city-front-shape" fill="#936018" opacity=".24" transform="translate(3 2)"/>
+              <use href="#city-front-shape" fill="url(#city-cover-gold)"/>
+              <g fill="none" stroke="#f6ead6" stroke-width=".8" opacity=".18">
+                <path d="M865 51V207M855 69L854 207M875 69L878 207M839 68H891M839 104H891M839 139H891"/>
+                <path d="M722 76V207M741 76V207M714 100H750M714 126H750"/>
+                <path d="M648 144V204M677 142V204M640 162H706M640 185H706"/>
+                <path d="M480 130V204M490 130V204M468 148H498M468 174H498"/>
+                <path d="M837 156V204M865 156V204M826 174H896"/>
+              </g>
+              <rect y="207" width="1000" height="47" fill="#dce9f3"/>
+              <g clip-path="url(#city-water-clip)" mask="url(#city-reflect-mask)">
+                <g transform="translate(0 414) scale(1 -1)">
+                  <use href="#city-back-shape" fill="#626166"/>
+                  <use href="#city-front-shape" fill="#fa9a29"/>
+                </g>
+              </g>
+              <path d="M0 207H1000" stroke="#f5f9fc" stroke-width="1.2"/>
               <g class="wind-fallback" stroke="#769bb9" fill="none" stroke-width=".7"><path class="wind-track" d="M-100 32C130 10 252 58 423 34S630 5 788 33S953 50 1100 21"/><path class="wind-track" d="M-100 49C145 25 240 73 421 51S630 21 785 49S961 67 1100 40"/><path class="wind-track" d="M-100 68C160 42 262 94 433 70S638 42 789 68S948 86 1100 56"/><path class="wind-track" d="M-100 90C158 67 276 115 448 91S650 67 805 90S964 111 1100 78"/><path class="wind-track" d="M-100 117C148 85 282 145 447 118S654 97 803 117S968 136 1100 106"/><path class="wind-track" d="M-100 143C147 117 291 170 455 145S665 125 813 148S976 165 1100 139"/><path class="wind-track" d="M-100 174C147 148 289 201 452 174S657 156 816 177S976 192 1100 165"/></g>
             </svg>
             <canvas class="urban-wind-canvas" aria-hidden="true"></canvas>
@@ -330,8 +350,8 @@
         if(!width||!height) return;
         dpr=Math.min(window.devicePixelRatio||1,2);
         canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
-        scale=Math.max(width/1000,height/300);
-        offsetX=width-1000*scale; offsetY=height-300*scale;
+        scale=Math.max(width/1000,height/254);
+        offsetX=width-1000*scale; offsetY=height-254*scale;
         draw(0);
       }
       function draw(dt) {
