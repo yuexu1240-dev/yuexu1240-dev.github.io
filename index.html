@@ -284,6 +284,48 @@
       }));
       let width=0,height=0,scale=1,offsetX=0,offsetY=0,dpr=1,frame=0,last=0;
       let paused=reduced.matches;
+      // Pointer-local flow deformation, in canvas CSS pixel coordinates.
+      const pointerFlow={x:0,y:0,targetX:0,targetY:0,strength:0,targetStrength:0,dx:0,dy:0};
+      function movePointer(event) {
+        if(event.pointerType==='touch' && event.type!=='pointerdown' && !event.buttons) return;
+        const r=canvas.getBoundingClientRect();
+        if(!r.width||!r.height)return;
+        const x=event.clientX-r.left,y=event.clientY-r.top;
+        if(x<0||x>r.width||y<0||y>r.height){pointerFlow.targetStrength=0;return;}
+        if(pointerFlow.targetStrength===0&&pointerFlow.strength<.05){
+          pointerFlow.x=x;pointerFlow.y=y;pointerFlow.dx=0;pointerFlow.dy=0;
+        }
+        pointerFlow.dx=Math.max(-22,Math.min(22,x-pointerFlow.targetX));
+        pointerFlow.dy=Math.max(-22,Math.min(22,y-pointerFlow.targetY));
+        pointerFlow.targetX=x;pointerFlow.targetY=y;pointerFlow.targetStrength=1;
+      }
+      function releasePointer(){pointerFlow.targetStrength=0;}
+      function updatePointer(dt){
+        const a=1-Math.exp(-dt*13);
+        pointerFlow.x+=(pointerFlow.targetX-pointerFlow.x)*a;
+        pointerFlow.y+=(pointerFlow.targetY-pointerFlow.y)*a;
+        pointerFlow.strength+=(pointerFlow.targetStrength-pointerFlow.strength)*a;
+        pointerFlow.dx*=Math.exp(-dt*7);
+        pointerFlow.dy*=Math.exp(-dt*7);
+      }
+      function bend(v,offset){
+        const x=v.x*scale+offsetX,y=(v.y+offset)*scale+offsetY;
+        if(pointerFlow.strength<.002)return {x:v.x,y:v.y+offset};
+        const dx=x-pointerFlow.x,dy=y-pointerFlow.y;
+        const r=Math.min(96,Math.max(58,width*.13));
+        const distance=Math.hypot(dx,dy);
+        if(distance>r*2.5)return {x:v.x,y:v.y+offset};
+        const envelope=Math.exp(-(dx*dx+dy*dy)/(r*r*.76));
+        // Smoothly split neighboring streamlines around the pointer;
+        // a decaying wake adds a small response to pointer motion.
+        const split=Math.tanh(dy/8);
+        const lift=split*r*.53*envelope;
+        const swirl=(dx/r)*r*.15*envelope;
+        const driftX=pointerFlow.dx*.6*envelope;
+        const driftY=pointerFlow.dy*.85*envelope;
+        const k=pointerFlow.strength/scale;
+        return {x:v.x+k*(driftX-dy/r*r*.10*envelope),y:v.y+offset+k*(lift+swirl+driftY)};
+      }
       function point(track, t) {
         const q=Math.max(0,Math.min(400,t*400));
         const j=Math.min(399,Math.floor(q)),v=q-j;
@@ -306,21 +348,23 @@
         ctx.clearRect(0,0,width,height);
         ctx.translate(offsetX,offsetY); ctx.scale(scale,scale);
         ctx.lineCap='round'; ctx.lineJoin='round';
+        updatePointer(dt);
         for(const p of particles) {
           p.progress=(p.progress+dt*p.speed/p.track.length)%1;
           const end=p.progress,start=Math.max(0,end-p.tail/p.track.length);
-          const head=point(p.track,end),tail=point(p.track,start);
+          const rawHead=point(p.track,end);
+          const head=bend(rawHead,p.offset),tail=bend(point(p.track,start),p.offset);
           if(head.x< -50||head.x>1050) continue;
-          const color=head.y>108?'242,250,255':'38,111,165';
-          const grad=ctx.createLinearGradient(tail.x,tail.y+p.offset,head.x,head.y+p.offset);
+          const color=rawHead.y>108?'242,250,255':'38,111,165';
+          const grad=ctx.createLinearGradient(tail.x,tail.y,head.x,head.y);
           grad.addColorStop(0,'rgba('+color+',0)');
           grad.addColorStop(1,'rgba('+color+','+p.alpha+')');
-          ctx.strokeStyle=grad; ctx.lineWidth=1.25;
+          ctx.strokeStyle=grad; ctx.lineWidth=1.45;
           ctx.beginPath();
-          for(let j=0;j<=6;j++){
-            const v=point(p.track,start+(end-start)*j/6);
-            if(j===0)ctx.moveTo(v.x,v.y+p.offset);
-            else ctx.lineTo(v.x,v.y+p.offset);
+          for(let j=0;j<=12;j++){
+            const v=bend(point(p.track,start+(end-start)*j/12),p.offset);
+            if(j===0)ctx.moveTo(v.x,v.y);
+            else ctx.lineTo(v.x,v.y);
           }
           ctx.stroke();
         }
@@ -340,6 +384,12 @@
         control.setAttribute('aria-label',label);control.title=label;
         icon.setAttribute('d',paused?'M5 3l8 5-8 5Z':'M4 3h3v10H4zm5 0h3v10H9z');
       }
+      banner.addEventListener('pointerenter',movePointer);
+      banner.addEventListener('pointermove',movePointer);
+      banner.addEventListener('pointerdown',movePointer);
+      banner.addEventListener('pointerleave',releasePointer);
+      banner.addEventListener('pointercancel',releasePointer);
+      banner.addEventListener('pointerup',e=>{if(e.pointerType==='touch')releasePointer();});
       control.hidden=false;
       banner.classList.add('wind-ready');
       control.addEventListener('click',()=>{paused=!paused;sync();});
