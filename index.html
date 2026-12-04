@@ -3,45 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8fbf9">
+  <meta name="theme-color" content="#f3f8fc">
   <meta name="description" content="Yue Xu, Ph.D. student in Civil Engineering at South China University of Technology. Research in urban wind engineering, CFD, neural operators and wind-aware UAV path planning.">
   <title>Yue Xu | Urban Wind Engineering</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2348776c'/%3E%3Cpath d='M7 8l5 8 5-8M12 16v8M19 16l7 8m0-8l-7 8' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23396e9a'/%3E%3Cpath d='M7 8l5 8 5-8M12 16v8M19 16l7 8m0-8l-7 8' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css?v=20261201-gif-3">
-  <link rel="stylesheet" href="./theme-fresh.css?v=20261202">
+  <link rel="stylesheet" href="./theme-fresh.css?v=20261204-blue">
   <style id="urban-hero-style">
     /* Original vector city illustration; decorative, not a CFD result. */
     .hero .urban-banner {
       grid-column: 1 / -1; position: relative; overflow: hidden; isolation: isolate;
-      min-width: 0; min-height: 184px; margin: 0; border-radius: 18px;
-      background: linear-gradient(115deg,#edf6ef 0%,#e4f0eb 48%,#e5f1f7 100%);
-      border: 1px solid #dceae3;
+      min-width: 0; min-height: 206px; margin: 0; border-radius: 18px;
+      background: linear-gradient(115deg,#ebf2f8 0%,#e2eaf2 48%,#e2eefa 100%);
+      border: 1px solid #d9e3ed;
     }
     .hero:has(.urban-banner) { row-gap: 28px; padding-top: 28px; }
     .urban-banner .urban-art { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; }
     .urban-banner .urban-caption {
       position: relative; z-index: 1; padding: 25px 24px 22px; width: 47%;
-      background: linear-gradient(90deg,rgba(237,246,239,.97) 0%,rgba(237,246,239,.85) 65%,rgba(237,246,239,0) 100%);
+      background: linear-gradient(90deg,rgba(235,242,248,.97) 0%,rgba(235,242,248,.85) 65%,rgba(235,242,248,0) 100%);
     }
-    .urban-banner .urban-kicker { margin: 0 0 10px; color: #497869; font-size: .65rem; font-weight: 650; letter-spacing: .16em; }
-    .urban-banner .urban-motto { margin: 0; font-family: Georgia,"Times New Roman",serif; color: #254b42; font-size: clamp(1.5rem,3vw,2.1rem); line-height: 1.18; letter-spacing: -.045em; font-weight: 400; }
-    .urban-banner .urban-subtitle { margin: 11px 0 0; color: #49675d; font-size: .78rem; line-height: 1.5; }
-    .urban-banner .urban-tag { position: absolute; z-index: 2; right: 14px; top: 12px; color: #4f7168; font-size: .6rem; font-weight: 600; letter-spacing: .13em; }
-    .urban-banner .wind-base { fill: none; stroke: #7faea4; stroke-width: .8; opacity: .42; }
-    .urban-banner .wind-motion { fill: none; stroke: #397e78; stroke-width: 1.35; stroke-linecap: round; stroke-dasharray: 16 76; opacity: .7; animation: urban-wind 9s linear infinite; }
-    .urban-banner .wind-motion:nth-child(2n) { animation-duration: 12s; animation-delay: -4s; }
-    @keyframes urban-wind { to { stroke-dashoffset: -184; } }
+    .urban-banner .urban-kicker { margin: 0 0 10px; color: #3f6182; font-size: .65rem; font-weight: 650; letter-spacing: .16em; }
+    .urban-banner .urban-motto { margin: 0; font-family: Georgia,"Times New Roman",serif; color: #1e3852; font-size: clamp(1.5rem,3vw,2.1rem); line-height: 1.18; letter-spacing: -.045em; font-weight: 400; }
+    .urban-banner .urban-subtitle { margin: 11px 0 0; color: #41586f; font-size: .78rem; line-height: 1.5; }
+
+    .urban-banner .wind-base { fill: none; stroke: #7497b9; stroke-width: 1.1; opacity: .53; }
+    .urban-banner .wind-motion { fill: none; stroke: #217fc4; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 34 66; opacity: .85; animation: urban-wind 2.8s linear infinite; }
+    .urban-banner .wind-motion:nth-child(2n) { animation-duration: 3.7s; animation-delay: -1.3s; }
+    .urban-banner .wind-glint { fill: none; stroke: #fff; stroke-width: 1.15; stroke-linecap: round; stroke-dasharray: 11 89; opacity: .94; animation: urban-wind 2.8s linear infinite; }
+    .urban-banner .wind-glint:nth-child(2n) { animation-duration: 3.7s; animation-delay: -1.3s; }
+    .urban-banner .city-front { filter: drop-shadow(4px 3px 3px rgba(32,70,108,.25)); }
+    .urban-banner .city-towers { filter: drop-shadow(5px 3px 4px rgba(32,70,108,.30)); }
+    @keyframes urban-wind { to { stroke-dashoffset: -400; } }
     @media (max-width: 760px) {
       .hero:has(.urban-banner) { padding-top: 20px; row-gap: 22px; }
       .hero .urban-banner { min-height: 228px; }
-      .urban-banner .urban-caption { width: 100%; padding: 15px 17px 0; background: linear-gradient(180deg,#edf6ef 0%,rgba(237,246,239,.82) 68%,transparent 100%); }
-      .urban-banner .urban-art { height: 130px; width: 100%; }
-      .urban-banner .urban-tag { top: auto; bottom: 7px; right: 9px; font-size: .53rem; background: rgba(237,246,239,.88); padding: 2px 5px; border-radius: 3px; }
+      .urban-banner .urban-caption { width: 100%; padding: 15px 17px 0; background: linear-gradient(180deg,#ebf2f8 0%,rgba(235,242,248,.82) 68%,transparent 100%); }
+      .urban-banner .urban-art { height: 142px; width: 100%; }
+
       .urban-banner .urban-motto { font-size: 1.55rem; }
       .urban-banner .urban-kicker { margin-bottom: 6px; }
       .urban-banner .urban-subtitle { margin-top: 7px; }
     }
-    @media (prefers-reduced-motion: reduce) { .urban-banner .wind-motion { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .urban-banner .wind-motion, .urban-banner .wind-glint { animation: none; } }
     @media print { .urban-banner { display: none !important; } }
   </style>
 </head>
@@ -65,61 +69,62 @@
         <div class="hero">
           <figure class="urban-banner" aria-label="Illustrative Shenzhen-inspired urban skyline with animated wind streamlines">
             <svg class="urban-art" viewBox="0 0 930 184" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <defs><clipPath id="urban-wind-sky"><path d="M0 0H930V184H0Z"/></clipPath><linearGradient id="urban-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#90b8ab" stop-opacity=".32"/><stop offset="1" stop-color="#a8c8bb" stop-opacity=".12"/></linearGradient></defs>
-              <circle cx="805" cy="39" r="28" fill="#fcf8e8" opacity=".86"/>
+              <defs><clipPath id="urban-wind-sky"><path d="M0 0H930V184H0Z"/></clipPath><linearGradient id="urban-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#87a4c1" stop-opacity=".32"/><stop offset="1" stop-color="#a1b8cf" stop-opacity=".12"/></linearGradient><linearGradient id="urban-facade-a" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#d2e7f5"/><stop offset=".50" stop-color="#9abbd7"/><stop offset="1" stop-color="#648bb0"/></linearGradient><linearGradient id="urban-facade-b" x1="0%" y1="0%" x2="100%" y2="0%"><stop stop-color="#bad8ec"/><stop offset=".62" stop-color="#85aacc"/><stop offset="1" stop-color="#527da3"/></linearGradient><linearGradient id="urban-tower-face" x1="0%" y1="0%" x2="100%" y2="0%"><stop stop-color="#d5e9f7"/><stop offset=".49" stop-color="#a2c5df"/><stop offset=".50" stop-color="#709bc0"/><stop offset="1" stop-color="#4d779d"/></linearGradient><linearGradient id="urban-ground-shadow" x1="0%" y1="0%" x2="100%" y2="0%"><stop stop-color="#426a93" stop-opacity="0"/><stop offset=".32" stop-color="#426a93" stop-opacity=".23"/><stop offset="1" stop-color="#426a93" stop-opacity="0"/></linearGradient></defs>
+              <circle cx="805" cy="39" r="28" fill="#fdfaf1" opacity=".87"/>
               <g class="wind-base"><path d="M-20 29 C155 7 226 47 365 32 S515 8 620 25 S730 46 942 16"/><path d="M-20 46 C160 25 239 69 365 48 S518 24 622 40 S758 63 942 35"/><path d="M-20 62 C156 41 252 82 379 66 S522 41 622 54 S762 79 942 52"/><path d="M-20 79 C159 62 248 95 374 82 S516 52 612 70 S757 97 942 68"/><path d="M-20 101 C160 81 245 118 375 104 S520 74 612 90 S751 116 942 88"/></g>
               <g clip-path="url(#urban-wind-sky)"><path class="wind-motion" d="M-20 29 C155 7 226 47 365 32 S515 8 620 25 S730 46 942 16"/><path class="wind-motion" d="M-20 46 C160 25 239 69 365 48 S518 24 622 40 S758 63 942 35"/><path class="wind-motion" d="M-20 62 C156 41 252 82 379 66 S522 41 622 54 S762 79 942 52"/><path class="wind-motion" d="M-20 79 C159 62 248 95 374 82 S516 52 612 70 S757 97 942 68"/><path class="wind-motion" d="M-20 101 C160 81 245 118 375 104 S520 74 612 90 S751 116 942 88"/></g>
-              <g><rect x="24" y="150" width="21" height="34" rx="1" fill="#b2ccc7" opacity=".56"/>
-              <rect x="48" y="135" width="24" height="49" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="77" y="147" width="26" height="37" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="112" y="118" width="30" height="66" rx="1" fill="#b2ccc7" opacity=".56"/>
-              <rect x="149" y="139" width="25" height="45" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="181" y="98" width="36" height="86" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="223" y="130" width="25" height="54" rx="1" fill="#b2ccc7" opacity=".56"/>
-              <rect x="257" y="82" width="31" height="102" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="296" y="114" width="29" height="70" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="332" y="132" width="25" height="52" rx="1" fill="#b2ccc7" opacity=".56"/>
-              <rect x="361" y="102" width="38" height="82" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="404" y="139" width="29" height="45" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="438" y="72" width="39" height="112" rx="1" fill="#b2ccc7" opacity=".56"/>
-              <rect x="484" y="114" width="28" height="70" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="519" y="90" width="31" height="94" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="558" y="124" width="25" height="60" rx="1" fill="#b2ccc7" opacity=".56"/>
-              <rect x="589" y="142" width="28" height="42" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="626" y="84" width="27" height="100" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="661" y="126" width="35" height="58" rx="1" fill="#b2ccc7" opacity=".56"/>
-              <rect x="705" y="106" width="34" height="78" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="745" y="142" width="28" height="42" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="780" y="119" width="35" height="65" rx="1" fill="#b2ccc7" opacity=".56"/>
-              <rect x="823" y="138" width="27" height="46" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="860" y="111" width="29" height="73" rx="1" fill="#c2d9d4" opacity=".56"/>
-              <rect x="894" y="148" width="29" height="36" rx="1" fill="#b2ccc7" opacity=".56"/></g>
-              <g><g><rect x="460" y="123" width="36" height="61" rx="1" fill="#b4d1ca" stroke="#799f95" stroke-width=".7"/><g stroke="#e9f4ef" stroke-width=".9" opacity=".68"><path d="M466 133h24"/><path d="M466 142h24"/><path d="M466 151h24"/><path d="M466 160h24"/><path d="M466 169h24"/></g></g>
-              <g><rect x="503" y="98" width="28" height="86" rx="1" fill="#a5c5bd" stroke="#799f95" stroke-width=".7"/><g stroke="#e9f4ef" stroke-width=".9" opacity=".68"><path d="M509 108h16"/><path d="M509 117h16"/><path d="M509 126h16"/><path d="M509 135h16"/><path d="M509 144h16"/><path d="M509 153h16"/><path d="M509 162h16"/><path d="M509 171h16"/></g></g>
-              <g><rect x="540" y="136" width="38" height="48" rx="1" fill="#b4d1ca" stroke="#799f95" stroke-width=".7"/><g stroke="#e9f4ef" stroke-width=".9" opacity=".68"><path d="M546 146h26"/><path d="M546 155h26"/><path d="M546 164h26"/><path d="M546 173h26"/></g></g>
-              <g><rect x="590" y="115" width="45" height="69" rx="1" fill="#a5c5bd" stroke="#799f95" stroke-width=".7"/><g stroke="#e9f4ef" stroke-width=".9" opacity=".68"><path d="M596 125h33"/><path d="M596 134h33"/><path d="M596 143h33"/><path d="M596 152h33"/><path d="M596 161h33"/><path d="M596 170h33"/></g></g>
-              <g><rect x="641" y="138" width="39" height="46" rx="1" fill="#b4d1ca" stroke="#799f95" stroke-width=".7"/><g stroke="#e9f4ef" stroke-width=".9" opacity=".68"><path d="M647 148h27"/><path d="M647 157h27"/><path d="M647 166h27"/><path d="M647 175h27"/></g></g>
-              <g><rect x="730" y="121" width="44" height="63" rx="1" fill="#a5c5bd" stroke="#799f95" stroke-width=".7"/><g stroke="#e9f4ef" stroke-width=".9" opacity=".68"><path d="M736 131h32"/><path d="M736 140h32"/><path d="M736 149h32"/><path d="M736 158h32"/><path d="M736 167h32"/><path d="M736 176h32"/></g></g>
-              <g><rect x="790" y="143" width="34" height="41" rx="1" fill="#b4d1ca" stroke="#799f95" stroke-width=".7"/><g stroke="#e9f4ef" stroke-width=".9" opacity=".68"><path d="M796 153h22"/><path d="M796 162h22"/><path d="M796 171h22"/></g></g>
-              <g><rect x="836" y="123" width="38" height="61" rx="1" fill="#a5c5bd" stroke="#799f95" stroke-width=".7"/><g stroke="#e9f4ef" stroke-width=".9" opacity=".68"><path d="M842 133h26"/><path d="M842 142h26"/><path d="M842 151h26"/><path d="M842 160h26"/><path d="M842 169h26"/></g></g>
-              <g><rect x="881" y="135" width="30" height="49" rx="1" fill="#b4d1ca" stroke="#799f95" stroke-width=".7"/><g stroke="#e9f4ef" stroke-width=".9" opacity=".68"><path d="M887 145h18"/><path d="M887 154h18"/><path d="M887 163h18"/><path d="M887 172h18"/></g></g></g>
+              <g clip-path="url(#urban-wind-sky)"><path class="wind-glint" d="M-20 29 C155 7 226 47 365 32 S515 8 620 25 S730 46 942 16"/><path class="wind-glint" d="M-20 46 C160 25 239 69 365 48 S518 24 622 40 S758 63 942 35"/><path class="wind-glint" d="M-20 62 C156 41 252 82 379 66 S522 41 622 54 S762 79 942 52"/><path class="wind-glint" d="M-20 79 C159 62 248 95 374 82 S516 52 612 70 S757 97 942 68"/><path class="wind-glint" d="M-20 101 C160 81 245 118 375 104 S520 74 612 90 S751 116 942 88"/></g>
+              <g><rect x="24" y="150" width="21" height="34" rx="1" fill="#acbfd2" opacity=".56"/>
+              <rect x="48" y="135" width="24" height="49" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="77" y="147" width="26" height="37" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="112" y="118" width="30" height="66" rx="1" fill="#acbfd2" opacity=".56"/>
+              <rect x="149" y="139" width="25" height="45" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="181" y="98" width="36" height="86" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="223" y="130" width="25" height="54" rx="1" fill="#acbfd2" opacity=".56"/>
+              <rect x="257" y="82" width="31" height="102" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="296" y="114" width="29" height="70" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="332" y="132" width="25" height="52" rx="1" fill="#acbfd2" opacity=".56"/>
+              <rect x="361" y="102" width="38" height="82" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="404" y="139" width="29" height="45" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="438" y="72" width="39" height="112" rx="1" fill="#acbfd2" opacity=".56"/>
+              <rect x="484" y="114" width="28" height="70" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="519" y="90" width="31" height="94" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="558" y="124" width="25" height="60" rx="1" fill="#acbfd2" opacity=".56"/>
+              <rect x="589" y="142" width="28" height="42" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="626" y="84" width="27" height="100" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="661" y="126" width="35" height="58" rx="1" fill="#acbfd2" opacity=".56"/>
+              <rect x="705" y="106" width="34" height="78" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="745" y="142" width="28" height="42" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="780" y="119" width="35" height="65" rx="1" fill="#acbfd2" opacity=".56"/>
+              <rect x="823" y="138" width="27" height="46" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="860" y="111" width="29" height="73" rx="1" fill="#bdcede" opacity=".56"/>
+              <rect x="894" y="148" width="29" height="36" rx="1" fill="#acbfd2" opacity=".56"/></g>
+              <ellipse cx="700" cy="181" rx="244" ry="7" fill="url(#urban-ground-shadow)"/><g class="city-front"><g><path d="M496 123l6 -4v65h-6Z" fill="#577fa4" opacity=".8"/><path d="M460 123l6 -4h36l-6 4Z" fill="#d9eaf6"/><rect x="460" y="123" width="36" height="61" rx="1" fill="url(#urban-facade-a)" stroke="#6c93b4" stroke-width=".65"/><g stroke="#e7eff6" stroke-width=".9" opacity=".68"><path d="M466 133h24"/><path d="M466 142h24"/><path d="M466 151h24"/><path d="M466 160h24"/><path d="M466 169h24"/></g></g>
+              <g><path d="M531 98l6 -4v90h-6Z" fill="#577fa4" opacity=".8"/><path d="M503 98l6 -4h28l-6 4Z" fill="#d9eaf6"/><rect x="503" y="98" width="28" height="86" rx="1" fill="url(#urban-facade-b)" stroke="#6c93b4" stroke-width=".65"/><g stroke="#e7eff6" stroke-width=".9" opacity=".68"><path d="M509 108h16"/><path d="M509 117h16"/><path d="M509 126h16"/><path d="M509 135h16"/><path d="M509 144h16"/><path d="M509 153h16"/><path d="M509 162h16"/><path d="M509 171h16"/></g></g>
+              <g><path d="M578 136l6 -4v52h-6Z" fill="#577fa4" opacity=".8"/><path d="M540 136l6 -4h38l-6 4Z" fill="#d9eaf6"/><rect x="540" y="136" width="38" height="48" rx="1" fill="url(#urban-facade-a)" stroke="#6c93b4" stroke-width=".65"/><g stroke="#e7eff6" stroke-width=".9" opacity=".68"><path d="M546 146h26"/><path d="M546 155h26"/><path d="M546 164h26"/><path d="M546 173h26"/></g></g>
+              <g><path d="M635 115l6 -4v73h-6Z" fill="#577fa4" opacity=".8"/><path d="M590 115l6 -4h45l-6 4Z" fill="#d9eaf6"/><rect x="590" y="115" width="45" height="69" rx="1" fill="url(#urban-facade-b)" stroke="#6c93b4" stroke-width=".65"/><g stroke="#e7eff6" stroke-width=".9" opacity=".68"><path d="M596 125h33"/><path d="M596 134h33"/><path d="M596 143h33"/><path d="M596 152h33"/><path d="M596 161h33"/><path d="M596 170h33"/></g></g>
+              <g><path d="M680 138l6 -4v50h-6Z" fill="#577fa4" opacity=".8"/><path d="M641 138l6 -4h39l-6 4Z" fill="#d9eaf6"/><rect x="641" y="138" width="39" height="46" rx="1" fill="url(#urban-facade-a)" stroke="#6c93b4" stroke-width=".65"/><g stroke="#e7eff6" stroke-width=".9" opacity=".68"><path d="M647 148h27"/><path d="M647 157h27"/><path d="M647 166h27"/><path d="M647 175h27"/></g></g>
+              <g><path d="M774 121l6 -4v67h-6Z" fill="#577fa4" opacity=".8"/><path d="M730 121l6 -4h44l-6 4Z" fill="#d9eaf6"/><rect x="730" y="121" width="44" height="63" rx="1" fill="url(#urban-facade-b)" stroke="#6c93b4" stroke-width=".65"/><g stroke="#e7eff6" stroke-width=".9" opacity=".68"><path d="M736 131h32"/><path d="M736 140h32"/><path d="M736 149h32"/><path d="M736 158h32"/><path d="M736 167h32"/><path d="M736 176h32"/></g></g>
+              <g><path d="M824 143l6 -4v45h-6Z" fill="#577fa4" opacity=".8"/><path d="M790 143l6 -4h34l-6 4Z" fill="#d9eaf6"/><rect x="790" y="143" width="34" height="41" rx="1" fill="url(#urban-facade-a)" stroke="#6c93b4" stroke-width=".65"/><g stroke="#e7eff6" stroke-width=".9" opacity=".68"><path d="M796 153h22"/><path d="M796 162h22"/><path d="M796 171h22"/></g></g>
+              <g><path d="M874 123l6 -4v65h-6Z" fill="#577fa4" opacity=".8"/><path d="M836 123l6 -4h38l-6 4Z" fill="#d9eaf6"/><rect x="836" y="123" width="38" height="61" rx="1" fill="url(#urban-facade-b)" stroke="#6c93b4" stroke-width=".65"/><g stroke="#e7eff6" stroke-width=".9" opacity=".68"><path d="M842 133h26"/><path d="M842 142h26"/><path d="M842 151h26"/><path d="M842 160h26"/><path d="M842 169h26"/></g></g>
+              <g><path d="M911 135l6 -4v53h-6Z" fill="#577fa4" opacity=".8"/><path d="M881 135l6 -4h30l-6 4Z" fill="#d9eaf6"/><rect x="881" y="135" width="30" height="49" rx="1" fill="url(#urban-facade-a)" stroke="#6c93b4" stroke-width=".65"/><g stroke="#e7eff6" stroke-width=".9" opacity=".68"><path d="M887 145h18"/><path d="M887 154h18"/><path d="M887 163h18"/><path d="M887 172h18"/></g></g></g>
               <!-- Stylized references to Shenzhen's Ping An Finance Centre and KK100. -->
-              <g stroke="#608d85" stroke-linejoin="round" stroke-width=".9">
-                <path d="M674 184 L680 42 L691 24 L699 12 L707 24 L718 42 L724 184Z" fill="#9dbfb7"/>
+              <g class="city-towers" stroke="#517c9e" stroke-linejoin="round" stroke-width=".9">
+                <path d="M674 184 L680 42 L691 24 L699 12 L707 24 L718 42 L724 184Z" fill="url(#urban-tower-face)"/>
                 <path d="M680 42 L718 42 M691 24 L707 24 M691 24L686 184 M707 24L713 184 M699 12V184" fill="none" opacity=".8"/>
-                <path d="M681 64H719 M682 82H720 M683 100H721 M684 118H722 M685 136H723 M686 154H723 M687 172H723" stroke="#e0efe9" fill="none"/>
-                <path d="M755 184V81 Q755 51 768 45 Q783 51 783 81V184Z" fill="#aac9c0"/>
-                <path d="M762 66V184 M776 66V184 M756 90H782 M756 109H782 M756 128H782 M756 147H782 M756 166H782" stroke="#e2f0eb" fill="none"/>
+                <path d="M681 64H719 M682 82H720 M683 100H721 M684 118H722 M685 136H723 M686 154H723 M687 172H723" stroke="#dde8f2" fill="none"/>
+                <path d="M755 184V81 Q755 51 768 45 Q783 51 783 81V184Z" fill="url(#urban-facade-b)"/>
+                <path d="M762 66V184 M776 66V184 M756 90H782 M756 109H782 M756 128H782 M756 147H782 M756 166H782" stroke="#dfe9f3" fill="none"/>
               </g>
               <path d="M0 178 Q205 170 391 181 T735 176 T930 177V184H0Z" fill="url(#urban-ground)"/>
-              <path d="M0 183H930" stroke="#9dbdb2" opacity=".8"/>
+              <path d="M0 183H930" stroke="#95adc5" opacity=".8"/>
             </svg>
             <figcaption class="urban-caption">
               <p class="urban-kicker">CITY · WIND · SCIENCE</p>
               <p class="urban-motto">Making the invisible<br>wind visible.</p>
               <p class="urban-subtitle">From urban observations to intelligent flow prediction.</p>
             </figcaption>
-            <span class="urban-tag" aria-hidden="true">SHENZHEN / SKYLINE STUDY</span>
+
           </figure>
           <div class="hero-copy">
             <p class="eyebrow">URBAN WIND ENGINEERING</p>
