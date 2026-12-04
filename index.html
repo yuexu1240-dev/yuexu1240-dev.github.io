@@ -62,7 +62,7 @@
     <main id="main">
       <section id="about" class="about-section" aria-labelledby="about-heading">
         <div class="hero">
-          <figure class="urban-banner" aria-label="Architectural city silhouettes with continuously animated illustrative wind">
+          <figure class="urban-banner" tabindex="0" aria-label="Architectural city silhouettes with continuously animated illustrative wind. Press Space to pause or resume.">
             <svg class="urban-art" viewBox="0 0 1000 254" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <path id="city-back-shape" d="M0 207V173H27V159H50V181H81V147H106V164H132V129H158V111H186V160H220V139H245V95H269V84H300V151H335V123H365V133H390V169H421V95H443V75H465V95H477V159H502V123H531V113H553V149H571V74H594V51H615V149H643V111H667V102H693V167H714V83Q714 58 732 48Q750 58 750 83V153H778V92H803V79H819V153H839V68L855 49L865 26L875 49L891 68V146H918V103H943V115H965V148H1000V207Z"/>
@@ -277,7 +277,8 @@
         offset:(Math.random()-.5)*12, alpha:.30+Math.random()*.48
       }));
       let width=0,height=0,scale=1,offsetX=0,offsetY=0,dpr=1,frame=0,last=0;
-      let paused=reduced.matches;
+      let paused=false;
+      let motionScale=reduced.matches?.35:1;
       // Pointer-local flow deformation, in canvas CSS pixel coordinates.
       const pointerFlow={x:0,y:0,targetX:0,targetY:0,strength:0,targetStrength:0,dx:0,dy:0};
       function movePointer(event) {
@@ -367,7 +368,7 @@
         frame=0;
         if(paused||document.hidden){last=0;return;}
         const dt=last?Math.min(.045,(now-last)/1000):0;
-        last=now;draw(dt);
+        last=now;draw(dt*motionScale);
         frame=requestAnimationFrame(tick);
       }
       function sync() {
@@ -386,7 +387,9 @@
       banner.classList.add('wind-ready');
 
       document.addEventListener('visibilitychange',sync);
-      if(reduced.addEventListener) reduced.addEventListener('change',e=>{paused=e.matches;sync();});
+      if(reduced.addEventListener) reduced.addEventListener('change',e=>{motionScale=e.matches?.35:1;});
+      // Keyboard-only pause/resume, without a visible play button.
+      banner.addEventListener('keydown',e=>{if(e.target===banner&&(e.key===' '||e.key==='Enter')){e.preventDefault();paused=!paused;sync();}});
       if(typeof ResizeObserver==='function') new ResizeObserver(resize).observe(canvas);
       else window.addEventListener('resize',resize);
       resize();sync();
