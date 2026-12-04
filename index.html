@@ -81,7 +81,7 @@
           <figure class="urban-banner" tabindex="0" aria-label="Architectural city silhouettes with continuously animated illustrative wind. Press Space to pause or resume.">
             <svg class="urban-art" viewBox="0 0 1000 254" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="city-cover-gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#f9b330"/><stop offset="1" stop-color="#f9ce3f"/></linearGradient>
+                <linearGradient id="city-front-gray" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#a4a7ad"/><stop offset="1" stop-color="#bfc2c7"/></linearGradient>
                 <path id="city-back-shape" d="M0 207V173H27V159H50V181H81V147H106V164H132V129H158V111H186V160H220V139H245V95H269V84H300V151H335V123H365V133H390V169H421V95H443V75H465V95H477V159H502V123H531V113H553V149H571V74H594V51H615V149H643V111H667V102H693V167H714V83Q714 58 732 48Q750 58 750 83V153H778V92H803V79H819V153H839V68L855 49L865 26L875 49L891 68V146H918V103H943V115H965V148H1000V207Z"/>
                 <path id="city-front-shape" d="M0 207V188H36V169H69V185H104V156H136V184H172V147H192V133H219V147H231V183H266V158H300V175H337V141H369V130H389V140H405V186H441V156H468V118H498V156H513V181H543V151H568V130H596V151H613V178H640V133H667V121H688V132H706V173H728V151H759V136H782V150H799V181H826V145H854V138H879V151H896V182H924V158H957V147H978V159H1000V207Z"/>
                 <clipPath id="city-water-clip"><rect x="0" y="207" width="1000" height="47"/></clipPath>
@@ -89,11 +89,11 @@
                 <mask id="city-reflect-mask" maskUnits="userSpaceOnUse" x="0" y="207" width="1000" height="47"><rect x="0" y="207" width="1000" height="47" fill="url(#city-reflect-fade)"/></mask>
               </defs>
               <rect width="1000" height="254" fill="#eaf2f9"/>
-              <use href="#city-back-shape" fill="#363643" opacity=".25" transform="translate(3 3)"/>
-              <use href="#city-back-shape" fill="#6b6975"/>
-              <use href="#city-front-shape" fill="#936018" opacity=".24" transform="translate(3 2)"/>
-              <use href="#city-front-shape" fill="url(#city-cover-gold)"/>
-              <g fill="none" stroke="#f6ead6" stroke-width=".8" opacity=".18">
+              <use href="#city-back-shape" fill="#343840" opacity=".25" transform="translate(3 3)"/>
+              <use href="#city-back-shape" fill="#686c74"/>
+              <use href="#city-front-shape" fill="#555a62" opacity=".24" transform="translate(3 2)"/>
+              <use href="#city-front-shape" fill="url(#city-front-gray)"/>
+              <g fill="none" stroke="#e7e9ec" stroke-width=".8" opacity=".18">
                 <path d="M865 51V207M855 69L854 207M875 69L878 207M839 68H891M839 104H891M839 139H891"/>
                 <path d="M722 76V207M741 76V207M714 100H750M714 126H750"/>
                 <path d="M648 144V204M677 142V204M640 162H706M640 185H706"/>
@@ -103,8 +103,8 @@
               <rect y="207" width="1000" height="47" fill="#dce9f3"/>
               <g clip-path="url(#city-water-clip)" mask="url(#city-reflect-mask)">
                 <g transform="translate(0 414) scale(1 -1)">
-                  <use href="#city-back-shape" fill="#626166"/>
-                  <use href="#city-front-shape" fill="#fa9a29"/>
+                  <use href="#city-back-shape" fill="#666a72"/>
+                  <use href="#city-front-shape" fill="#a9adb4"/>
                 </g>
               </g>
               <path d="M0 207H1000" stroke="#f5f9fc" stroke-width="1.2"/>
