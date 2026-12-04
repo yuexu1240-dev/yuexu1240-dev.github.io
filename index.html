@@ -7,6 +7,22 @@
   <meta name="description" content="Yue Xu, Ph.D. student in Civil Engineering at South China University of Technology. Research in urban wind engineering, CFD, neural operators and wind-aware UAV path planning.">
   <title>Yue Xu | Urban Wind Engineering</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23396e9a'/%3E%3Cpath d='M7 8l5 8 5-8M12 16v8M19 16l7 8m0-8l-7 8' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script id="home-scroll-control">
+    // Open the homepage at the top instead of restoring an old scroll position.
+    // Preserve intentional direct links to individual sections on fresh visits.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const homeNavigation = performance.getEntriesByType('navigation')[0];
+    if (homeNavigation && homeNavigation.type === 'reload' && location.hash) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    function resetHomeScroll() {
+      if (!location.hash || location.hash === '#about') {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+    }
+    resetHomeScroll();
+    window.addEventListener('pageshow', resetHomeScroll);
+  </script>
   <link rel="stylesheet" href="./styles.css?v=20261201-gif-3">
   <link rel="stylesheet" href="./theme-fresh.css?v=20261204-blue">
   <style id="urban-hero-style">
@@ -104,7 +120,7 @@
           <div class="hero-copy">
             <p class="eyebrow">URBAN WIND ENGINEERING</p>
             <h1 id="about-heading">Yue Xu</h1>
-            <p class="role">Ph.D. Student · Civil Engineering</p>
+            <p class="role">Ph.D. Student · Wind Engineering</p>
             <a class="institution" href="https://www.scut.edu.cn/en/" target="_blank" rel="noopener noreferrer">South China University of Technology</a>
             <p class="intro">I study wind in complex urban environments and develop efficient, physics-informed methods to predict it.</p>
             <div class="profile-links" aria-label="Academic profiles and email">
