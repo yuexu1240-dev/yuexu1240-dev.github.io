@@ -10,47 +10,41 @@
   <link rel="stylesheet" href="./styles.css?v=20261201-gif-3">
   <link rel="stylesheet" href="./theme-fresh.css?v=20261204-blue">
   <style id="urban-hero-style">
-    /* Original layered skyline, with illustrative wind particles (not CFD). */
+    /* Architectural silhouettes and illustrative wind animation. */
     .hero .urban-banner {
-      grid-column: 1 / -1; position: relative; overflow: hidden; isolation: isolate;
-      min-width: 0; min-height: 258px; margin: 0; border-radius: 20px;
-      background: linear-gradient(112deg,#f0f6fc 0%,#d8e9f7 52%,#a8cbe7 100%);
-      border: 1px solid #d0e2f0;
+      grid-column:1 / -1; position:relative; overflow:hidden; isolation:isolate;
+      min-width:0; min-height:254px; margin:0; border-radius:17px;
+      background:#eaf2f9; border:1px solid #d8e5ef;
     }
-    .hero:has(.urban-banner) { row-gap: 28px; padding-top: 28px; }
-    .urban-banner .urban-art { position: absolute; inset: 0; width: 100%; height: 100%; display:block; }
+    .hero:has(.urban-banner) { row-gap:28px; padding-top:28px; }
+    .urban-banner .urban-art,.urban-banner .urban-wind-canvas {
+      position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;
+    }
+    .urban-banner .urban-wind-canvas { z-index:1; }
     .urban-banner .urban-caption {
-      position: relative; z-index: 1; padding: 35px 24px 30px; width: 47%;
-      pointer-events: none;
-      background: linear-gradient(90deg,rgba(240,246,252,.98) 0%,rgba(240,246,252,.89) 62%,rgba(240,246,252,0) 100%);
+      position:relative; z-index:2; padding:35px 24px 30px; width:47%;
+      pointer-events:none;
+      background:linear-gradient(90deg,#eaf2f9 0%,rgba(234,242,249,.93) 64%,rgba(234,242,249,0) 100%);
     }
-    .urban-banner .urban-kicker { margin: 0 0 10px; color: #3f6182; font-size: .65rem; font-weight: 650; letter-spacing: .16em; }
-    .urban-banner .urban-motto { margin: 0; font-family: Georgia,"Times New Roman",serif; color: #1e3852; font-size: clamp(1.5rem,3vw,2.1rem); line-height: 1.18; letter-spacing: -.045em; font-weight: 400; }
-    .urban-banner .urban-subtitle { margin: 11px 0 0; color: #41586f; font-size: .78rem; line-height: 1.5; }
-    .urban-banner .wind-guide { fill:none; stroke:#eaf8ff; stroke-width:1; opacity:.45; }
-    .urban-banner .wind-streak { fill:none; stroke:#f5fcff; stroke-width:1.9; stroke-linecap:round; stroke-dasharray:23 150; animation: urban-wind 2.7s linear infinite; opacity:.75; }
-    .urban-banner .wind-streak:nth-child(2n) { stroke:#347faf; animation-duration:3.9s; animation-delay:-1.4s; opacity:.65; }
-    @keyframes urban-wind { to { stroke-dashoffset: -346; } }
-    .urban-banner .city-layer { filter:drop-shadow(3px 3px 2px rgba(19,48,82,.24)); }
+    .urban-banner .urban-kicker { margin:0 0 10px; color:#3f6182; font-size:.65rem; font-weight:650; letter-spacing:.16em; }
+    .urban-banner .urban-motto { margin:0; font-family:Georgia,"Times New Roman",serif; color:#1e3852; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.18; letter-spacing:-.045em; font-weight:400; }
+    .urban-banner .urban-subtitle { margin:11px 0 0; color:#41586f; font-size:.78rem; line-height:1.5; }
     .urban-banner .wind-toggle {
-      position:absolute; z-index:3; right:10px; bottom:10px; width:30px; height:30px;
-      border:1px solid rgba(255,255,255,.76); border-radius:50%;
-      background:rgba(231,244,254,.9); color:#28567d; cursor:pointer; display:grid; place-items:center;
-      padding:0; box-shadow:0 2px 8px rgba(34,74,108,.10);
+      position:absolute; z-index:3; right:9px; bottom:8px; width:28px; height:28px;
+      border:1px solid #bacfdf; border-radius:50%; background:rgba(242,248,253,.94);
+      color:#406481; cursor:pointer; display:grid; place-items:center; padding:0;
     }
     .urban-banner .wind-toggle:hover { background:#fff; }
-    .urban-banner.wind-paused .wind-streak { animation-play-state:paused; }
-    @media (max-width:760px) {
+    .urban-banner .wind-fallback { opacity:.23; }
+    .urban-banner.wind-ready .wind-fallback { opacity:.09; }
+    @media(max-width:760px) {
       .hero:has(.urban-banner) { padding-top:20px; row-gap:22px; }
       .hero .urban-banner { min-height:292px; }
-      .urban-banner .urban-caption { width:100%; padding:15px 17px 0; background:linear-gradient(180deg,#f0f6fc 0%,rgba(240,246,252,.85) 65%,transparent 100%); }
-      .urban-banner .urban-art { top:auto; height:186px; }
+      .urban-banner .urban-caption { width:100%; padding:15px 17px 0; background:linear-gradient(180deg,#eaf2f9 0%,rgba(234,242,249,.9) 66%,transparent 100%); }
+      .urban-banner .urban-art,.urban-banner .urban-wind-canvas { top:auto; height:184px; }
       .urban-banner .urban-motto { font-size:1.55rem; }
       .urban-banner .urban-kicker { margin-bottom:6px; }
       .urban-banner .urban-subtitle { margin-top:7px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .urban-banner:not(.wind-user-play) .wind-streak { animation-play-state:paused; }
     }
     @media print { .urban-banner { display:none !important; } }
   </style>
@@ -73,50 +67,44 @@
     <main id="main">
       <section id="about" class="about-section" aria-labelledby="about-heading">
         <div class="hero">
-          <figure class="urban-banner" aria-label="Layered urban skyline with mirrored silhouettes and animated illustrative wind">
-            <svg class="urban-art" viewBox="0 0 1000 258" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <figure class="urban-banner" aria-label="Architectural city silhouettes with continuously animated illustrative wind">
+            <svg class="urban-art" viewBox="0 0 1000 254" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="city-sky" x2="0" y2="1"><stop stop-color="#8dbce0"/><stop offset=".65" stop-color="#dceefa"/><stop offset="1" stop-color="#eaf4fc"/></linearGradient>
-                <linearGradient id="city-back-fill" x2="0" y2="1"><stop stop-color="#456682"/><stop offset="1" stop-color="#7795af"/></linearGradient>
-                <linearGradient id="city-front-fill" x2="0" y2="1"><stop stop-color="#70b0e0"/><stop offset=".45" stop-color="#529ad1"/><stop offset="1" stop-color="#387caf"/></linearGradient>
-                <linearGradient id="city-water" x2="0" y2="1"><stop stop-color="#a7cce7"/><stop offset="1" stop-color="#d8eaf8"/></linearGradient>
-                <linearGradient id="city-reflect-fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity=".65"/><stop offset="1" stop-color="white" stop-opacity=".08"/></linearGradient>
-                <mask id="city-reflect-mask" maskUnits="userSpaceOnUse" x="0" y="202" width="1000" height="56"><rect x="0" y="202" width="1000" height="56" fill="url(#city-reflect-fade)"/></mask>
-                <clipPath id="city-water-clip"><rect x="0" y="202" width="1000" height="56"/></clipPath>
-                <path id="city-back-shape" d="M0 202V178H18V162H32V177H46V145H62V139H77V158H94V124H105V118H118V123H134V166H149V149H171V110H184V101H199V110H211V154H227V126H244V121H255V81H268V72H283V80H293V132H313V101H327V84H346V93H358V142H377V121H394V71H408V62H422V70H437V151H454V96H466V87H485V96H499V132H518V78H535V69H554V78H567V117H580V43L593 34H607L620 43V119H637V93H651V84H671V92H686V143H704V72L718 62H735L746 72V129H758V41L771 30H780V10H783V30H792L805 41V133H821V76H838V65H857V75H870V129H884V96H895V88H910V97H924V136H939V110H950V103H966V110H979V154H1000V202Z"/>
-                <path id="city-front-shape" d="M0 202V186H14V180H31V187H45V168H54V160H69V169H80V184H99V151H114V146H131V152H145V180H160V164H177V142H193V133H209V142H221V176H237V154H252V145H272V154H287V184H303V156H320V133H336V128H355V135H370V175H389V151H408V112H426V105H442V113H452V175H466V154H481V141H495V130H511V139H525V168H537V127H549V118H563V129H576V166H589V145H605V94L615 85H626V74H630V85H641L650 94V166H668V121H681V112H695V120H707V154H724V100H738V92H755V100H766V163H783V133H800V125H813V134H827V173H842V116L851 104H864L874 116V167H889V141H904V134H921V141H936V179H949V152H965V148H982V154H1000V202Z"/>
+                <path id="city-back-shape" d="M0 207V173H27V159H50V181H81V147H106V164H132V129H158V111H186V160H220V139H245V95H269V84H300V151H335V123H365V133H390V169H421V95H443V75H465V95H477V159H502V123H531V113H553V149H571V74H594V51H615V149H643V111H667V102H693V167H714V83Q714 58 732 48Q750 58 750 83V153H778V92H803V79H819V153H839V68L855 49L865 26L875 49L891 68V146H918V103H943V115H965V148H1000V207Z"/>
+                <path id="city-front-shape" d="M0 207V188H36V169H69V185H104V156H136V184H172V147H192V133H219V147H231V183H266V158H300V175H337V141H369V130H389V140H405V186H441V156H468V118H498V156H513V181H543V151H568V130H596V151H613V178H640V133H667V121H688V132H706V173H728V151H759V136H782V150H799V181H826V145H854V138H879V151H896V182H924V158H957V147H978V159H1000V207Z"/>
+                <clipPath id="city-water-clip"><rect x="0" y="207" width="1000" height="47"/></clipPath>
+                <linearGradient id="city-reflect-fade" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="white" stop-opacity=".4"/><stop offset="1" stop-color="white" stop-opacity=".03"/></linearGradient>
+                <mask id="city-reflect-mask" maskUnits="userSpaceOnUse" x="0" y="207" width="1000" height="47"><rect x="0" y="207" width="1000" height="47" fill="url(#city-reflect-fade)"/></mask>
               </defs>
-              <rect width="1000" height="258" fill="url(#city-sky)"/>
-              <circle cx="910" cy="42" r="36" fill="#f6fbff" opacity=".58"/>
-              <path d="M0 118Q200 84 365 112T695 105T1000 99V202H0Z" fill="#d5e8f6" opacity=".55"/>
-              <use href="#city-back-shape" fill="#34536f" opacity=".20" transform="translate(6 4)"/>
-              <use class="city-layer" href="#city-back-shape" fill="url(#city-back-fill)" stroke="#587894" stroke-width=".7"/>
-              <use href="#city-front-shape" fill="#1e527f" opacity=".28" transform="translate(5 4)"/>
-              <use class="city-layer" href="#city-front-shape" fill="url(#city-front-fill)" stroke="#6ca9d7" stroke-width=".8"/>
-              <rect x="0" y="202" width="1000" height="56" fill="url(#city-water)"/>
+              <rect width="1000" height="254" fill="#eaf2f9"/>
+              <use href="#city-back-shape" fill="#536e86" opacity=".13" transform="translate(3 3)"/>
+              <use href="#city-back-shape" fill="#91a5b8"/>
+              <use href="#city-front-shape" fill="#334e68" opacity=".16" transform="translate(3 2)"/>
+              <use href="#city-front-shape" fill="#6189aa"/>
+              <g fill="none" stroke="#d9e5ef" stroke-width=".8" opacity=".5">
+                <path d="M865 51V207M855 69L854 207M875 69L878 207M839 68H891M839 104H891M839 139H891"/>
+                <path d="M722 76V207M741 76V207M714 100H750M714 126H750"/>
+                <path d="M648 144V204M677 142V204M640 162H706M640 185H706"/>
+                <path d="M480 130V204M490 130V204M468 148H498M468 174H498"/>
+                <path d="M837 156V204M865 156V204M826 174H896"/>
+              </g>
+              <rect y="207" width="1000" height="47" fill="#dce9f3"/>
               <g clip-path="url(#city-water-clip)" mask="url(#city-reflect-mask)">
-                <g transform="translate(0 404) scale(1 -1)">
-                  <use href="#city-back-shape" fill="#52708e" opacity=".75"/>
-                  <use href="#city-front-shape" fill="#4b91c6" opacity=".87"/>
+                <g transform="translate(0 414) scale(1 -1)">
+                  <use href="#city-back-shape" fill="#91a5b8"/>
+                  <use href="#city-front-shape" fill="#6189aa"/>
                 </g>
               </g>
-              <path d="M0 202H1000" stroke="#f0f8ff" stroke-width="1.5" opacity=".9"/>
-              <g stroke="#e8f5ff" opacity=".42" fill="none" stroke-width=".8"><path d="M350 216h130m30 0h60m100 0h180m-410 15h100m40 0h150m100 0h80m-540 14h190m80 0h120"/></g>
-              <g><path class="wind-guide" d="M-35 35 C140 4 265 56 397 30 S535 10 652 29 S735 5 827 22 S929 48 1035 15"/><path class="wind-guide" d="M-35 54 C130 30 285 73 409 50 S544 22 659 43 S755 16 843 39 S951 64 1035 36"/><path class="wind-guide" d="M-35 77 C136 47 270 98 420 75 S554 42 652 64 S757 37 852 59 S937 84 1035 61"/><path class="wind-guide" d="M-35 109 C150 70 280 139 416 105 S550 77 652 92 S758 63 854 90 S947 103 1035 91"/><path class="wind-guide" d="M-35 146 C150 115 286 172 430 141 S561 112 663 138 S754 111 850 137 S940 157 1035 137"/><path class="wind-guide" d="M-35 186 C150 158 300 210 434 180 S565 157 663 178 S760 155 855 179 S940 196 1035 178"/></g>
-              <g><path class="wind-streak" d="M-35 35 C140 4 265 56 397 30 S535 10 652 29 S735 5 827 22 S929 48 1035 15"/><path class="wind-streak" d="M-35 54 C130 30 285 73 409 50 S544 22 659 43 S755 16 843 39 S951 64 1035 36"/><path class="wind-streak" d="M-35 77 C136 47 270 98 420 75 S554 42 652 64 S757 37 852 59 S937 84 1035 61"/><path class="wind-streak" d="M-35 109 C150 70 280 139 416 105 S550 77 652 92 S758 63 854 90 S947 103 1035 91"/><path class="wind-streak" d="M-35 146 C150 115 286 172 430 141 S561 112 663 138 S754 111 850 137 S940 157 1035 137"/><path class="wind-streak" d="M-35 186 C150 158 300 210 434 180 S565 157 663 178 S760 155 855 179 S940 196 1035 178"/></g>
-              <g class="wind-particles"><g opacity=".95"><path d="M-21 0H-2" stroke="#2f80b9" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#206da7"/><animateMotion path="M-35 35 C140 4 265 56 397 30 S535 10 652 29 S735 5 827 22 S929 48 1035 15" dur="6.60s" begin="0.00s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#fff"/><animateMotion path="M-35 35 C140 4 265 56 397 30 S535 10 652 29 S735 5 827 22 S929 48 1035 15" dur="6.60s" begin="-1.65s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#fff"/><animateMotion path="M-35 35 C140 4 265 56 397 30 S535 10 652 29 S735 5 827 22 S929 48 1035 15" dur="6.60s" begin="-3.30s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#2f80b9" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#206da7"/><animateMotion path="M-35 35 C140 4 265 56 397 30 S535 10 652 29 S735 5 827 22 S929 48 1035 15" dur="6.60s" begin="-4.95s" repeatCount="indefinite" rotate="auto"/></g>
-<g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#fff"/><animateMotion path="M-35 54 C130 30 285 73 409 50 S544 22 659 43 S755 16 843 39 S951 64 1035 36" dur="7.30s" begin="-0.31s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#fff"/><animateMotion path="M-35 54 C130 30 285 73 409 50 S544 22 659 43 S755 16 843 39 S951 64 1035 36" dur="7.30s" begin="-2.13s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#2f80b9" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#206da7"/><animateMotion path="M-35 54 C130 30 285 73 409 50 S544 22 659 43 S755 16 843 39 S951 64 1035 36" dur="7.30s" begin="-3.96s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#fff"/><animateMotion path="M-35 54 C130 30 285 73 409 50 S544 22 659 43 S755 16 843 39 S951 64 1035 36" dur="7.30s" begin="-5.78s" repeatCount="indefinite" rotate="auto"/></g>
-<g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#fff"/><animateMotion path="M-35 77 C136 47 270 98 420 75 S554 42 652 64 S757 37 852 59 S937 84 1035 61" dur="8.00s" begin="-0.62s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#2f80b9" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#206da7"/><animateMotion path="M-35 77 C136 47 270 98 420 75 S554 42 652 64 S757 37 852 59 S937 84 1035 61" dur="8.00s" begin="-2.62s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#fff"/><animateMotion path="M-35 77 C136 47 270 98 420 75 S554 42 652 64 S757 37 852 59 S937 84 1035 61" dur="8.00s" begin="-4.62s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#fff"/><animateMotion path="M-35 77 C136 47 270 98 420 75 S554 42 652 64 S757 37 852 59 S937 84 1035 61" dur="8.00s" begin="-6.62s" repeatCount="indefinite" rotate="auto"/></g>
-<g opacity=".95"><path d="M-21 0H-2" stroke="#2f80b9" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#206da7"/><animateMotion path="M-35 109 C150 70 280 139 416 105 S550 77 652 92 S758 63 854 90 S947 103 1035 91" dur="8.70s" begin="-0.93s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#fff"/><animateMotion path="M-35 109 C150 70 280 139 416 105 S550 77 652 92 S758 63 854 90 S947 103 1035 91" dur="8.70s" begin="-3.10s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#fff"/><animateMotion path="M-35 109 C150 70 280 139 416 105 S550 77 652 92 S758 63 854 90 S947 103 1035 91" dur="8.70s" begin="-5.28s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".95"><path d="M-21 0H-2" stroke="#2f80b9" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#206da7"/><animateMotion path="M-35 109 C150 70 280 139 416 105 S550 77 652 92 S758 63 854 90 S947 103 1035 91" dur="8.70s" begin="-7.45s" repeatCount="indefinite" rotate="auto"/></g>
-<g opacity=".65"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#fff"/><animateMotion path="M-35 146 C150 115 286 172 430 141 S561 112 663 138 S754 111 850 137 S940 157 1035 137" dur="9.40s" begin="-1.24s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".65"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#fff"/><animateMotion path="M-35 146 C150 115 286 172 430 141 S561 112 663 138 S754 111 850 137 S940 157 1035 137" dur="9.40s" begin="-3.59s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".65"><path d="M-21 0H-2" stroke="#2f80b9" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#206da7"/><animateMotion path="M-35 146 C150 115 286 172 430 141 S561 112 663 138 S754 111 850 137 S940 157 1035 137" dur="9.40s" begin="-5.94s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".65"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#fff"/><animateMotion path="M-35 146 C150 115 286 172 430 141 S561 112 663 138 S754 111 850 137 S940 157 1035 137" dur="9.40s" begin="-8.29s" repeatCount="indefinite" rotate="auto"/></g>
-<g opacity=".65"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#fff"/><animateMotion path="M-35 186 C150 158 300 210 434 180 S565 157 663 178 S760 155 855 179 S940 196 1035 178" dur="10.10s" begin="-1.55s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".65"><path d="M-21 0H-2" stroke="#2f80b9" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#206da7"/><animateMotion path="M-35 186 C150 158 300 210 434 180 S565 157 663 178 S760 155 855 179 S940 196 1035 178" dur="10.10s" begin="-4.08s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".65"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="2.1" stroke-linecap="round"/><circle r="2.4" fill="#fff"/><animateMotion path="M-35 186 C150 158 300 210 434 180 S565 157 663 178 S760 155 855 179 S940 196 1035 178" dur="10.10s" begin="-6.60s" repeatCount="indefinite" rotate="auto"/></g><g opacity=".65"><path d="M-21 0H-2" stroke="#e8faff" stroke-width="1.5" stroke-linecap="round"/><circle r="1.8" fill="#fff"/><animateMotion path="M-35 186 C150 158 300 210 434 180 S565 157 663 178 S760 155 855 179 S940 196 1035 178" dur="10.10s" begin="-9.13s" repeatCount="indefinite" rotate="auto"/></g></g>
+              <path d="M0 207H1000" stroke="#f5f9fc" stroke-width="1.2"/>
+              <g class="wind-fallback" stroke="#769bb9" fill="none" stroke-width=".7"><path class="wind-track" d="M-100 32C130 10 252 58 423 34S630 5 788 33S953 50 1100 21"/><path class="wind-track" d="M-100 49C145 25 240 73 421 51S630 21 785 49S961 67 1100 40"/><path class="wind-track" d="M-100 68C160 42 262 94 433 70S638 42 789 68S948 86 1100 56"/><path class="wind-track" d="M-100 90C158 67 276 115 448 91S650 67 805 90S964 111 1100 78"/><path class="wind-track" d="M-100 117C148 85 282 145 447 118S654 97 803 117S968 136 1100 106"/><path class="wind-track" d="M-100 143C147 117 291 170 455 145S665 125 813 148S976 165 1100 139"/><path class="wind-track" d="M-100 174C147 148 289 201 452 174S657 156 816 177S976 192 1100 165"/></g>
             </svg>
+            <canvas class="urban-wind-canvas" aria-hidden="true"></canvas>
             <figcaption class="urban-caption">
               <p class="urban-kicker">CITY · WIND · SCIENCE</p>
               <p class="urban-motto">Making the invisible<br>wind visible.</p>
               <p class="urban-subtitle">From urban observations to intelligent flow prediction.</p>
             </figcaption>
-            <button type="button" class="wind-toggle" aria-label="Pause wind animation" title="Pause wind animation"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></button>
+            <button type="button" class="wind-toggle" aria-label="Pause wind animation" title="Pause wind animation" hidden><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></button>
           </figure>
           <div class="hero-copy">
             <p class="eyebrow">URBAN WIND ENGINEERING</p>
@@ -275,31 +263,91 @@
     (() => {
       const banner = document.querySelector('.urban-banner');
       if (!banner) return;
-      const art = banner.querySelector('.urban-art');
+      const canvas = banner.querySelector('.urban-wind-canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
       const control = banner.querySelector('.wind-toggle');
       const icon = control.querySelector('path');
-      const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let paused = preference.matches;
-      function render() {
-        banner.classList.toggle('wind-paused', paused);
-        if (paused) { if (typeof art.pauseAnimations === 'function') art.pauseAnimations(); }
-        else { if (typeof art.unpauseAnimations === 'function') art.unpauseAnimations(); }
-        const label = paused ? 'Play wind animation' : 'Pause wind animation';
-        control.setAttribute('aria-label', label);
-        control.title = label;
-        icon.setAttribute('d', paused ? 'M5 3l8 5-8 5Z' : 'M4 3h3v10H4zm5 0h3v10H9z');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const tracks = [...banner.querySelectorAll('.wind-track')].map(path => {
+        const length = path.getTotalLength();
+        const points = Array.from({length:401}, (_,i) => {
+          const p = path.getPointAtLength(length*i/400);
+          return {x:p.x,y:p.y};
+        });
+        return {length,points};
+      });
+      const particles = Array.from({length:84}, (_,i) => ({
+        track:tracks[i%tracks.length], progress:Math.random(),
+        speed:70+Math.random()*88, tail:12+Math.random()*35,
+        offset:(Math.random()-.5)*12, alpha:.30+Math.random()*.48
+      }));
+      let width=0,height=0,scale=1,offsetX=0,offsetY=0,dpr=1,frame=0,last=0;
+      let paused=reduced.matches;
+      function point(track, t) {
+        const q=Math.max(0,Math.min(400,t*400));
+        const j=Math.min(399,Math.floor(q)),v=q-j;
+        const a=track.points[j],b=track.points[j+1];
+        return {x:a.x+(b.x-a.x)*v,y:a.y+(b.y-a.y)*v};
       }
-      control.addEventListener('click', () => {
-        paused = !paused;
-        banner.classList.toggle('wind-user-play', !paused);
-        render();
-      });
-      if (preference.addEventListener) preference.addEventListener('change', e => {
-        paused = e.matches;
-        banner.classList.remove('wind-user-play');
-        render();
-      });
-      render();
+      function resize() {
+        const r=canvas.getBoundingClientRect();
+        width=r.width; height=r.height;
+        if(!width||!height) return;
+        dpr=Math.min(window.devicePixelRatio||1,2);
+        canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
+        scale=Math.max(width/1000,height/254);
+        offsetX=width-1000*scale; offsetY=height-254*scale;
+        draw(0);
+      }
+      function draw(dt) {
+        if(!width||!height) return;
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.clearRect(0,0,width,height);
+        ctx.translate(offsetX,offsetY); ctx.scale(scale,scale);
+        ctx.lineCap='round'; ctx.lineJoin='round';
+        for(const p of particles) {
+          p.progress=(p.progress+dt*p.speed/p.track.length)%1;
+          const end=p.progress,start=Math.max(0,end-p.tail/p.track.length);
+          const head=point(p.track,end),tail=point(p.track,start);
+          if(head.x< -50||head.x>1050) continue;
+          const color=head.y>108?'242,250,255':'38,111,165';
+          const grad=ctx.createLinearGradient(tail.x,tail.y+p.offset,head.x,head.y+p.offset);
+          grad.addColorStop(0,'rgba('+color+',0)');
+          grad.addColorStop(1,'rgba('+color+','+p.alpha+')');
+          ctx.strokeStyle=grad; ctx.lineWidth=1.25;
+          ctx.beginPath();
+          for(let j=0;j<=6;j++){
+            const v=point(p.track,start+(end-start)*j/6);
+            if(j===0)ctx.moveTo(v.x,v.y+p.offset);
+            else ctx.lineTo(v.x,v.y+p.offset);
+          }
+          ctx.stroke();
+        }
+      }
+      function tick(now) {
+        frame=0;
+        if(paused||document.hidden){last=0;return;}
+        const dt=last?Math.min(.045,(now-last)/1000):0;
+        last=now;draw(dt);
+        frame=requestAnimationFrame(tick);
+      }
+      function sync() {
+        if(frame)cancelAnimationFrame(frame);
+        frame=0;last=0;
+        if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);
+        const label=paused?'Play wind animation':'Pause wind animation';
+        control.setAttribute('aria-label',label);control.title=label;
+        icon.setAttribute('d',paused?'M5 3l8 5-8 5Z':'M4 3h3v10H4zm5 0h3v10H9z');
+      }
+      control.hidden=false;
+      banner.classList.add('wind-ready');
+      control.addEventListener('click',()=>{paused=!paused;sync();});
+      document.addEventListener('visibilitychange',sync);
+      if(reduced.addEventListener) reduced.addEventListener('change',e=>{paused=e.matches;sync();});
+      if(typeof ResizeObserver==='function') new ResizeObserver(resize).observe(canvas);
+      else window.addEventListener('resize',resize);
+      resize();sync();
     })();
   </script>
 </body>
