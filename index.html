@@ -29,12 +29,7 @@
     .urban-banner .urban-kicker { margin:0 0 10px; color:#3f6182; font-size:.65rem; font-weight:650; letter-spacing:.16em; }
     .urban-banner .urban-motto { margin:0; font-family:Georgia,"Times New Roman",serif; color:#1e3852; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.18; letter-spacing:-.045em; font-weight:400; }
     .urban-banner .urban-subtitle { margin:11px 0 0; color:#41586f; font-size:.78rem; line-height:1.5; }
-    .urban-banner .wind-toggle {
-      position:absolute; z-index:3; right:9px; bottom:8px; width:28px; height:28px;
-      border:1px solid #bacfdf; border-radius:50%; background:rgba(242,248,253,.94);
-      color:#406481; cursor:pointer; display:grid; place-items:center; padding:0;
-    }
-    .urban-banner .wind-toggle:hover { background:#fff; }
+
     .urban-banner .wind-fallback { opacity:.23; }
     .urban-banner.wind-ready .wind-fallback { opacity:.09; }
     @media(max-width:760px) {
@@ -104,7 +99,7 @@
               <p class="urban-motto">Making the invisible<br>wind visible.</p>
               <p class="urban-subtitle">From urban observations to intelligent flow prediction.</p>
             </figcaption>
-            <button type="button" class="wind-toggle" aria-label="Pause wind animation" title="Pause wind animation" hidden><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></button>
+
           </figure>
           <div class="hero-copy">
             <p class="eyebrow">URBAN WIND ENGINEERING</p>
@@ -266,8 +261,7 @@
       const canvas = banner.querySelector('.urban-wind-canvas');
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
-      const control = banner.querySelector('.wind-toggle');
-      const icon = control.querySelector('path');
+
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       const tracks = [...banner.querySelectorAll('.wind-track')].map(path => {
         const length = path.getTotalLength();
@@ -380,9 +374,7 @@
         if(frame)cancelAnimationFrame(frame);
         frame=0;last=0;
         if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);
-        const label=paused?'Play wind animation':'Pause wind animation';
-        control.setAttribute('aria-label',label);control.title=label;
-        icon.setAttribute('d',paused?'M5 3l8 5-8 5Z':'M4 3h3v10H4zm5 0h3v10H9z');
+
       }
       banner.addEventListener('pointerenter',movePointer);
       banner.addEventListener('pointermove',movePointer);
@@ -390,9 +382,9 @@
       banner.addEventListener('pointerleave',releasePointer);
       banner.addEventListener('pointercancel',releasePointer);
       banner.addEventListener('pointerup',e=>{if(e.pointerType==='touch')releasePointer();});
-      control.hidden=false;
+
       banner.classList.add('wind-ready');
-      control.addEventListener('click',()=>{paused=!paused;sync();});
+
       document.addEventListener('visibilitychange',sync);
       if(reduced.addEventListener) reduced.addEventListener('change',e=>{paused=e.matches;sync();});
       if(typeof ResizeObserver==='function') new ResizeObserver(resize).observe(canvas);
