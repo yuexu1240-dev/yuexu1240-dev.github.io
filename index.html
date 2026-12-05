@@ -40,19 +40,20 @@
     .urban-banner .urban-caption {
       position:relative; z-index:2; padding:35px 24px 30px; width:47%;
       pointer-events:none;
-      background:linear-gradient(90deg,#eaf2f9 0%,rgba(234,242,249,.93) 64%,rgba(234,242,249,0) 100%);
+      background:linear-gradient(90deg,rgba(234,242,249,.68) 0%,rgba(234,242,249,.55) 64%,rgba(234,242,249,0) 100%);
     }
     .urban-banner .urban-kicker { margin:0 0 10px; color:#3f6182; font-size:.65rem; font-weight:650; letter-spacing:.16em; }
     .urban-banner .urban-motto { margin:0; font-family:Georgia,"Times New Roman",serif; color:#1e3852; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.18; letter-spacing:-.045em; font-weight:400; }
     .urban-banner .urban-subtitle { margin:11px 0 0; color:#41586f; font-size:.78rem; line-height:1.5; }
 
     .urban-banner .wind-fallback { opacity:.23; }
-    .urban-banner.wind-ready .wind-fallback { opacity:.09; }
+    .urban-banner.wind-ready .wind-fallback { opacity:.10; }
     @media(max-width:760px) {
       .hero:has(.urban-banner) { padding-top:20px; row-gap:22px; }
       .hero .urban-banner { min-height:330px; }
-      .urban-banner .urban-caption { width:100%; padding:15px 17px 0; background:linear-gradient(180deg,#eaf2f9 0%,rgba(234,242,249,.9) 66%,transparent 100%); }
-      .urban-banner .urban-art,.urban-banner .urban-wind-canvas { top:auto; height:222px; }
+      .urban-banner .urban-caption { width:100%; padding:15px 17px 0; background:linear-gradient(180deg,rgba(234,242,249,.77) 0%,rgba(234,242,249,.60) 66%,transparent 100%); }
+      .urban-banner .urban-art { top:auto; height:222px; }
+      .urban-banner .urban-wind-canvas { top:0; height:100%; }
       .urban-banner .urban-motto { font-size:1.55rem; }
       .urban-banner .urban-kicker { margin-bottom:6px; }
       .urban-banner .urban-subtitle { margin-top:7px; }
@@ -134,7 +135,7 @@
 <g data-building="b092"><polygon points="719.21,235.22 708.93,241.45 708.93,229.89 719.21,223.66" fill="#97979a" stroke="#90949a" stroke-width="0.25" stroke-linejoin="round" opacity="1"/><polygon points="708.93,241.45 687.25,237.07 687.25,225.51 708.93,229.89" fill="#bbbbbe" stroke="#90949a" stroke-width="0.25" stroke-linejoin="round" opacity="1"/><polygon points="697.52,219.28 719.21,223.66 708.93,229.89 687.25,225.51" fill="#e6e8eb" stroke="#a4a8ae" stroke-width="0.35" stroke-linejoin="round" opacity="1"/></g>
 <g data-building="b066"><polygon points="630.24,242.41 624.93,239.79 624.93,173.33 630.24,175.96" fill="#c0c0c3" stroke="#90949a" stroke-width="0.25" stroke-linejoin="round" opacity="1"/><polygon points="657.16,248.11 630.24,242.41 630.24,175.96 657.16,181.66" fill="#bbbbbe" stroke="#90949a" stroke-width="0.25" stroke-linejoin="round" opacity="1"/><polygon points="664.87,243.44 657.16,248.11 657.16,181.66 664.87,176.99" fill="#97979a" stroke="#90949a" stroke-width="0.25" stroke-linejoin="round" opacity="1"/><polygon points="664.87,176.99 657.16,181.66 630.24,175.96 624.93,173.33 625.54,169.82 648.97,155.61 662.32,158.31" fill="#e6e8eb" stroke="#a4a8ae" stroke-width="0.35" stroke-linejoin="round" opacity="1"/></g>
 <g data-building="b101"><polygon points="771.82,237.03 751.6,249.29 751.6,237.74 771.82,225.48" fill="#97979a" stroke="#90949a" stroke-width="0.25" stroke-linejoin="round" opacity="1"/><polygon points="751.6,249.29 719.35,242.78 719.35,231.22 751.6,237.74" fill="#bbbbbe" stroke="#90949a" stroke-width="0.25" stroke-linejoin="round" opacity="1"/><polygon points="739.57,218.96 771.82,225.48 751.6,237.74 719.35,231.22" fill="#e6e8eb" stroke="#a4a8ae" stroke-width="0.35" stroke-linejoin="round" opacity="1"/></g></g>
-              <g class="wind-fallback" stroke="#769bb9" fill="none" stroke-width=".7"><path class="wind-track" d="M-100 32C130 10 252 58 423 34S630 5 788 33S953 50 1100 21"/><path class="wind-track" d="M-100 49C145 25 240 73 421 51S630 21 785 49S961 67 1100 40"/><path class="wind-track" d="M-100 68C160 42 262 94 433 70S638 42 789 68S948 86 1100 56"/><path class="wind-track" d="M-100 90C158 67 276 115 448 91S650 67 805 90S964 111 1100 78"/><path class="wind-track" d="M-100 117C148 85 282 145 447 118S654 97 803 117S968 136 1100 106"/><path class="wind-track" d="M-100 143C147 117 291 170 455 145S665 125 813 148S976 165 1100 139"/><path class="wind-track" d="M-100 174C147 148 289 201 452 174S657 156 816 177S976 192 1100 165"/></g>
+              <g class="wind-fallback" stroke="#769bb9" fill="none" stroke-width=".65"><path class="wind-track" d="M-100 3.00 C 105 -4.00 245 10.00 415 4.00 S 635 -4.00 790 5.00 S 960 10.00 1100 0.00"/><path class="wind-track" d="M-100 14.76 C 105 7.07 245 22.45 415 15.76 S 635 7.07 790 16.76 S 960 22.45 1100 11.76"/><path class="wind-track" d="M-100 26.52 C 105 17.15 245 35.89 415 27.52 S 635 17.15 790 28.52 S 960 35.89 1100 23.52"/><path class="wind-track" d="M-100 38.28 C 105 27.15 245 49.41 415 39.28 S 635 27.15 790 40.28 S 960 49.41 1100 35.28"/><path class="wind-track" d="M-100 50.04 C 105 38.05 245 62.03 415 51.04 S 635 38.05 790 52.04 S 960 62.03 1100 47.04"/><path class="wind-track" d="M-100 61.80 C 105 50.32 245 73.28 415 62.80 S 635 50.32 790 63.80 S 960 73.28 1100 58.80"/><path class="wind-track" d="M-100 73.56 C 105 63.68 245 83.44 415 74.56 S 635 63.68 790 75.56 S 960 83.44 1100 70.56"/><path class="wind-track" d="M-100 85.32 C 105 77.25 245 93.39 415 86.32 S 635 77.25 790 87.32 S 960 93.39 1100 82.32"/><path class="wind-track" d="M-100 97.08 C 105 90.03 245 104.13 415 98.08 S 635 90.03 790 99.08 S 960 104.13 1100 94.08"/><path class="wind-track" d="M-100 108.84 C 105 101.46 245 116.22 415 109.84 S 635 101.46 790 110.84 S 960 116.22 1100 105.84"/><path class="wind-track" d="M-100 120.60 C 105 111.73 245 129.47 415 121.60 S 635 111.73 790 122.60 S 960 129.47 1100 117.60"/><path class="wind-track" d="M-100 132.36 C 105 121.65 245 143.07 415 133.36 S 635 121.65 790 134.36 S 960 143.07 1100 129.36"/><path class="wind-track" d="M-100 144.12 C 105 132.24 245 156.00 415 145.12 S 635 132.24 790 146.12 S 960 156.00 1100 141.12"/><path class="wind-track" d="M-100 155.88 C 105 144.13 245 167.63 415 156.88 S 635 144.13 790 157.88 S 960 167.63 1100 152.88"/><path class="wind-track" d="M-100 167.64 C 105 157.27 245 178.01 415 168.64 S 635 157.27 790 169.64 S 960 178.01 1100 164.64"/><path class="wind-track" d="M-100 179.40 C 105 170.88 245 187.92 415 180.40 S 635 170.88 790 181.40 S 960 187.92 1100 176.40"/><path class="wind-track" d="M-100 191.16 C 105 183.96 245 198.36 415 192.16 S 635 183.96 790 193.16 S 960 198.36 1100 188.16"/><path class="wind-track" d="M-100 202.92 C 105 195.77 245 210.07 415 203.92 S 635 195.77 790 204.92 S 960 210.07 1100 199.92"/><path class="wind-track" d="M-100 214.68 C 105 206.28 245 223.08 415 215.68 S 635 206.28 790 216.68 S 960 223.08 1100 211.68"/><path class="wind-track" d="M-100 226.44 C 105 216.19 245 236.69 415 227.44 S 635 216.19 790 228.44 S 960 236.69 1100 223.44"/><path class="wind-track" d="M-100 238.20 C 105 226.52 245 249.88 415 239.20 S 635 226.52 790 240.20 S 960 249.88 1100 235.20"/><path class="wind-track" d="M-100 249.96 C 105 238.04 245 261.88 415 250.96 S 635 238.04 790 251.96 S 960 261.88 1100 246.96"/><path class="wind-track" d="M-100 261.72 C 105 250.89 245 272.55 415 262.72 S 635 250.89 790 263.72 S 960 272.55 1100 258.72"/><path class="wind-track" d="M-100 273.48 C 105 264.48 245 282.48 415 274.48 S 635 264.48 790 275.48 S 960 282.48 1100 270.48"/><path class="wind-track" d="M-100 285.24 C 105 277.79 245 292.69 415 286.24 S 635 277.79 790 287.24 S 960 292.69 1100 282.24"/><path class="wind-track" d="M-100 297.00 C 105 289.97 245 304.03 415 298.00 S 635 289.97 790 299.00 S 960 304.03 1100 294.00"/></g>
             </svg>
             <canvas class="urban-wind-canvas" aria-hidden="true"></canvas>
             <figcaption class="urban-caption">
@@ -314,10 +315,10 @@
         });
         return {length,points};
       });
-      const particles = Array.from({length:84}, (_,i) => ({
-        track:tracks[i%tracks.length], progress:Math.random(),
-        speed:70+Math.random()*88, tail:12+Math.random()*35,
-        offset:(Math.random()-.5)*12, alpha:.30+Math.random()*.48
+      const particles = Array.from({length:468}, (_,i) => ({
+        track:tracks[i%tracks.length], progress:((Math.floor(i/tracks.length)+Math.random()*.85)/18)%1,
+        speed:175+Math.random()*155, tail:20+Math.random()*39,
+        offset:(Math.random()-.5)*7, alpha:.28+Math.random()*.48, light:i%4===0
       }));
       let width=0,height=0,scale=1,offsetX=0,offsetY=0,dpr=1,frame=0,last=0;
       let paused=false;
@@ -393,14 +394,15 @@
           const rawHead=point(p.track,end);
           const head=bend(rawHead,p.offset),tail=bend(point(p.track,start),p.offset);
           if(head.x< -50||head.x>1050) continue;
-          const color=rawHead.y>108?'242,250,255':'38,111,165';
+          const overCity=rawHead.x>430&&rawHead.y>55&&rawHead.y<282;
+          const color=overCity&&p.light?'248,252,255':'44,120,175';
           const grad=ctx.createLinearGradient(tail.x,tail.y,head.x,head.y);
           grad.addColorStop(0,'rgba('+color+',0)');
-          grad.addColorStop(1,'rgba('+color+','+p.alpha+')');
-          ctx.strokeStyle=grad; ctx.lineWidth=1.45;
+          grad.addColorStop(1,'rgba('+color+','+(p.alpha*(rawHead.x<400?.70:1))+')');
+          ctx.strokeStyle=grad; ctx.lineWidth=1.25;
           ctx.beginPath();
-          for(let j=0;j<=12;j++){
-            const v=bend(point(p.track,start+(end-start)*j/12),p.offset);
+          for(let j=0;j<=8;j++){
+            const v=bend(point(p.track,start+(end-start)*j/8),p.offset);
             if(j===0)ctx.moveTo(v.x,v.y);
             else ctx.lineTo(v.x,v.y);
           }
