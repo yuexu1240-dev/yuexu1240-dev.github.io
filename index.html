@@ -429,9 +429,29 @@
         if(mag>2.25){u*=2.25/mag;v*=2.25/mag;}
         return [u,v];
       }
-      const particles=Array.from({length:468},(_,i)=>({x:0,y:0,age:0,speed:175+Math.random()*155,alpha:.28+Math.random()*.48,light:i%4===0,trail:[]}));
+      // Keep the background airy while maintaining a dedicated, dense
+      // population in the open streets and wakes of the projected city.
+      const citySeeds=[];
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+        const k=j*nx+i,x=x0+(i+.5)*step,y=y0+(j+.5)*step;
+        if(!solid[k]&&dist[k]>=1&&x>=465&&x<=975&&y>=15&&y<=285){
+          const near=dist[k]<=10;
+          citySeeds.push({x,y});
+          if(near)citySeeds.push({x,y},{x,y});
+        }
+      }
+      const particles=Array.from({length:800},(_,i)=>({
+        x:0,y:0,age:0,speed:175+Math.random()*155,
+        alpha:.32+Math.random()*.43,light:i%5===0,
+        local:i>=340,trail:[],length:i>=340?85+Math.random()*45:65+Math.random()*35
+      }));
       function seed(p,initial=false){
         let x=-65,y=0;
+        if(p.local&&citySeeds.length){
+          const q=citySeeds[Math.floor(Math.random()*citySeeds.length)];
+          x=q.x;y=q.y;
+          p.x=x;p.y=y;p.age=0;p.trail=[{x,y}];return;
+        }
         for(let n=0;n<35;n++){
           x=initial?-65+Math.random()*1130:-65-Math.random()*30;
           y=-18+Math.random()*336;
@@ -443,7 +463,7 @@
       particles.forEach(p=>seed(p,true));
       function advance(p,dt){
         p.age+=dt;
-        if(p.age>22||p.x>1075||p.x< -99||p.y< -35||p.y>333||blocked(p.x,p.y)){seed(p);return;}
+        if((p.local&&(p.x>1010||p.x<445||p.y< -5||p.y>305||p.age>6+2*(p.speed/330)))||p.age>22||p.x>1075||p.x< -99||p.y< -35||p.y>333||blocked(p.x,p.y)){seed(p);return;}
         const sub=Math.max(1,Math.ceil(dt*p.speed/2.8)),h=dt/sub;
         let moved=false;
         for(let k=0;k<sub;k++){
@@ -458,8 +478,8 @@
         if(moved){
           const prev=p.trail[p.trail.length-1];
           if(Math.hypot(p.x-prev.x,p.y-prev.y)>.8)p.trail.push({x:p.x,y:p.y});
-          if(p.trail.length>11)p.trail.shift();
-          while(p.trail.length>2&&Math.hypot(p.x-p.trail[0].x,p.y-p.trail[0].y)>65)p.trail.shift();
+          if(p.trail.length>48)p.trail.shift();
+          while(p.trail.length>2&&Math.hypot(p.x-p.trail[0].x,p.y-p.trail[0].y)>p.length)p.trail.shift();
         }
       }
       function resize(){
@@ -484,7 +504,7 @@
           if(dt>0)advance(p,dt);
           if(p.trail.length<2)continue;
           const a=p.trail[0],b=p.trail[p.trail.length-1];
-          const color=p.light&&p.x>430&&p.y>55&&p.y<282?'241,249,255':'44,120,175';
+          const color=p.light&&p.x>430&&p.y>55&&p.y<282?'146,190,220':'38,111,165';
           const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
           grad.addColorStop(0,'rgba('+color+',0)');
           grad.addColorStop(1,'rgba('+color+','+(p.alpha*(p.x<400?.72:1))+')');
