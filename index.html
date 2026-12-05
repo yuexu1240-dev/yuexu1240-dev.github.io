@@ -265,300 +265,286 @@
   <p id="copy-status" role="status" aria-live="polite" class="sr-only"></p>
   <script src="./script.js?v=20261201-gif-3"></script>
   <script id="urban-animation-control">
-    (() => {
-      const banner=document.querySelector('.urban-banner');
-      if(!banner)return;
-      const canvas=banner.querySelector('.urban-wind-canvas');
-      const art=banner.querySelector('.urban-art');
-      const ctx=canvas.getContext('2d');
-      if(!ctx||!art)return;
-      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-      // Illustrative 2-D potential-flow approximation on the vertical-section building
-      // outlines. This is a visual model, not a physical 3-D CFD solution.
-      const step=3, x0=-100,y0=-40,nx=401,ny=141,N=nx*ny;
-      const mask=document.createElement('canvas');
-      mask.width=nx;mask.height=ny;
-      const m=mask.getContext('2d',{willReadFrequently:true});
-      if(!m)return;
-      m.setTransform(1/step,0,0,1/step,-x0/step,-y0/step);
-      m.fillStyle='#000';
-      for(const poly of art.querySelectorAll('[data-building] polygon')){
-        const p=poly.points;
-        if(!p.numberOfItems)continue;
-        m.beginPath();
-        for(let i=0;i<p.numberOfItems;i++){
-          const v=p.getItem(i);
-          if(i===0)m.moveTo(v.x,v.y);else m.lineTo(v.x,v.y);
-        }
-        m.closePath();m.fill();
+(() => {
+  const banner=document.querySelector('.urban-banner');
+  if(!banner)return;
+  const canvas=banner.querySelector('.urban-wind-canvas'),art=banner.querySelector('.urban-art');
+  const ctx=canvas.getContext('2d');if(!ctx||!art)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const polygons=[...art.querySelectorAll('[data-building] polygon')].map(poly=>Array.from({length:poly.points.numberOfItems},(_,i)=>{const p=poly.points.getItem(i);return [p.x,p.y];}));
+  function createUrbanFluid(polygons) {
+  // MAC staggered grid; velocities measured in grid cells per second.
+  // Interactive, low-resolution incompressible Navier-Stokes approximation.
+  const h=2.5,x0=350,y0=-21,nx=308,ny=132,stride=nx+1,N=nx*ny;
+  const dt=.025,nu=.12;
+  const solid=new Uint8Array(N);
+  function inside(x,y,poly){
+    let yes=false;
+    for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+      const a=poly[i],b=poly[j];
+      if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])yes=!yes;
+    }
+    return yes;
+  }
+  for(const poly of polygons){
+    const xx=poly.map(p=>p[0]),yy=poly.map(p=>p[1]);
+    const l=Math.max(0,Math.floor((Math.min(...xx)-x0)/h));
+    const r=Math.min(nx-1,Math.floor((Math.max(...xx)-x0)/h));
+    const t=Math.max(0,Math.floor((Math.min(...yy)-y0)/h));
+    const b=Math.min(ny-1,Math.floor((Math.max(...yy)-y0)/h));
+    for(let j=t;j<=b;j++)for(let i=l;i<=r;i++)
+      if(inside(x0+(i+.5)*h,y0+(j+.5)*h,poly))solid[j*nx+i]=1;
+  }
+  const UM=stride*ny,VM=nx*(ny+1);
+  let u=new Float32Array(UM),v=new Float32Array(VM),un=new Float32Array(UM),vn=new Float32Array(VM);
+  const openU=new Uint8Array(UM),openV=new Uint8Array(VM);
+  const dampU=new Float32Array(UM),dampV=new Float32Array(VM);
+  const p=new Float32Array(N),div=new Float32Array(N),inv=new Float32Array(N);
+  const L=new Int32Array(N).fill(-1),R=new Int32Array(N).fill(-1),T=new Int32Array(N).fill(-1),B=new Int32Array(N).fill(-1);
+  const fluid=[];
+  function air(i,j){return i>=0&&i<nx&&j>=0&&j<ny&&!solid[j*nx+i];}
+  function inlet(y){return 47*Math.pow(Math.max(.025,(ny-y)/ny),.20);}
+  for(let j=0;j<ny;j++)for(let i=0;i<=nx;i++){
+    const k=j*stride+i;
+    if((i===0?air(0,j):i===nx?air(nx-1,j):air(i-1,j)&&air(i,j))){
+      openU[k]=1;u[k]=inlet(j+.5);
+      const wall=j===ny-1||(j>0&&((i>0&&!air(i-1,j-1))||(i<nx&&!air(i,j-1))))||
+        (j<ny-1&&((i>0&&!air(i-1,j+1))||(i<nx&&!air(i,j+1))));
+      dampU[k]=wall?.88:1;
+    }
+  }
+  for(let j=1;j<ny;j++)for(let i=0;i<nx;i++){
+    const k=j*nx+i;
+    if(air(i,j-1)&&air(i,j)){
+      openV[k]=1;
+      const wall=(i>0&&(!air(i-1,j-1)||!air(i-1,j)))||(i<nx-1&&(!air(i+1,j-1)||!air(i+1,j)));
+      dampV[k]=wall?.88:1;
+    }
+  }
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const k=j*nx+i;if(solid[k])continue;
+    let n=0;
+    if(air(i-1,j)){L[k]=k-1;n++;}
+    if(air(i+1,j)){R[k]=k+1;n++;}else if(i===nx-1)n++; // pressure outlet
+    if(air(i,j-1)){T[k]=k-nx;n++;}
+    if(air(i,j+1)){B[k]=k+nx;n++;}
+    if(n){inv[k]=1/n;fluid.push(k);}
+  }
+  const cells=Int32Array.from(fluid);
+  function sample(a,w,hh,x,y){
+    x=Math.max(0,Math.min(w-1.001,x));y=Math.max(0,Math.min(hh-1.001,y));
+    const i=Math.floor(x),j=Math.floor(y),s=x-i,t=y-j,k=j*w+i;
+    return (1-t)*(a[k]*(1-s)+a[k+1]*s)+t*(a[k+w]*(1-s)+a[k+w+1]*s);
+  }
+  function su(x,y){return sample(u,stride,ny,x,y-.5);}
+  function sv(x,y){return sample(v,nx,ny+1,x-.5,y);}
+  function blockedGrid(x,y){
+    if(y>=ny)return true;
+    const i=Math.floor(x),j=Math.floor(y);
+    return i>=0&&i<nx&&j>=0&&j<ny&&solid[j*nx+i]!==0;
+  }
+  function boundary(){
+    for(let j=0;j<ny;j++){
+      const k=j*stride;u[k]=openU[k]?inlet(j+.5):0;
+      u[k+nx]=openU[k+nx]?u[k+nx-1]:0;
+    }
+  }
+  function project(iterations){
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const k=j*nx+i;if(!inv[k]){p[k]=0;continue;}
+      div[k]=u[j*stride+i+1]-u[j*stride+i]+v[k+nx]-v[k];
+      p[k]*=.72;
+    }
+    for(let iter=0;iter<iterations;iter++){
+      for(let q=0;q<cells.length;q++){
+        const k=cells[q];
+        const sum=(L[k]>=0?p[L[k]]:0)+(R[k]>=0?p[R[k]]:0)+(T[k]>=0?p[T[k]]:0)+(B[k]>=0?p[B[k]]:0);
+        p[k]+=1.82*((sum-div[k])*inv[k]-p[k]);
       }
-      // Ground is an impermeable boundary extending across the full domain.
-      m.fillRect(x0,309,nx*step,y0+ny*step-309);
-      const pixels=m.getImageData(0,0,nx,ny).data;
-      const solid=new Uint8Array(N),phi=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),dist=new Float32Array(N);
-      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
-        const k=j*nx+i;solid[k]=pixels[k*4+3]>72?1:0;
-        phi[k]=i*step;dist[k]=solid[k]?0:1e4;
+    }
+    for(let j=0;j<ny;j++)for(let i=1;i<=nx;i++){
+      const k=j*stride+i;
+      if(openU[k])u[k]-=(i===nx?0:p[j*nx+i])-p[j*nx+i-1];else u[k]=0;
+    }
+    for(let j=1;j<ny;j++)for(let i=0;i<nx;i++){
+      const k=j*nx+i;
+      if(openV[k])v[k]-=p[k]-p[k-nx];else v[k]=0;
+    }
+  }
+  function step(pointer=null){
+    const diffuse=nu*dt;
+    const px=pointer?(pointer.x-x0)/h:0,py=pointer?(pointer.y-y0)/h:0,ps=pointer?pointer.s:0;
+    for(let j=0;j<ny;j++)for(let i=1;i<nx;i++){
+      const k=j*stride+i;if(!openU[k]){un[k]=0;continue;}
+      const x=i,y=j+.5;
+      const a=u[k],b=sv(x,y);
+      const mx=x-.5*dt*a,my=y-.5*dt*b;
+      let bx=x-dt*su(mx,my),by=y-dt*sv(mx,my);
+      if(blockedGrid(bx,by)){bx=mx;by=my;}
+      if(blockedGrid(bx,by)){bx=x;by=y;}
+      const lap=u[k-1]+u[k+1]+(j?u[k-stride]:a)+(j<ny-1?u[k+stride]:0)-4*a;
+      let val=(su(bx,by)+diffuse*lap)*dampU[k];
+      if(ps>.005&&Math.abs(x-px)<45&&Math.abs(y-py)<45){
+        const dx=x-px,dy=y-py,e=ps*Math.exp(-(dx*dx+dy*dy)/175);
+        val+=dt*e*(-70-7*dx);
       }
-      // Relax Laplace's equation with zero normal flux at solid boundaries.
-      for(let sweep=0;sweep<320;sweep++){
-        for(let j=0;j<ny;j++)for(let i=1;i<nx-1;i++){
-          const k=j*nx+i;if(solid[k])continue;
-          let sum=0,count=0;
-          if(!solid[k-1]){sum+=phi[k-1];count++;}
-          if(!solid[k+1]){sum+=phi[k+1];count++;}
-          if(j>0&&!solid[k-nx]){sum+=phi[k-nx];count++;}
-          if(j<ny-1&&!solid[k+nx]){sum+=phi[k+nx];count++;}
-          if(count)phi[k]+=1.78*(sum/count-phi[k]);
-        }
+      un[k]=Math.max(-110,Math.min(110,val));
+    }
+    for(let j=1;j<ny;j++)for(let i=0;i<nx;i++){
+      const k=j*nx+i;if(!openV[k]){vn[k]=0;continue;}
+      const x=i+.5,y=j,a=su(x,y),b=v[k];
+      const mx=x-.5*dt*a,my=y-.5*dt*b;
+      let bx=x-dt*su(mx,my),by=y-dt*sv(mx,my);
+      if(blockedGrid(bx,by)){bx=mx;by=my;}
+      if(blockedGrid(bx,by)){bx=x;by=y;}
+      const lap=(i?v[k-1]:b)+(i<nx-1?v[k+1]:b)+v[k-nx]+v[k+nx]-4*b;
+      let val=(sv(bx,by)+diffuse*lap)*dampV[k];
+      if(ps>.005&&Math.abs(x-px)<45&&Math.abs(y-py)<45){
+        const dx=x-px,dy=y-py,e=ps*Math.exp(-(dx*dx+dy*dy)/175);
+        val+=dt*e*12*dy;
       }
-      // Chamfer distance to the obstacle surface for a small clearance margin.
-      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
-        const k=j*nx+i;
-        if(i)dist[k]=Math.min(dist[k],dist[k-1]+1);
-        if(j)dist[k]=Math.min(dist[k],dist[k-nx]+1);
-        if(i&&j)dist[k]=Math.min(dist[k],dist[k-nx-1]+1.414);
-        if(i<nx-1&&j)dist[k]=Math.min(dist[k],dist[k-nx+1]+1.414);
+      vn[k]=Math.max(-110,Math.min(110,val));
+    }
+    [u,un]=[un,u];[v,vn]=[vn,v];boundary();project(30);
+  }
+  function velocity(x,y){
+    const gx=(x-x0)/h,gy=(y-y0)/h;
+    if(gx<0)return [h*inlet(Math.max(0,Math.min(ny-.5,gy))),0];
+    if(gy>=ny||blockedGrid(gx,gy))return [0,0];
+    return [h*su(gx,gy),h*sv(gx,gy)];
+  }
+  function stats(){
+    let max=0,sum=0,reverse=0,maxSpeed=0;
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const k=j*nx+i;if(!inv[k])continue;
+      const d=u[j*stride+i+1]-u[j*stride+i]+v[k+nx]-v[k];
+      max=Math.max(max,Math.abs(d));sum+=d*d;
+      const a=u[j*stride+i],b=v[k];maxSpeed=Math.max(maxSpeed,Math.hypot(a,b));
+      if(a<-.3)reverse++;
+    }
+    return {rmsDivergence:Math.sqrt(sum/cells.length),maxDivergence:max,reverseCells:reverse,maxSpeed,fluidCells:cells.length};
+  }
+  boundary();project(240);
+  return {h,x0,y0,nx,ny,solid,dt,step,velocity,stats};
+}
+  const flow=createUrbanFluid(polygons);
+  const {h,x0,y0,nx,ny}=flow;
+  // Clip the visualization against the exact building faces and ground.
+  const mask=document.createElement('canvas');mask.width=1100;mask.height=380;
+  const m=mask.getContext('2d');if(!m)return;
+  m.translate(50,20);m.fillStyle='#000';
+  for(const poly of polygons){
+    m.beginPath();poly.forEach(([x,y],i)=>i?m.lineTo(x,y):m.moveTo(x,y));m.closePath();m.fill();
+  }
+  m.fillRect(-50,309,1100,60);
+  function blocked(x,y){
+    if(y>=309)return true;
+    const i=Math.floor((x-x0)/h),j=Math.floor((y-y0)/h);
+    return i>=0&&i<nx&&j>=0&&j<ny&&flow.solid[j*nx+i]!==0;
+  }
+  const seeds=[],canyonSeeds=[];
+  for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){
+    if(flow.solid[j*nx+i])continue;
+    const x=x0+(i+.5)*h,y=y0+(j+.5)*h;
+    if(x>=410&&x<=1030&&y>4&&y<307){
+      seeds.push({x,y});
+      if(y>190&&x<1000)canyonSeeds.push({x,y});
+    }
+  }
+  let width=0,height=0,scale=1,offsetX=0,offsetY=0,dpr=1,last=0,acc=0,frame=0,paused=false;
+  let motionScale=reduced.matches?.35:1;
+  const pointer={x:0,y:0,s:0,target:0};
+  const particles=Array.from({length:800},(_,i)=>({x:0,y:0,age:0,trail:[],local:i>=300,canyon:i>=600,alpha:.32+Math.random()*.43,length:i>=600?32+Math.random()*35:80+Math.random()*50,life:6+Math.random()*9}));
+  function seed(p,initial=false){
+    let x=-75,y=0;
+    const pool=p.canyon?canyonSeeds:seeds;
+    if(p.local&&pool.length){
+      const q=pool[Math.floor(Math.random()*pool.length)];x=q.x;y=q.y;
+    }else{
+      for(let n=0;n<50;n++){
+        x=initial?-65+Math.random()*1110:-65-Math.random()*25;
+        y=-12+Math.random()*316;
+        if(!blocked(x,y))break;
       }
-      for(let j=ny-1;j>=0;j--)for(let i=nx-1;i>=0;i--){
-        const k=j*nx+i;
-        if(i<nx-1)dist[k]=Math.min(dist[k],dist[k+1]+1);
-        if(j<ny-1)dist[k]=Math.min(dist[k],dist[k+nx]+1);
-        if(i<nx-1&&j<ny-1)dist[k]=Math.min(dist[k],dist[k+nx+1]+1.414);
-        if(i&&j<ny-1)dist[k]=Math.min(dist[k],dist[k+nx-1]+1.414);
-      }
-      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
-        const k=j*nx+i;if(solid[k])continue;
-        const l=i>0&&!solid[k-1]?phi[k-1]:phi[k];
-        const r=i<nx-1&&!solid[k+1]?phi[k+1]:phi[k];
-        const u=j>0&&!solid[k-nx]?phi[k-nx]:phi[k];
-        const d=j<ny-1&&!solid[k+nx]?phi[k+nx]:phi[k];
-        vx[k]=(i===0||i===nx-1)?1:(r-l)/(2*step);
-        vy[k]=(d-u)/(2*step);
-        if(dist[k]<3.5){
-          const gx=(i<nx-1?dist[k+1]:dist[k])-(i?dist[k-1]:dist[k]);
-          const gy=(j<ny-1?dist[k+nx]:dist[k])-(j?dist[k-nx]:dist[k]);
-          const h=Math.hypot(gx,gy)||1;
-          const push=(3.5-dist[k])*.21;
-          vx[k]+=push*gx/h;vy[k]+=push*gy/h;
-        }
-      }
-      function cell(x,y){
-        const i=Math.floor((x-x0)/step),j=Math.floor((y-y0)/step);
-        return i>=0&&i<nx&&j>=0&&j<ny?j*nx+i:-1;
-      }
-      function blocked(x,y){if(y>=309)return true;const k=cell(x,y);return k>=0&&solid[k]!==0;}
-      let width=0,height=0,scale=1,offsetX=0,offsetY=0,dpr=1,frame=0,last=0,time=0;
-      let paused=false,motionScale=reduced.matches?.35:1;
-      const pointer={x:0,y:0,s:0,target:0};
-      function pointerMove(e){
-        if(e.pointerType==='touch'&&e.type==='pointermove'&&!e.buttons)return;
-        const r=canvas.getBoundingClientRect();
-        const x=e.clientX-r.left,y=e.clientY-r.top;
-        if(x<0||x>r.width||y<0||y>r.height){pointer.target=0;return;}
-        pointer.x=(x-offsetX)/scale;pointer.y=(y-offsetY)/scale;pointer.target=1;
-      }
-      function pointerLeave(){pointer.target=0;}
-      // Alternating, exponentially decaying transverse wake motion behind
-      // the larger vertical-section obstacles; deliberately illustrative, not LES data.
-      const wakes=[...art.querySelectorAll('[data-building] polygon')].map(poly=>{
-        const b=poly.getBBox();
-        return {x:b.x+b.width,y:b.y+b.height*.46,w:Math.max(8,b.height*.48),L:Math.max(32,b.height*1.7),a:Math.min(.72,.24+b.height*.005),size:b.height*b.width};
-      }).sort((a,b)=>b.size-a.size).slice(0,10);
-      // A roof-driven recirculation correction in each actual street gap.
-      // All tracers use the same velocity field; no decorative orbit overlays.
-      const sectionBuildings=[...art.querySelectorAll('[data-building] polygon')]
-        .map(poly=>poly.getBBox()).sort((a,b)=>a.x-b.x);
-      const canyons=[];
-      for(let i=0;i<sectionBuildings.length-1;i++){
-        const a=sectionBuildings[i],b=sectionBuildings[i+1];
-        const left=a.x+a.width+1.5,right=b.x-1.5,W=right-left;
-        const roof=Math.max(a.y,b.y)+1.5;
-        const H=Math.min(307-roof,2.9*W);
-        if(W<6||H<7)continue;
-        canyons.push({left,right,W,roof,H,bottom:roof+H,phase:.13*left});
-      }
-      // Asymmetric, smoothly modulated streamfunction: roof-level flow is
-      // downwind, the return branch is upstream, and walls constrain tracers.
-      function canyonVelocity(q,x,y){
-        const X=(x-q.left)/q.W,Y=(y-q.roof)/q.H;
-        const pi=Math.PI,phase=time*.58+q.phase;
-        const skew=.15+.07*Math.sin(phase);
-        const sx=Math.sin(pi*X),sy=Math.sin(pi*Y);
-        const Fx=sx*sx*(1+skew*(2*X-1));
-        const dFx=pi*Math.sin(2*pi*X)*(1+skew*(2*X-1))+2*skew*sx*sx;
-        const Gy=sy*sy*(1+.22*(1-2*Y));
-        const dGy=pi*Math.sin(2*pi*Y)*(1+.22*(1-2*Y))-.44*sy*sy;
-        const A=.31*Math.min(q.W,q.H)*(1+.12*Math.sin(phase+.4));
-        return [A*Fx*dGy/q.H,-A*dFx*Gy/q.W];
-      }
-      function field(x,y){
-        const px=(x-x0)/step-.5,py=(y-y0)/step-.5;
-        const i=Math.floor(px),j=Math.floor(py),tx=px-i,ty=py-j;
-        let u=0,v=0,weight=0;
-        if(i>=0&&j>=0&&i<nx-1&&j<ny-1){
-          for(let b=0;b<2;b++)for(let a=0;a<2;a++){
-            const k=(j+b)*nx+i+a;if(solid[k])continue;
-            const w=(a?tx:1-tx)*(b?ty:1-ty);
-            u+=vx[k]*w;v+=vy[k]*w;weight+=w;
-          }
-        }
-        if(weight>.001){u/=weight;v/=weight;}else{u=1;v=0;}
-        for(const q of wakes){
-          const dx=x-q.x,dy=y-q.y;
-          if(dx<=0||dx>q.L*2.3||Math.abs(dy)>q.w*2.2)continue;
-          const e=Math.min(1,dx/18)*Math.exp(-dx/q.L-dy*dy/(q.w*q.w));
-          u-=.25*e;
-          v+=q.a*e*Math.sin(dx/17-time*4.3+q.x*.03+dy/q.w);
-        }
-        // The roof shear layer drives a continuous, weaker return flow.
-        // Smooth blending permits exchange at the mouth of each canyon.
-        for(const q of canyons){
-          if(x<=q.left||x>=q.right||y<=q.roof||y>=q.bottom)continue;
-          const X=(x-q.left)/q.W,Y=(y-q.roof)/q.H;
-          const [cu,cv]=canyonVelocity(q,x,y);
-          const t=Math.min(1,Y/.14);
-          const blend=.985*t*t*(3-2*t);
-          const side=Math.min(1,Math.min(X,1-X)*12);
-          const roofExchange=.09*Math.exp(-Y*7)*side;
-          u=u*(1-blend)+cu*blend+roofExchange;
-          v=v*(1-blend)+cv*blend;
-        }
-        if(pointer.s>.001){
-          const dx=x-pointer.x,dy=y-pointer.y,r=64/Math.max(.65,scale);
-          const e=pointer.s*Math.exp(-(dx*dx+dy*dy)/(r*r));
-          v+=Math.tanh(dy/6)*1.35*e;
-          u-=.55*e;
-        }
-        // Limit the visual advection speed and avoid numerical spikes.
-        const mag=Math.hypot(u,v);
-        if(mag>2.25){u*=2.25/mag;v*=2.25/mag;}
-        return [u,v];
-      }
-      // Keep the background airy while maintaining a dedicated, dense
-      // population in the open street canyons and wakes of the vertical section.
-      const citySeeds=[];
-      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
-        const k=j*nx+i,x=x0+(i+.5)*step,y=y0+(j+.5)*step;
-        if(!solid[k]&&dist[k]>=1&&x>=410&&x<=995&&y>=4&&y<307){
-          const near=dist[k]<=10;
-          citySeeds.push({x,y});
-          if(near)citySeeds.push({x,y},{x,y},{x,y});
-        }
-      }
-      const particles=Array.from({length:800},(_,i)=>({
-        x:0,y:0,age:0,speed:175+Math.random()*155,
-        alpha:.32+Math.random()*.43,light:i%5===0,
-        local:i>=340,canyon:i>=630,trail:[],length:i>=630?30+Math.random()*25:i>=340?85+Math.random()*45:65+Math.random()*35
-      }));
-      function seed(p,initial=false){
-        let x=-65,y=0;
-        if(p.canyon&&canyons.length){
-          for(let n=0;n<20;n++){
-            const q=canyons[Math.floor(Math.random()*canyons.length)];
-            x=q.left+q.W*(.16+Math.random()*.68);
-            y=q.roof+q.H*(.12+Math.random()*.76);
-            if(!blocked(x,y)){
-              p.x=x;p.y=y;p.age=Math.random()*2;p.trail=[{x,y}];return;
-            }
-          }
-        }
-        if(p.local&&citySeeds.length){
-          const q=citySeeds[Math.floor(Math.random()*citySeeds.length)];
-          x=q.x;y=q.y;
-          p.x=x;p.y=y;p.age=0;p.trail=[{x,y}];return;
-        }
-        for(let n=0;n<35;n++){
-          x=initial?-65+Math.random()*1130:-65-Math.random()*30;
-          y=-18+Math.random()*324;
-          if(!blocked(x,y))break;
-        }
-        if(blocked(x,y)){x=-75;y=Math.min(305,y);}
-        p.x=x;p.y=y;p.age=0;p.trail=[{x,y}];
-      }
-      particles.forEach(p=>seed(p,true));
-      function advance(p,dt){
-        p.age+=dt;
-        if((p.local&&(p.x>1040||p.x<390||p.y< -5||p.y>=309||p.age>(p.canyon?9:6)+2*(p.speed/330)))||p.age>22||p.x>1075||p.x< -99||p.y< -35||p.y>=309||blocked(p.x,p.y)){seed(p);return;}
-        const sub=Math.max(1,Math.ceil(dt*p.speed*2.25/2.4)),h=dt/sub;
-        let moved=false;
-        for(let k=0;k<sub;k++){
-          const a=field(p.x,p.y);
-          const midX=p.x+.5*a[0]*p.speed*h,midY=p.y+.5*a[1]*p.speed*h;
-          const mid=blocked(midX,midY)?a:field(midX,midY);
-          const dx=mid[0]*p.speed*h,dy=mid[1]*p.speed*h;
-          const x=p.x+dx,y=p.y+dy;
-          if(!blocked(x,y)){p.x=x;p.y=y;moved=moved||Math.hypot(dx,dy)>.02;}
-          else if(Math.abs(dy)>.01&&!blocked(p.x,p.y+dy)){p.y+=dy;moved=true;}
-          else if(Math.abs(dx)>.01&&!blocked(p.x+dx,p.y)){p.x+=dx;moved=true;}
-          else{seed(p);return;}
-        }
-        if(moved){
-          const prev=p.trail[p.trail.length-1];
-          if(Math.hypot(p.x-prev.x,p.y-prev.y)>.8)p.trail.push({x:p.x,y:p.y});
-          if(p.trail.length>48)p.trail.shift();
-          while(p.trail.length>2&&Math.hypot(p.x-p.trail[0].x,p.y-p.trail[0].y)>p.length)p.trail.shift();
-        }
-      }
-      function resize(){
-        const r=canvas.getBoundingClientRect();width=r.width;height=r.height;
-        if(!width||!height)return;
-        dpr=Math.min(window.devicePixelRatio||1,2);
-        canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-        // Match the SVG's xMaxYMax slice transform, including on mobile.
-        const ar=art.getBoundingClientRect();
-        scale=Math.max(ar.width/1000,ar.height/340);
-        offsetX=ar.left-r.left+ar.width-1000*scale;
-        offsetY=ar.top-r.top+ar.height-340*scale;
-        draw(0);
-      }
-      function draw(dt){
-        if(!width||!height)return;
-        time+=dt;pointer.s+=(pointer.target-pointer.s)*(1-Math.exp(-dt*12));
-        ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
-        ctx.translate(offsetX,offsetY);ctx.scale(scale,scale);
-        ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=1.25;
-        for(const p of particles){
-          if(dt>0)advance(p,dt);
-          if(p.trail.length<2)continue;
-          const a=p.trail[0],b=p.trail[p.trail.length-1];
-          const color=p.light&&p.x>410&&p.y>4&&p.y<309?'146,190,220':'38,111,165';
-          const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-          grad.addColorStop(0,'rgba('+color+',0)');
-          grad.addColorStop(1,'rgba('+color+','+(p.alpha*(p.x<400?.72:1))+')');
-          ctx.lineWidth=p.canyon?.95:1.25;
-          ctx.strokeStyle=grad;ctx.beginPath();ctx.moveTo(a.x,a.y);
-          for(let i=1;i<p.trail.length;i++)ctx.lineTo(p.trail[i].x,p.trail[i].y);
-          ctx.stroke();
-        }
-        // Remove any antialiased trail fragments on building faces.
-        ctx.globalCompositeOperation='destination-out';
-        ctx.drawImage(mask,x0,y0,nx*step,ny*step);
-        ctx.globalCompositeOperation='source-over';
-      }
-      function tick(now){
-        frame=0;if(paused||document.hidden){last=0;return;}
-        const dt=last?Math.min(.045,(now-last)/1000):0;last=now;
-        draw(dt*motionScale);frame=requestAnimationFrame(tick);
-      }
-      function sync(){
-        if(frame)cancelAnimationFrame(frame);frame=0;last=0;
-        if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);
-      }
-      banner.addEventListener('pointerenter',pointerMove);
-      banner.addEventListener('pointermove',pointerMove);
-      banner.addEventListener('pointerdown',pointerMove);
-      banner.addEventListener('pointerleave',pointerLeave);
-      banner.addEventListener('pointercancel',pointerLeave);
-      banner.addEventListener('pointerup',e=>{if(e.pointerType==='touch')pointerLeave();});
-      banner.classList.add('wind-ready');
-      document.addEventListener('visibilitychange',sync);
-      if(reduced.addEventListener)reduced.addEventListener('change',e=>{motionScale=e.matches?.35:1;});
-      banner.addEventListener('keydown',e=>{if(e.target===banner&&(e.key===' '||e.key==='Enter')){e.preventDefault();paused=!paused;sync();}});
-      if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(banner);
-      else window.addEventListener('resize',resize);
-      resize();sync();
-    })();
-  </script>
+      if(blocked(x,y))x=-75;
+    }
+    p.x=x;p.y=y;p.age=0;p.trail=[{x,y}];
+  }
+  particles.forEach(p=>seed(p,true));
+  function advance(p,dt){
+    p.age+=dt;
+    if(p.age>p.life||p.x>1085||p.x< -95||p.y< -20||p.y>=309||blocked(p.x,p.y)){seed(p);return;}
+    const n=Math.max(1,Math.ceil(dt*300/1.8)),d=dt/n;
+    for(let i=0;i<n;i++){
+      const a=flow.velocity(p.x,p.y);
+      const mx=p.x+a[0]*d*.5,my=p.y+a[1]*d*.5;
+      const b=blocked(mx,my)?a:flow.velocity(mx,my);
+      const x=p.x+b[0]*d,y=p.y+b[1]*d;
+      if(blocked(x,y)){seed(p);return;}
+      p.x=x;p.y=y;
+    }
+    const q=p.trail[p.trail.length-1];
+    if(Math.hypot(p.x-q.x,p.y-q.y)>.65)p.trail.push({x:p.x,y:p.y});
+    while(p.trail.length>64||p.trail.length>2&&Math.hypot(p.x-p.trail[0].x,p.y-p.trail[0].y)>p.length)p.trail.shift();
+  }
+  function draw(dt){
+    if(!width||!height)return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+    ctx.translate(offsetX,offsetY);ctx.scale(scale,scale);ctx.lineCap='round';ctx.lineJoin='round';
+    for(const p of particles){
+      if(dt>0)advance(p,dt);
+      if(p.trail.length<2)continue;
+      const a=p.trail[0],b=p.trail[p.trail.length-1];
+      const g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+      g.addColorStop(0,'rgba(38,111,165,0)');
+      g.addColorStop(1,'rgba(38,111,165,'+(p.alpha*(p.x<400?.72:1))+')');
+      ctx.lineWidth=p.canyon?.95:1.2;ctx.strokeStyle=g;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);
+      for(let j=1;j<p.trail.length;j++)ctx.lineTo(p.trail[j].x,p.trail[j].y);
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation='destination-out';ctx.drawImage(mask,-50,-20);ctx.globalCompositeOperation='source-over';
+  }
+  function resize(){
+    const r=canvas.getBoundingClientRect(),ar=art.getBoundingClientRect();
+    width=r.width;height=r.height;if(!width||!height)return;
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    scale=Math.max(ar.width/1000,ar.height/340);
+    offsetX=ar.left-r.left+ar.width-1000*scale;
+    offsetY=ar.top-r.top+ar.height-340*scale;
+    draw(0);
+  }
+  function tick(now){
+    frame=0;if(paused||document.hidden){last=0;return;}
+    const dt=last?Math.min(.05,(now-last)/1000)*motionScale:0;last=now;
+    pointer.s+=(pointer.target-pointer.s)*(1-Math.exp(-dt*9));
+    acc+=dt;
+    let steps=0;
+    while(acc>=flow.dt&&steps<2){flow.step(pointer);acc-=flow.dt;steps++;}
+    if(steps===2)acc=Math.min(acc,flow.dt);
+    draw(dt);frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    if(frame)cancelAnimationFrame(frame);frame=0;last=0;acc=0;
+    if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);
+  }
+  function move(e){
+    if(e.pointerType==='touch'&&e.type==='pointermove'&&!e.buttons)return;
+    const r=canvas.getBoundingClientRect();
+    pointer.x=(e.clientX-r.left-offsetX)/scale;
+    pointer.y=(e.clientY-r.top-offsetY)/scale;pointer.target=1;
+  }
+  function leave(){pointer.target=0;}
+  banner.addEventListener('pointerenter',move);banner.addEventListener('pointermove',move);
+  banner.addEventListener('pointerdown',move);banner.addEventListener('pointerleave',leave);
+  banner.addEventListener('pointercancel',leave);banner.addEventListener('pointerup',e=>{if(e.pointerType==='touch')leave();});
+  banner.addEventListener('keydown',e=>{if(e.target===banner&&(e.key===' '||e.key==='Enter')){e.preventDefault();paused=!paused;sync();}});
+  document.addEventListener('visibilitychange',sync);
+  if(reduced.addEventListener)reduced.addEventListener('change',e=>{motionScale=e.matches?.35:1;});
+  if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(banner);else window.addEventListener('resize',resize);
+  banner.classList.add('wind-ready');resize();sync();
+})();
+</script>
 </body>
 </html>
