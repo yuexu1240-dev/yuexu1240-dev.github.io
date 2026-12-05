@@ -47,7 +47,7 @@
     .urban-banner .urban-subtitle { margin:11px 0 0; color:#41586f; font-size:.78rem; line-height:1.5; }
 
     .urban-banner .wind-fallback { opacity:.23; }
-    .urban-banner.wind-ready .wind-fallback { opacity:.10; }
+    .urban-banner.wind-ready .wind-fallback { opacity:0; }
     @media(max-width:760px) {
       .hero:has(.urban-banner) { padding-top:20px; row-gap:22px; }
       .hero .urban-banner { min-height:330px; }
@@ -300,142 +300,223 @@
   <script src="./script.js?v=20261201-gif-3"></script>
   <script id="urban-animation-control">
     (() => {
-      const banner = document.querySelector('.urban-banner');
-      if (!banner) return;
-      const canvas = banner.querySelector('.urban-wind-canvas');
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const tracks = [...banner.querySelectorAll('.wind-track')].map(path => {
-        const length = path.getTotalLength();
-        const points = Array.from({length:401}, (_,i) => {
-          const p = path.getPointAtLength(length*i/400);
-          return {x:p.x,y:p.y};
-        });
-        return {length,points};
-      });
-      const particles = Array.from({length:468}, (_,i) => ({
-        track:tracks[i%tracks.length], progress:((Math.floor(i/tracks.length)+Math.random()*.85)/18)%1,
-        speed:175+Math.random()*155, tail:20+Math.random()*39,
-        offset:(Math.random()-.5)*7, alpha:.28+Math.random()*.48, light:i%4===0
-      }));
-      let width=0,height=0,scale=1,offsetX=0,offsetY=0,dpr=1,frame=0,last=0;
-      let paused=false;
-      let motionScale=reduced.matches?.35:1;
-      // Pointer-local flow deformation, in canvas CSS pixel coordinates.
-      const pointerFlow={x:0,y:0,targetX:0,targetY:0,strength:0,targetStrength:0,dx:0,dy:0};
-      function movePointer(event) {
-        if(event.pointerType==='touch' && event.type!=='pointerdown' && !event.buttons) return;
-        const r=canvas.getBoundingClientRect();
-        if(!r.width||!r.height)return;
-        const x=event.clientX-r.left,y=event.clientY-r.top;
-        if(x<0||x>r.width||y<0||y>r.height){pointerFlow.targetStrength=0;return;}
-        if(pointerFlow.targetStrength===0&&pointerFlow.strength<.05){
-          pointerFlow.x=x;pointerFlow.y=y;pointerFlow.dx=0;pointerFlow.dy=0;
+      const banner=document.querySelector('.urban-banner');
+      if(!banner)return;
+      const canvas=banner.querySelector('.urban-wind-canvas');
+      const art=banner.querySelector('.urban-art');
+      const ctx=canvas.getContext('2d');
+      if(!ctx||!art)return;
+      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+      // Illustrative 2-D potential-flow approximation on the projected building
+      // silhouettes. This is a visual model, not a physical 3-D CFD solution.
+      const step=4, x0=-100,y0=-40,nx=301,ny=96,N=nx*ny;
+      const mask=document.createElement('canvas');
+      mask.width=nx;mask.height=ny;
+      const m=mask.getContext('2d',{willReadFrequently:true});
+      if(!m)return;
+      m.setTransform(1/step,0,0,1/step,-x0/step,-y0/step);
+      m.fillStyle='#000';
+      for(const poly of art.querySelectorAll('[data-building] polygon')){
+        const p=poly.points;
+        if(!p.numberOfItems)continue;
+        m.beginPath();
+        for(let i=0;i<p.numberOfItems;i++){
+          const v=p.getItem(i);
+          if(i===0)m.moveTo(v.x,v.y);else m.lineTo(v.x,v.y);
         }
-        pointerFlow.dx=Math.max(-22,Math.min(22,x-pointerFlow.targetX));
-        pointerFlow.dy=Math.max(-22,Math.min(22,y-pointerFlow.targetY));
-        pointerFlow.targetX=x;pointerFlow.targetY=y;pointerFlow.targetStrength=1;
+        m.closePath();m.fill();
       }
-      function releasePointer(){pointerFlow.targetStrength=0;}
-      function updatePointer(dt){
-        const a=1-Math.exp(-dt*13);
-        pointerFlow.x+=(pointerFlow.targetX-pointerFlow.x)*a;
-        pointerFlow.y+=(pointerFlow.targetY-pointerFlow.y)*a;
-        pointerFlow.strength+=(pointerFlow.targetStrength-pointerFlow.strength)*a;
-        pointerFlow.dx*=Math.exp(-dt*7);
-        pointerFlow.dy*=Math.exp(-dt*7);
+      const pixels=m.getImageData(0,0,nx,ny).data;
+      const solid=new Uint8Array(N),phi=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),dist=new Float32Array(N);
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+        const k=j*nx+i;solid[k]=pixels[k*4+3]>72?1:0;
+        phi[k]=i*step;dist[k]=solid[k]?0:1e4;
       }
-      function bend(v,offset){
-        const x=v.x*scale+offsetX,y=(v.y+offset)*scale+offsetY;
-        if(pointerFlow.strength<.002)return {x:v.x,y:v.y+offset};
-        const dx=x-pointerFlow.x,dy=y-pointerFlow.y;
-        const r=Math.min(96,Math.max(58,width*.13));
-        const distance=Math.hypot(dx,dy);
-        if(distance>r*2.5)return {x:v.x,y:v.y+offset};
-        const envelope=Math.exp(-(dx*dx+dy*dy)/(r*r*.76));
-        // Smoothly split neighboring streamlines around the pointer;
-        // a decaying wake adds a small response to pointer motion.
-        const split=Math.tanh(dy/8);
-        const lift=split*r*.53*envelope;
-        const swirl=(dx/r)*r*.15*envelope;
-        const driftX=pointerFlow.dx*.6*envelope;
-        const driftY=pointerFlow.dy*.85*envelope;
-        const k=pointerFlow.strength/scale;
-        return {x:v.x+k*(driftX-dy/r*r*.10*envelope),y:v.y+offset+k*(lift+swirl+driftY)};
+      // Relax Laplace's equation with zero normal flux at solid boundaries.
+      for(let sweep=0;sweep<260;sweep++){
+        for(let j=0;j<ny;j++)for(let i=1;i<nx-1;i++){
+          const k=j*nx+i;if(solid[k])continue;
+          let sum=0,count=0;
+          if(!solid[k-1]){sum+=phi[k-1];count++;}
+          if(!solid[k+1]){sum+=phi[k+1];count++;}
+          if(j>0&&!solid[k-nx]){sum+=phi[k-nx];count++;}
+          if(j<ny-1&&!solid[k+nx]){sum+=phi[k+nx];count++;}
+          if(count)phi[k]+=1.78*(sum/count-phi[k]);
+        }
       }
-      function point(track, t) {
-        const q=Math.max(0,Math.min(400,t*400));
-        const j=Math.min(399,Math.floor(q)),v=q-j;
-        const a=track.points[j],b=track.points[j+1];
-        return {x:a.x+(b.x-a.x)*v,y:a.y+(b.y-a.y)*v};
+      // Chamfer distance to the obstacle surface for a small clearance margin.
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+        const k=j*nx+i;
+        if(i)dist[k]=Math.min(dist[k],dist[k-1]+1);
+        if(j)dist[k]=Math.min(dist[k],dist[k-nx]+1);
+        if(i&&j)dist[k]=Math.min(dist[k],dist[k-nx-1]+1.414);
+        if(i<nx-1&&j)dist[k]=Math.min(dist[k],dist[k-nx+1]+1.414);
       }
-      function resize() {
+      for(let j=ny-1;j>=0;j--)for(let i=nx-1;i>=0;i--){
+        const k=j*nx+i;
+        if(i<nx-1)dist[k]=Math.min(dist[k],dist[k+1]+1);
+        if(j<ny-1)dist[k]=Math.min(dist[k],dist[k+nx]+1);
+        if(i<nx-1&&j<ny-1)dist[k]=Math.min(dist[k],dist[k+nx+1]+1.414);
+        if(i&&j<ny-1)dist[k]=Math.min(dist[k],dist[k+nx-1]+1.414);
+      }
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+        const k=j*nx+i;if(solid[k])continue;
+        const l=i>0&&!solid[k-1]?phi[k-1]:phi[k];
+        const r=i<nx-1&&!solid[k+1]?phi[k+1]:phi[k];
+        const u=j>0&&!solid[k-nx]?phi[k-nx]:phi[k];
+        const d=j<ny-1&&!solid[k+nx]?phi[k+nx]:phi[k];
+        vx[k]=(i===0||i===nx-1)?1:(r-l)/(2*step);
+        vy[k]=(d-u)/(2*step);
+        if(dist[k]<3.5){
+          const gx=(i<nx-1?dist[k+1]:dist[k])-(i?dist[k-1]:dist[k]);
+          const gy=(j<ny-1?dist[k+nx]:dist[k])-(j?dist[k-nx]:dist[k]);
+          const h=Math.hypot(gx,gy)||1;
+          const push=(3.5-dist[k])*.21;
+          vx[k]+=push*gx/h;vy[k]+=push*gy/h;
+        }
+      }
+      function cell(x,y){
+        const i=Math.floor((x-x0)/step),j=Math.floor((y-y0)/step);
+        return i>=0&&i<nx&&j>=0&&j<ny?j*nx+i:-1;
+      }
+      function blocked(x,y){const k=cell(x,y);return k>=0&&solid[k]!==0;}
+      let width=0,height=0,scale=1,offsetX=0,offsetY=0,dpr=1,frame=0,last=0,time=0;
+      let paused=false,motionScale=reduced.matches?.35:1;
+      const pointer={x:0,y:0,s:0,target:0};
+      function pointerMove(e){
+        if(e.pointerType==='touch'&&e.type==='pointermove'&&!e.buttons)return;
         const r=canvas.getBoundingClientRect();
-        width=r.width; height=r.height;
-        if(!width||!height) return;
+        const x=e.clientX-r.left,y=e.clientY-r.top;
+        if(x<0||x>r.width||y<0||y>r.height){pointer.target=0;return;}
+        pointer.x=(x-offsetX)/scale;pointer.y=(y-offsetY)/scale;pointer.target=1;
+      }
+      function pointerLeave(){pointer.target=0;}
+      // Alternating, exponentially decaying transverse wake motion behind
+      // the main projected towers; deliberately illustrative, not LES data.
+      const wakes=[
+        {x:647,y:155,w:44,L:115,a:.40},
+        {x:754,y:78,w:37,L:130,a:.55},
+        {x:839,y:160,w:36,L:106,a:.42},
+        {x:895,y:166,w:29,L:85,a:.33}
+      ];
+      function field(x,y){
+        const px=(x-x0)/step-.5,py=(y-y0)/step-.5;
+        const i=Math.floor(px),j=Math.floor(py),tx=px-i,ty=py-j;
+        let u=0,v=0,weight=0;
+        if(i>=0&&j>=0&&i<nx-1&&j<ny-1){
+          for(let b=0;b<2;b++)for(let a=0;a<2;a++){
+            const k=(j+b)*nx+i+a;if(solid[k])continue;
+            const w=(a?tx:1-tx)*(b?ty:1-ty);
+            u+=vx[k]*w;v+=vy[k]*w;weight+=w;
+          }
+        }
+        if(weight>.001){u/=weight;v/=weight;}else{u=1;v=0;}
+        for(const q of wakes){
+          const dx=x-q.x,dy=y-q.y;
+          if(dx<=0||dx>q.L*2.3||Math.abs(dy)>q.w*2.2)continue;
+          const e=Math.min(1,dx/18)*Math.exp(-dx/q.L-dy*dy/(q.w*q.w));
+          u-=.25*e;
+          v+=q.a*e*Math.sin(dx/17-time*4.3+q.x*.03+dy/q.w);
+        }
+        if(pointer.s>.001){
+          const dx=x-pointer.x,dy=y-pointer.y,r=64/Math.max(.65,scale);
+          const e=pointer.s*Math.exp(-(dx*dx+dy*dy)/(r*r));
+          v+=Math.tanh(dy/6)*1.35*e;
+          u-=.55*e;
+        }
+        // Limit the visual advection speed and avoid numerical spikes.
+        const mag=Math.hypot(u,v);
+        if(mag>2.25){u*=2.25/mag;v*=2.25/mag;}
+        return [u,v];
+      }
+      const particles=Array.from({length:468},(_,i)=>({x:0,y:0,age:0,speed:175+Math.random()*155,alpha:.28+Math.random()*.48,light:i%4===0,trail:[]}));
+      function seed(p,initial=false){
+        let x=-65,y=0;
+        for(let n=0;n<35;n++){
+          x=initial?-65+Math.random()*1130:-65-Math.random()*30;
+          y=-18+Math.random()*336;
+          if(!blocked(x,y))break;
+        }
+        if(blocked(x,y))x=-75;
+        p.x=x;p.y=y;p.age=0;p.trail=[{x,y}];
+      }
+      particles.forEach(p=>seed(p,true));
+      function advance(p,dt){
+        p.age+=dt;
+        if(p.age>22||p.x>1075||p.x< -99||p.y< -35||p.y>333||blocked(p.x,p.y)){seed(p);return;}
+        const sub=Math.max(1,Math.ceil(dt*p.speed/2.8)),h=dt/sub;
+        let moved=false;
+        for(let k=0;k<sub;k++){
+          const a=field(p.x,p.y);
+          const dx=a[0]*p.speed*h,dy=a[1]*p.speed*h;
+          const x=p.x+dx,y=p.y+dy;
+          if(!blocked(x,y)){p.x=x;p.y=y;moved=moved||Math.hypot(dx,dy)>.02;}
+          else if(Math.abs(dy)>.01&&!blocked(p.x,p.y+dy)){p.y+=dy;moved=true;}
+          else if(Math.abs(dx)>.01&&!blocked(p.x+dx,p.y)){p.x+=dx;moved=true;}
+          else{seed(p);return;}
+        }
+        if(moved){
+          const prev=p.trail[p.trail.length-1];
+          if(Math.hypot(p.x-prev.x,p.y-prev.y)>.8)p.trail.push({x:p.x,y:p.y});
+          if(p.trail.length>11)p.trail.shift();
+          while(p.trail.length>2&&Math.hypot(p.x-p.trail[0].x,p.y-p.trail[0].y)>65)p.trail.shift();
+        }
+      }
+      function resize(){
+        const r=canvas.getBoundingClientRect();width=r.width;height=r.height;
+        if(!width||!height)return;
         dpr=Math.min(window.devicePixelRatio||1,2);
-        canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
-        scale=Math.max(width/1000,height/300);
-        offsetX=width-1000*scale; offsetY=height-300*scale;
+        canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+        // Match the SVG's xMaxYMax slice transform, including on mobile.
+        const ar=art.getBoundingClientRect();
+        scale=Math.max(ar.width/1000,ar.height/300);
+        offsetX=ar.left-r.left+ar.width-1000*scale;
+        offsetY=ar.top-r.top+ar.height-300*scale;
         draw(0);
       }
-      function draw(dt) {
-        if(!width||!height) return;
-        ctx.setTransform(dpr,0,0,dpr,0,0);
-        ctx.clearRect(0,0,width,height);
-        ctx.translate(offsetX,offsetY); ctx.scale(scale,scale);
-        ctx.lineCap='round'; ctx.lineJoin='round';
-        updatePointer(dt);
-        for(const p of particles) {
-          p.progress=(p.progress+dt*p.speed/p.track.length)%1;
-          const end=p.progress,start=Math.max(0,end-p.tail/p.track.length);
-          const rawHead=point(p.track,end);
-          const head=bend(rawHead,p.offset),tail=bend(point(p.track,start),p.offset);
-          if(head.x< -50||head.x>1050) continue;
-          const overCity=rawHead.x>430&&rawHead.y>55&&rawHead.y<282;
-          const color=overCity&&p.light?'248,252,255':'44,120,175';
-          const grad=ctx.createLinearGradient(tail.x,tail.y,head.x,head.y);
+      function draw(dt){
+        if(!width||!height)return;
+        time+=dt;pointer.s+=(pointer.target-pointer.s)*(1-Math.exp(-dt*12));
+        ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+        ctx.translate(offsetX,offsetY);ctx.scale(scale,scale);
+        ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=1.25;
+        for(const p of particles){
+          if(dt>0)advance(p,dt);
+          if(p.trail.length<2)continue;
+          const a=p.trail[0],b=p.trail[p.trail.length-1];
+          const color=p.light&&p.x>430&&p.y>55&&p.y<282?'241,249,255':'44,120,175';
+          const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
           grad.addColorStop(0,'rgba('+color+',0)');
-          grad.addColorStop(1,'rgba('+color+','+(p.alpha*(rawHead.x<400?.70:1))+')');
-          ctx.strokeStyle=grad; ctx.lineWidth=1.25;
-          ctx.beginPath();
-          for(let j=0;j<=8;j++){
-            const v=bend(point(p.track,start+(end-start)*j/8),p.offset);
-            if(j===0)ctx.moveTo(v.x,v.y);
-            else ctx.lineTo(v.x,v.y);
-          }
+          grad.addColorStop(1,'rgba('+color+','+(p.alpha*(p.x<400?.72:1))+')');
+          ctx.strokeStyle=grad;ctx.beginPath();ctx.moveTo(a.x,a.y);
+          for(let i=1;i<p.trail.length;i++)ctx.lineTo(p.trail[i].x,p.trail[i].y);
           ctx.stroke();
         }
+        // Remove any antialiased trail fragments on building faces.
+        ctx.globalCompositeOperation='destination-out';
+        ctx.drawImage(mask,x0,y0,nx*step,ny*step);
+        ctx.globalCompositeOperation='source-over';
       }
-      function tick(now) {
-        frame=0;
-        if(paused||document.hidden){last=0;return;}
-        const dt=last?Math.min(.045,(now-last)/1000):0;
-        last=now;draw(dt*motionScale);
-        frame=requestAnimationFrame(tick);
+      function tick(now){
+        frame=0;if(paused||document.hidden){last=0;return;}
+        const dt=last?Math.min(.045,(now-last)/1000):0;last=now;
+        draw(dt*motionScale);frame=requestAnimationFrame(tick);
       }
-      function sync() {
-        if(frame)cancelAnimationFrame(frame);
-        frame=0;last=0;
+      function sync(){
+        if(frame)cancelAnimationFrame(frame);frame=0;last=0;
         if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);
-
       }
-      banner.addEventListener('pointerenter',movePointer);
-      banner.addEventListener('pointermove',movePointer);
-      banner.addEventListener('pointerdown',movePointer);
-      banner.addEventListener('pointerleave',releasePointer);
-      banner.addEventListener('pointercancel',releasePointer);
-      banner.addEventListener('pointerup',e=>{if(e.pointerType==='touch')releasePointer();});
-
+      banner.addEventListener('pointerenter',pointerMove);
+      banner.addEventListener('pointermove',pointerMove);
+      banner.addEventListener('pointerdown',pointerMove);
+      banner.addEventListener('pointerleave',pointerLeave);
+      banner.addEventListener('pointercancel',pointerLeave);
+      banner.addEventListener('pointerup',e=>{if(e.pointerType==='touch')pointerLeave();});
       banner.classList.add('wind-ready');
-
       document.addEventListener('visibilitychange',sync);
-      if(reduced.addEventListener) reduced.addEventListener('change',e=>{motionScale=e.matches?.35:1;});
-      // Keyboard-only pause/resume, without a visible play button.
+      if(reduced.addEventListener)reduced.addEventListener('change',e=>{motionScale=e.matches?.35:1;});
       banner.addEventListener('keydown',e=>{if(e.target===banner&&(e.key===' '||e.key==='Enter')){e.preventDefault();paused=!paused;sync();}});
-      if(typeof ResizeObserver==='function') new ResizeObserver(resize).observe(canvas);
+      if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(banner);
       else window.addEventListener('resize',resize);
       resize();sync();
     })();
