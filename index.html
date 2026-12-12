@@ -24,7 +24,7 @@
     window.addEventListener('pageshow', resetHomeScroll);
   </script>
   <link rel="stylesheet" href="./styles.css?v=20261201-gif-3">
-  <link rel="stylesheet" href="./theme-fresh.css?v=20261212-figures">
+  <link rel="stylesheet" href="./theme-fresh.css?v=20261212-detail">
   <style id="urban-hero-style">
     /* Architectural silhouettes and illustrative wind animation. */
     .hero .urban-banner {
@@ -149,9 +149,9 @@
                 <p class="publication-meta"><em>Building and Environment</em>, 308, 115602, 2027.</p>
                 <div class="publication-actions"><a class="text-link" href="https://doi.org/10.1016/j.buildenv.2026.115602" target="_blank" rel="noopener noreferrer">Paper / DOI</a><button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-gino">BibTeX</button></div>
               </div>
-              <a class="publication-figure" href="./assets/GINO.webp" target="_blank" rel="noopener"
+              <a class="publication-figure" href="./assets/GINO.webp?v=dcdb2a4d" target="_blank" rel="noopener"
                  aria-label="Enlarge graphical abstract for the Building and Environment paper" aria-haspopup="dialog">
-                <img src="./assets/GINO.webp" width="2048" height="1153" loading="lazy" decoding="async"
+                <img src="./assets/GINO.webp?v=dcdb2a4d" width="2048" height="1152" loading="lazy" decoding="async"
                      alt="Geometry-informed neural operator workflow with simulated and predicted wind streamlines for three urban layouts.">
                 <span aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
               </a>
@@ -175,9 +175,9 @@
                 <p class="publication-meta"><em>Urban Climate</em>, 67, 102951, 2026.</p>
                 <div class="publication-actions"><a class="text-link" href="https://doi.org/10.1016/j.uclim.2026.102951" target="_blank" rel="noopener noreferrer">Paper / DOI</a><button class="bib-toggle" type="button" aria-expanded="false" aria-controls="bib-urban">BibTeX</button></div>
               </div>
-              <a class="publication-figure" href="./assets/UC.webp" target="_blank" rel="noopener"
+              <a class="publication-figure" href="./assets/UC.webp?v=f2840680" target="_blank" rel="noopener"
                  aria-label="Enlarge graphical abstract for the Urban Climate paper" aria-haspopup="dialog">
-                <img src="./assets/UC.webp" width="2048" height="1153" loading="lazy" decoding="async"
+                <img src="./assets/UC.webp?v=f2840680" width="2048" height="1152" loading="lazy" decoding="async"
                      alt="Shenzhen lidar observations, two wind profile patterns, and validation of an equilibrium atmospheric boundary layer model.">
                 <span aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
               </a>
@@ -256,7 +256,12 @@
   <dialog class="figure-viewer" aria-labelledby="figure-journal">
     <div class="figure-toolbar">
       <strong id="figure-journal"></strong>
-      <button class="figure-zoom" type="button">Full size</button>
+      <select class="figure-zoom" aria-label="Image zoom">
+        <option value="0">Fit image</option>
+        <option value="1">100%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+      </select>
       <button class="figure-close" type="button" aria-label="Close graphical abstract" autofocus>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
@@ -264,7 +269,7 @@
     <div class="figure-viewport" tabindex="0" role="region" aria-label="Graphical abstract"></div>
   </dialog>
   <p id="copy-status" role="status" aria-live="polite" class="sr-only"></p>
-  <script src="./script.js?v=20261212-figures"></script>
+  <script src="./script.js?v=20261212-detail"></script>
   <script id="urban-animation-control">
 (() => {
   const banner=document.querySelector('.urban-banner');

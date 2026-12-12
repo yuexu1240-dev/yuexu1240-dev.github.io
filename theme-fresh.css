@@ -210,7 +210,7 @@
 /* Graphical abstracts share the citation row. Expanded BibTeX keeps the full width. */
 .publication-feature {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 36%;
+  grid-template-columns: minmax(0, 1fr) min(54%, 524px);
   gap: clamp(1.25rem, 2.6vw, 2.125rem);
   align-items: center;
 }
@@ -245,6 +245,33 @@
 }
 .publication-figure:is(:hover, :focus-visible) span { background: var(--link); color: white; }
 
+/* Align each number with its journal, independent of the image height. */
+@media screen and (min-width: 761px) {
+  .publication-list > li:has(.publication-feature)::before { display: none; }
+  .publication-feature > div { position: relative; }
+  .publication-feature > div::before {
+    content: counter(papers, decimal-leading-zero);
+    position: absolute;
+    left: -53px;
+    top: 0;
+    color: #6f88a0;
+    font: 1.4rem/1.5 var(--serif);
+  }
+}
+/* Show a native-resolution detail without scaling or replacing the small image. */
+.figure-lens {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: min(245px, 60%);
+  aspect-ratio: 4 / 3;
+  left: var(--lens-x);
+  top: var(--lens-y);
+  transform: translate(calc(-1 * var(--lens-x)), calc(-1 * var(--lens-y)));
+  background: white no-repeat var(--lens-x) var(--lens-y);
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #466b8c, 0 4px 18px #0c1e3040;
+}
 html:has(.figure-viewer[open]) { overflow: hidden; }
 .figure-viewer {
   width: min(95vw, 2048px);
@@ -268,7 +295,7 @@ html:has(.figure-viewer[open]) { overflow: hidden; }
   line-height: 1.3;
 }
 .figure-toolbar strong { margin-right: auto; font-weight: 600; }
-.figure-toolbar button {
+.figure-toolbar :is(button, select) {
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -278,10 +305,20 @@ html:has(.figure-viewer[open]) { overflow: hidden; }
   border: 1px solid var(--rule);
   background: var(--paper);
   color: var(--link);
+  font: inherit;
   font-size: .875rem;
+  cursor: pointer;
+}
+.figure-toolbar select {
+  appearance: none;
+  padding: 0 1.9rem 0 .85rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232e5378' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 16px;
+  background-position: right .55rem center;
 }
 .figure-toolbar .figure-close { width: 40px; padding: 0; }
-.figure-toolbar button:hover { background: var(--wash); }
+.figure-toolbar :is(button, select):hover { background-color: var(--wash); }
 .figure-viewport {
   overflow: auto;
   overscroll-behavior: contain;
@@ -290,18 +327,27 @@ html:has(.figure-viewer[open]) { overflow: hidden; }
 }
 .figure-viewport img {
   display: block;
-  width: 100%;
+  margin: auto;
+  width: auto;
   height: auto;
+  max-width: 100%;
   max-height: inherit;
-  object-fit: contain;
+  cursor: zoom-in;
+  user-select: none;
 }
-.figure-viewport.is-zoomed img { width: auto; max-height: none; }
-@media screen and (max-width: 760px) {
+.figure-viewport.is-zoomed img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+.figure-viewport.is-dragging img { cursor: grabbing; }
+@media screen and (max-width: 960px) {
   .publication-feature { grid-template-columns: minmax(0, 1fr); gap: 1.125rem; }
   .publication-figure { margin-bottom: 5px; }
   .figure-toolbar { gap: .5rem; font-size: .875rem; }
 }
 @media print {
+  .publication-feature { grid-template-columns: minmax(0, 1fr) 36%; }
   .publication-figure { padding: 0; border: 0; }
-  .publication-figure span, .figure-viewer { display: none; }
+  .publication-figure span, .figure-lens, .figure-viewer { display: none; }
 }

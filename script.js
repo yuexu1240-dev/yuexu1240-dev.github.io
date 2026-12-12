@@ -142,26 +142,86 @@ if (figureViewer && typeof figureViewer.showModal === 'function') {
   const zoom = figureViewer.querySelector('.figure-zoom');
   const journal = figureViewer.querySelector('#figure-journal');
 
-  function setFigureZoom(fullSize) {
-    viewport.classList.toggle('is-zoomed', fullSize);
-    zoom.textContent = fullSize ? 'Fit image' : 'Full size';
-    viewport.scrollTo(0, 0);
+  // A percentage anchor keeps the same point under the cursor even at the edges.
+  function positionInImage(image, event) {
+    const rect = image.getBoundingClientRect();
+    const unit = (v) => Math.min(1, Math.max(0, v));
+    return [unit((event.clientX - rect.left) / rect.width),
+            unit((event.clientY - rect.top) / rect.height)];
+  }
+
+  function setFigureZoom(scale, point) {
+    const image = viewport.querySelector('img');
+    if (!point) {
+      point = [(viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth,
+               (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight];
+    }
+    zoom.value = String(scale);
+    viewport.classList.toggle('is-zoomed', scale > 0);
+    image.style.width = scale ? (scale * (image.naturalWidth || Number(image.getAttribute('width')))) + 'px' : '';
+    viewport.scrollLeft = point[0] * viewport.scrollWidth - viewport.clientWidth / 2;
+    viewport.scrollTop = point[1] * viewport.scrollHeight - viewport.clientHeight / 2;
   }
 
   document.querySelectorAll('.publication-figure').forEach((link) => {
+    const thumb = link.querySelector('img');
+    const lens = document.createElement('div');
+    lens.className = 'figure-lens';
+    lens.setAttribute('aria-hidden', 'true');
+    lens.hidden = true;
+    link.append(lens);
+    thumb.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || !thumb.naturalWidth || figureViewer.open) return;
+      const [x, y] = positionInImage(thumb, event);
+      lens.style.backgroundImage = 'url("' + thumb.currentSrc + '")';
+      lens.style.setProperty('--lens-x', (100 * x) + '%');
+      lens.style.setProperty('--lens-y', (100 * y) + '%');
+      lens.hidden = false;
+    });
+    thumb.addEventListener('pointerleave', () => { lens.hidden = true; });
+
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const image = link.querySelector('img').cloneNode();
+      lens.hidden = true;
+      const image = thumb.cloneNode();
       image.loading = 'eager';
+      image.draggable = false;
+
       journal.textContent = link.closest('li').querySelector('.publication-meta em').textContent;
       viewport.replaceChildren(image);
-      setFigureZoom(false);
       figureViewer.showModal();
+      // On a phone, a fitted dialog would barely enlarge the preview.
+      const detail = event.target === thumb && event.detail && window.innerWidth <= 760;
+      setFigureZoom(detail ? 1 : 0, detail ? positionInImage(thumb, event) : [0.5, 0.5]);
     });
   });
 
-  zoom.addEventListener('click', () => setFigureZoom(!viewport.classList.contains('is-zoomed')));
+  zoom.addEventListener('change', () => setFigureZoom(Number(zoom.value)));
+  viewport.addEventListener('click', (event) => {
+    if (event.target.tagName === 'IMG' && !viewport.classList.contains('is-zoomed')) {
+      setFigureZoom(1, positionInImage(event.target, event));
+    }
+  });
+
+  // Touchscreens use native scrolling. Mouse users can pan a magnified image.
+  let drag;
+  viewport.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 ||
+        event.target.tagName !== 'IMG' || !viewport.classList.contains('is-zoomed')) return;
+    drag = { x: event.clientX + viewport.scrollLeft, y: event.clientY + viewport.scrollTop };
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add('is-dragging');
+  });
+  viewport.addEventListener('pointermove', (event) => {
+    if (!drag || !viewport.hasPointerCapture(event.pointerId)) return;
+    viewport.scrollLeft = drag.x - event.clientX;
+    viewport.scrollTop = drag.y - event.clientY;
+  });
+  viewport.addEventListener('lostpointercapture', () => {
+    drag = null;
+    viewport.classList.remove('is-dragging');
+  });
   figureViewer.querySelector('.figure-close').addEventListener('click', () => figureViewer.close());
   figureViewer.addEventListener('click', (event) => {
     if (event.target === figureViewer) figureViewer.close();
