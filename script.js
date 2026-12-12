@@ -134,3 +134,36 @@ loadFlowGifs();
 if (reducedMotion.addEventListener) {
   reducedMotion.addEventListener('change', loadFlowGifs);
 }
+
+// Keep the image links usable in new tabs and in browsers without modal dialogs.
+const figureViewer = document.querySelector('.figure-viewer');
+if (figureViewer && typeof figureViewer.showModal === 'function') {
+  const viewport = figureViewer.querySelector('.figure-viewport');
+  const zoom = figureViewer.querySelector('.figure-zoom');
+  const journal = figureViewer.querySelector('#figure-journal');
+
+  function setFigureZoom(fullSize) {
+    viewport.classList.toggle('is-zoomed', fullSize);
+    zoom.textContent = fullSize ? 'Fit image' : 'Full size';
+    viewport.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.publication-figure').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = link.querySelector('img').cloneNode();
+      image.loading = 'eager';
+      journal.textContent = link.closest('li').querySelector('.publication-meta em').textContent;
+      viewport.replaceChildren(image);
+      setFigureZoom(false);
+      figureViewer.showModal();
+    });
+  });
+
+  zoom.addEventListener('click', () => setFigureZoom(!viewport.classList.contains('is-zoomed')));
+  figureViewer.querySelector('.figure-close').addEventListener('click', () => figureViewer.close());
+  figureViewer.addEventListener('click', (event) => {
+    if (event.target === figureViewer) figureViewer.close();
+  });
+}

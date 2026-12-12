@@ -206,3 +206,102 @@
     .publication-list>li, .under-review { padding: 18px; }
   }
 }
+
+/* Graphical abstracts share the citation row. Expanded BibTeX keeps the full width. */
+.publication-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  gap: clamp(1.25rem, 2.6vw, 2.125rem);
+  align-items: center;
+}
+.publication-figure {
+  position: relative;
+  display: block;
+  padding: 5px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  cursor: zoom-in;
+  transition: border-color .2s, box-shadow .2s;
+}
+.publication-figure img { display: block; width: 100%; height: auto; }
+.publication-figure span {
+  position: absolute;
+  bottom: -14px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--link);
+  background: white;
+  border: 1px solid #cfdce9;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #1d3a5614;
+}
+.publication-figure:is(:hover, :focus-visible) {
+  border-color: #94aec9;
+  box-shadow: 0 5px 18px #1d3a5614;
+}
+.publication-figure:is(:hover, :focus-visible) span { background: var(--link); color: white; }
+
+html:has(.figure-viewer[open]) { overflow: hidden; }
+.figure-viewer {
+  width: min(95vw, 2048px);
+  max-width: none;
+  max-height: 96vh;
+  max-height: 96dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: white;
+  color: var(--navy);
+  box-shadow: 0 16px 70px #10253940;
+}
+.figure-viewer::backdrop { background: rgba(12, 30, 48, .76); }
+.figure-toolbar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .75rem .5rem 1rem;
+  font-size: .9375rem;
+  line-height: 1.3;
+}
+.figure-toolbar strong { margin-right: auto; font-weight: 600; }
+.figure-toolbar button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 .875rem;
+  border-radius: 24px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--link);
+  font-size: .875rem;
+}
+.figure-toolbar .figure-close { width: 40px; padding: 0; }
+.figure-toolbar button:hover { background: var(--wash); }
+.figure-viewport {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: calc(94vh - 4rem);
+  max-height: calc(94dvh - 4rem);
+}
+.figure-viewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: inherit;
+  object-fit: contain;
+}
+.figure-viewport.is-zoomed img { width: auto; max-height: none; }
+@media screen and (max-width: 760px) {
+  .publication-feature { grid-template-columns: minmax(0, 1fr); gap: 1.125rem; }
+  .publication-figure { margin-bottom: 5px; }
+  .figure-toolbar { gap: .5rem; font-size: .875rem; }
+}
+@media print {
+  .publication-figure { padding: 0; border: 0; }
+  .publication-figure span, .figure-viewer { display: none; }
+}
