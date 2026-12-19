@@ -60,23 +60,30 @@
     }
     @media print { .urban-banner { display:none !important; } }
   </style>
-  <style>
-    .brand .brand-mark { border-radius:0; background:#24486a; color:white;
-      clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px)); }
-    .urban-banner .urban-kicker { font-family:monospace; display:flex; align-items:center; gap:12px }
-    .urban-kicker::before {content:""; width:6px;height:6px;background:#36628a;box-shadow:6px -6px #82adc5,6px 6px #f1ac56;margin-right:6px}
-    .seg-section polygon {fill:#5986a8;stroke:none}
-    .seg-section g:nth-child(3n+1) polygon {fill:#406b92}
-    .seg-section g:nth-child(3n) polygon {fill:#749db9}
-    .urban-banner .pixel-scene {shape-rendering:crispEdges}
-    @media(max-width:540px) { .sky-platform { transform:translate(422px,-24px) } }
+  <style id="mario-details">
+    .portrait-card { position:relative }
+    .portrait-card::after, .biography h2::before, .section-heading h2::before {
+      content:""; display:inline-block; width:1em; height:1.1em;
+      background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2022%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%2330232a%22%20d%3D%22M6%200h8v1H6zM4%201h2v1H4zM14%201h2v1H14zM3%202h1v1H3zM16%202h1v1H16zM2%203h1v1H2zM17%203h1v1H17zM2%204h1v1H2zM17%204h1v1H17zM1%205h1v1H1zM18%205h1v1H18zM1%206h1v1H1zM5%206h1v1H5zM14%206h1v1H14zM18%206h1v1H18zM2%207h3v1H2zM15%207h3v1H15zM2%208h1v1H2zM17%208h1v1H17zM1%209h1v1H1zM7%209h1v1H7zM12%209h1v1H12zM18%209h1v1H18zM1%2010h1v1H1zM7%2010h1v1H7zM12%2010h1v1H12zM18%2010h1v1H18zM2%2011h1v1H2zM17%2011h1v1H17zM3%2012h1v1H3zM5%2012h3v1H5zM12%2012h3v1H12zM16%2012h1v1H16zM4%2013h1v1H4zM6%2013h8v1H6zM15%2013h1v1H15zM3%2014h1v1H3zM5%2014h2v1H5zM13%2014h2v1H13zM16%2014h1v1H16zM2%2015h1v1H2zM17%2015h1v1H17zM1%2016h1v1H1zM18%2016h1v1H18zM1%2017h1v1H1zM5%2017h1v1H5zM14%2017h1v1H14zM18%2017h1v1H18zM2%2018h3v1H2zM9%2018h2v1H9zM15%2018h3v1H15zM3%2019h1v1H3zM8%2019h1v1H8zM11%2019h1v1H11zM16%2019h1v1H16zM2%2020h1v1H2zM8%2020h1v1H8zM11%2020h1v1H11zM17%2020h1v1H17zM2%2021h7v1H2zM11%2021h7v1H11z%22%2F%3E%3Cpath%20fill%3D%22%23ed3035%22%20d%3D%22M6%201h8v1H6zM4%202h2v1H4zM14%202h2v1H14zM3%203h3v1H3zM7%203h2v1H7zM11%203h2v1H11zM14%203h3v1H14zM3%204h3v1H3zM7%204h1v1H7zM9%204h2v1H9zM12%204h1v1H12zM14%204h3v1H14zM2%205h4v1H2zM7%205h1v1H7zM12%205h1v1H12zM14%205h4v1H14zM2%206h3v1H2zM6%206h8v1H6zM15%206h3v1H15zM4%2014h1v1H4zM15%2014h1v1H15zM3%2015h3v1H3zM14%2015h3v1H14zM5%2016h1v1H5zM14%2016h1v1H14z%22%2F%3E%3Cpath%20fill%3D%22%23ad1b28%22%20d%3D%22M5%207h10v1H5z%22%2F%3E%3Cpath%20fill%3D%22%23ffb477%22%20d%3D%22M5%208h10v1H5zM2%209h1v1H2zM5%209h1v1H5zM8%209h4v1H8zM14%209h1v1H14zM17%209h1v1H17zM2%2010h2v1H2zM5%2010h1v1H5zM8%2010h1v1H8zM11%2010h1v1H11zM14%2010h1v1H14zM16%2010h2v1H16zM4%2011h3v1H4zM13%2011h3v1H13zM4%2012h1v1H4zM8%2012h4v1H8zM15%2012h1v1H15zM5%2013h1v1H5zM14%2013h1v1H14zM7%2014h6v1H7z%22%2F%3E%3Cpath%20fill%3D%22%23ffd19f%22%20d%3D%22M9%2010h2v1H9zM7%2011h6v1H7z%22%2F%3E%3Cpath%20fill%3D%22%23fffcf4%22%20d%3D%22M6%202h8v1H6zM6%203h1v1H6zM9%203h2v1H9zM13%203h1v1H13zM6%204h1v1H6zM8%204h1v1H8zM11%204h1v1H11zM13%204h1v1H13zM6%205h1v1H6zM8%205h4v1H8zM13%205h1v1H13zM6%209h1v1H6zM13%209h1v1H13zM6%2010h1v1H6zM13%2010h1v1H13zM2%2016h3v1H2zM15%2016h3v1H15zM2%2017h3v1H2zM15%2017h3v1H15z%22%2F%3E%3Cpath%20fill%3D%22%2382482d%22%20d%3D%22M3%208h2v1H3zM15%208h2v1H15zM3%209h2v1H3zM15%209h2v1H15zM4%2010h1v1H4zM15%2010h1v1H15zM3%2011h1v1H3zM16%2011h1v1H16zM4%2019h4v1H4zM12%2019h4v1H12zM3%2020h5v1H3zM12%2020h5v1H12z%22%2F%3E%3Cpath%20fill%3D%22%232262b9%22%20d%3D%22M6%2015h1v1H6zM13%2015h1v1H13zM6%2016h1v1H6zM8%2016h4v1H8zM13%2016h1v1H13zM6%2017h8v1H6zM5%2018h4v1H5zM11%2018h4v1H11z%22%2F%3E%3Cpath%20fill%3D%22%23388aea%22%20d%3D%22M7%2015h6v1H7z%22%2F%3E%3Cpath%20fill%3D%22%23ffd447%22%20d%3D%22M7%2016h1v1H7zM12%2016h1v1H12z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+      vertical-align:-.16em; margin-right:.32em; pointer-events:none;
+    }
+    .portrait-card::after {
+      position:absolute; left:-10px; top:-18px;
+      width:50px; height:55px; margin:0;
+    }
+    @media(max-width:760px) {
+      .portrait-card::after { width:40px; height:44px; left:-5px; top:-12px }
+    }
+    @media print {
+      .portrait-card::after, .biography h2::before, .section-heading h2::before { display:none }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="page-header">
     <div class="header-inner">
-      <a class="brand" href="#about" aria-label="Yue Xu, home"><span class="brand-mark" aria-hidden="true"><svg width="25" height="16" viewBox="0 0 12 8" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h1v2h1v1h1V2h1V0h1v3H4v1H3v4H2V4H1V3H0zM7 0h1v2h1v1h1V2h1V0h1v3h-1v1h-1v1h1v1h1v2h-1V6h-1V5H9v1H8v2H7V6h1V5h1V4H8V3H7z"/><path fill="#ffd18a" d="M9 3h1v2H9z"/></svg></span><span>Yue Xu</span></a>
+      <a class="brand" href="#about" aria-label="Yue Xu, home"><span class="brand-mark" aria-hidden="true">YX</span><span>Yue Xu</span></a>
       <nav aria-label="Main navigation">
         <a href="#about" aria-current="location">About</a>
         <a href="#publications">Publications</a>
@@ -97,23 +104,6 @@
 </defs>
 <rect width="1000" height="340" fill="url(#seg-sky)"/>
 <!-- Illustrative vertical arrangement of selected SEG Plaza building heights, not a surveyed section. -->
-<g class="pixel-scene">
-  <defs>
-    <pattern id="city-lights" width="21" height="35" patternUnits="userSpaceOnUse">
-      <path fill="#d1ebf8" opacity=".56" d="M0 0h4v3H0zM7 0h4v3H7zM14 7h4v3h-4zM0 14h4v3H0zM7 21h4v3H7zM14 28h4v3h-4z"/>
-      <path fill="#ffdda1" d="M7 7h4v3H7zM0 28h4v3H0z"/>
-    </pattern>
-    <g id="cumulus">
-      <path fill="#c6dfef" d="M0 20h8v-8h16V4h8V0h20v4h8v8h12v4h12v8H0z"/>
-      <path fill="#fff" d="M0 16h8V8h16V0h8v-4h20v4h8v8h12v4h8v4H56v4H0z"/>
-    </g>
-  </defs>
-  <path fill="#ffd185" d="M878 43h24v4h8v8h4v8h4v24h-4v8h-4v8h-8v4h-24v-4h-8v-8h-4v-8h-4V63h4v-8h4v-8h8z"/>
-  <use href="#cumulus" x="894" y="86"/>
-  <use href="#cumulus" transform="translate(519 65) scale(1.15)"/>
-  <use href="#cumulus" transform="translate(401 134) scale(.64)"/>
-  <path fill="#d4e5f1" d="M0 309v-15h32v-16h16v-8h10v8h15v16h32v-42h34v22h20v-10h28v23h25v-66h12v-6h12v6h9v45h40v-23h21v45h15v-56h25v-35h34v59h26v-38h26v15h34v-45h22v-8h6v8h8v84h80v-47h17v-65h34v96h51v-37h18v-46h40v76h65v-107h28v52h65v-76h27v54h34v-18h30V309H0z"/>
-</g>
 <g class="seg-section"><g data-building="b044"><polygon points="430,309 430,292.5 455,292.5 455,309" fill="#7297B8" stroke="#6488A8" stroke-width=".4" stroke-linejoin="round"/></g>
 <g data-building="b053"><polygon points="470,309 470,260.25 501,260.25 501,309" fill="#7297B8" stroke="#6488A8" stroke-width=".4" stroke-linejoin="round"/></g>
 <g data-building="b009"><polygon points="519,309 519,237 558,237 558,309" fill="#7297B8" stroke="#6488A8" stroke-width=".4" stroke-linejoin="round"/></g>
@@ -126,64 +116,6 @@
 <g data-building="b132"><polygon points="875,309 875,204 913,204 913,309" fill="#7297B8" stroke="#6488A8" stroke-width=".4" stroke-linejoin="round"/></g>
 <g data-building="b066"><polygon points="930,309 930,222.75 960,222.75 960,309" fill="#7297B8" stroke="#6488A8" stroke-width=".4" stroke-linejoin="round"/></g>
 <g data-building="b101"><polygon points="974,309 974,294 1000,294 1000,309" fill="#7297B8" stroke="#6488A8" stroke-width=".4" stroke-linejoin="round"/></g></g>
-<g class="pixel-scene">
-  <!-- Window pattern stays inside the original building footprints. -->
-  <rect x="433" y="297" width="19" height="9" fill="url(#city-lights)"/><rect x="450" y="293" width="5" height="16" fill="#153d64" opacity=".28"/>
-  <rect x="473" y="265" width="25" height="41" fill="url(#city-lights)"/><rect x="496" y="261" width="5" height="48" fill="#153d64" opacity=".28"/>
-  <rect x="522" y="241" width="33" height="65" fill="url(#city-lights)"/><rect x="553" y="237" width="5" height="72" fill="#153d64" opacity=".28"/>
-  <rect x="577" y="292" width="23" height="14" fill="url(#city-lights)"/><rect x="598" y="288" width="5" height="21" fill="#153d64" opacity=".28"/>
-  <rect x="624" y="196" width="38" height="110" fill="url(#city-lights)"/><rect x="660" y="192" width="5" height="117" fill="#153d64" opacity=".28"/>
-  <rect x="683" y="295" width="16" height="11" fill="url(#city-lights)"/><rect x="697" y="291" width="5" height="18" fill="#153d64" opacity=".28"/>
-  <rect x="724" y="94" width="32" height="212" fill="url(#city-lights)"/><rect x="754" y="90" width="5" height="219" fill="#153d64" opacity=".28"/>
-  <rect x="778" y="289" width="21" height="17" fill="url(#city-lights)"/><rect x="797" y="285" width="5" height="24" fill="#153d64" opacity=".28"/>
-  <rect x="820" y="194" width="36" height="112" fill="url(#city-lights)"/><rect x="854" y="190" width="5" height="119" fill="#153d64" opacity=".28"/>
-  <rect x="878" y="208" width="32" height="98" fill="url(#city-lights)"/><rect x="908" y="204" width="5" height="105" fill="#153d64" opacity=".28"/>
-  <rect x="933" y="227" width="24" height="79" fill="url(#city-lights)"/><rect x="955" y="223" width="5" height="86" fill="#153d64" opacity=".28"/>
-  <rect x="977" y="298" width="20" height="8" fill="url(#city-lights)"/><rect x="995" y="294" width="5" height="15" fill="#153d64" opacity=".28"/>
-  <path fill="#325478" d="M729 90v-5h7V55h3v30h7v5z"/>
-  <path fill="#fff" d="M739 57h14v2h12v2h12v6h-12v2h-12v2h-14z"/>
-  <path fill="#ed774c" d="M739 57h8v14h-8zM753 59h7v10h-7zM767 61h10v6h-10z"/>
-  <!-- Floating platform and collectible coins -->
-  <defs>
-    <g id="sky-brick">
-      <rect width="22" height="22" fill="#804e45"/>
-      <path fill="#eb9364" d="M2 2h8v5H2zM12 2h8v5h-8zM2 9h18v5H2zM2 16h8v4H2zM12 16h8v4h-8z"/>
-      <path fill="#ffc891" d="M2 2h8v2H2zM12 2h8v2h-8zM2 9h18v2H2z"/>
-    </g>
-    <g id="sky-coin">
-      <path fill="#ad672c" d="M4 0h8v2h2v3h2v10h-2v3h-2v2H4v-2H2v-3H0V5h2V2h2z"/>
-      <path fill="#ffbf34" d="M4 2h8v3h2v10h-2v2H4v-2H2V5h2z"/>
-      <path fill="#fff5a3" d="M4 5h2V3h4v2H6v8H4z"/>
-      <path fill="#e68a21" d="M10 6h2v8h-2z"/>
-    </g>
-  </defs>
-  <g class="sky-platform">
-  <use href="#sky-brick" x="476" y="175"/>
-  <use href="#sky-brick" x="498" y="175"/>
-  <use href="#sky-brick" x="542" y="175"/>
-  <g transform="translate(520 175)">
-    <rect width="22" height="22" fill="#a66a2c"/>
-    <rect x="2" y="2" width="18" height="18" fill="#ffb52e"/>
-    <path fill="#ffe590" d="M2 2h18v2H4v14H2z"/>
-    <path fill="#935127" d="M7 6h9v6h-3v2H9v-4h4V8H7zM9 16h4v3H9z"/>
-    <path fill="#fffbe1" d="M6 5h9v6h-3v2H8v-4h4V7H6zM8 15h4v3H8z"/>
-  </g>
-  <use href="#sky-coin" x="523" y="142"/>
-  </g>
-  <use href="#sky-coin" x="566" y="120"/>
-  <use href="#sky-coin" x="609" y="115"/>
-  <use href="#sky-coin" x="649" y="136"/>
-  <use href="#sky-coin" x="784" y="127"/>
-  <use href="#sky-coin" x="830" y="111"/>
-  <!-- Rooftop ginger cat -->
-  <g transform="translate(817 159.75) scale(2)">
-    <path fill="#344960" d="M1 0h2v1H1zM10 0h2v1H10zM1 1h3v1H1zM9 1h3v1H9zM1 2h4v1H1zM8 2h4v1H8zM1 3h2v1H1zM5 3h3v1H5zM10 3h2v1H10zM0 4h1v1H0zM12 4h1v1H12zM0 5h1v1H0zM12 5h1v1H12zM0 6h1v1H0zM12 6h1v1H12zM17 6h3v1H17zM0 7h1v1H0zM3 7h1v1H3zM8 7h1v1H8zM12 7h1v1H12zM16 7h1v1H16zM20 7h1v1H20zM0 8h1v1H0zM12 8h1v1H12zM16 8h1v1H16zM19 8h1v1H19zM1 9h1v1H1zM13 9h1v1H13zM17 9h1v1H17zM20 9h1v1H20zM1 10h2v1H1zM14 10h1v1H14zM17 10h1v1H17zM20 10h1v1H20zM1 11h1v1H1zM14 11h1v1H14zM16 11h1v1H16zM19 11h1v1H19zM1 12h1v1H1zM14 12h2v1H14zM18 12h1v1H18zM1 13h1v1H1zM4 13h1v1H4zM7 13h1v1H7zM16 13h2v1H16zM1 14h15v1H1z"/>
-    <path fill="#ffb356" d="M3 3h2v1H3zM8 3h2v1H8zM1 4h3v1H1zM5 4h1v1H5zM7 4h1v1H7zM9 4h3v1H9zM1 5h3v1H1zM5 5h1v1H5zM7 5h1v1H7zM9 5h3v1H9zM1 6h1v1H1zM10 6h2v1H10zM1 7h1v1H1zM10 7h2v1H10zM17 7h1v1H17zM19 7h1v1H19zM1 8h1v1H1zM10 8h2v1H10zM17 8h2v1H17zM10 9h3v1H10zM18 9h1v1H18zM3 10h1v1H3zM9 10h2v1H9zM12 10h2v1H12zM18 10h2v1H18zM2 11h2v1H2zM8 11h3v1H8zM13 11h1v1H13zM18 11h1v1H18zM2 12h2v1H2zM8 12h6v1H8zM16 12h2v1H16zM8 13h1v1H8zM12 13h4v1H12z"/>
-    <path fill="#dc7437" d="M4 4h1v1H4zM6 4h1v1H6zM8 4h1v1H8zM4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8zM18 7h1v1H18zM19 9h1v1H19zM11 10h1v1H11zM11 11h2v1H11zM17 11h1v1H17z"/>
-    <path fill="#fff8e8" d="M2 6h8v1H2zM2 7h1v1H2zM4 7h4v1H4zM9 7h1v1H9zM2 8h3v1H2zM6 8h4v1H6zM2 9h8v1H2zM4 10h5v1H4zM4 11h4v1H4zM4 12h4v1H4zM2 13h2v1H2zM5 13h2v1H5zM9 13h3v1H9z"/>
-    <path fill="#c86a5c" d="M5 8h1v1H5z"/>
-  </g>
-</g>
 <rect y="309" width="1000" height="31" fill="#E1EBF4"/>
 <path d="M0 309H1000" stroke="#A8BFD3" stroke-width=".8"/>
 <g class="wind-fallback" stroke="#769bb9" fill="none" stroke-width=".65" mask="url(#section-open-air)"><path d="M-100 9 H1100"/><path d="M-100 26 H1100"/><path d="M-100 43 H1100"/><path d="M-100 60 H1100"/><path d="M-100 77 H1100"/><path d="M-100 94 H1100"/><path d="M-100 111 H1100"/><path d="M-100 128 H1100"/><path d="M-100 145 H1100"/><path d="M-100 162 H1100"/><path d="M-100 179 H1100"/><path d="M-100 196 H1100"/><path d="M-100 213 H1100"/><path d="M-100 230 H1100"/><path d="M-100 247 H1100"/><path d="M-100 264 H1100"/><path d="M-100 281 H1100"/></g>
@@ -224,7 +156,7 @@
       </section>
 
       <section id="publications" aria-labelledby="publications-heading">
-        <div class="section-heading"><h2 id="publications-heading"><span class="section-index" aria-hidden="true">01</span>Selected publications</h2><a class="section-note" href="https://scholar.google.com/citations?user=XvSV9uUAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a></div>
+        <div class="section-heading"><h2 id="publications-heading">Selected publications</h2><a class="section-note" href="https://scholar.google.com/citations?user=XvSV9uUAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a></div>
         <ol class="publication-list">
           <li>
             <div class="publication-feature">
@@ -322,7 +254,7 @@
       </section>
 
       <section id="education" aria-labelledby="education-heading">
-        <div class="section-heading"><h2 id="education-heading"><span class="section-index" aria-hidden="true">02</span>Education</h2></div>
+        <div class="section-heading"><h2 id="education-heading">Education</h2></div>
         <div class="education-grid">
         <div class="education-item"><p class="education-date">2026 — Present</p><div><h3>South China University of Technology</h3><p>Ph.D. in Civil Engineering</p><p class="education-detail">Supervisor: Prof. Yi Yang</p></div></div>
         <div class="education-item"><p class="education-date">2023</p><div><h3>Changsha University of Science and Technology</h3><p>Bachelor’s degree in Civil Engineering</p></div></div>
@@ -330,7 +262,7 @@
       </section>
 
       <section id="contact" aria-labelledby="contact-heading">
-        <div class="section-heading"><h2 id="contact-heading"><span class="section-index" aria-hidden="true">03</span>Contact &amp; affiliation</h2></div>
+        <div class="section-heading"><h2 id="contact-heading">Contact &amp; affiliation</h2></div>
         <div class="contact-grid">
         <dl class="contact-details"><div><dt>Email</dt><dd><a href="mailto:202610182251@mail.scut.edu.cn">202610182251@mail.scut.edu.cn</a></dd></div><div><dt>Academic profile</dt><dd><a href="https://scholar.google.com/citations?user=XvSV9uUAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/yuexu1240-dev" target="_blank" rel="noopener noreferrer">yuexu1240-dev</a></dd></div></dl>
         <div class="contact-block"><span class="contact-label">ACADEMIC AFFILIATION</span><address>Wind Tunnel Laboratory<br>State Key Laboratory of Subtropical Building and Urban Science<br>School of Civil Engineering and Transportation<br>South China University of Technology<br>Guangzhou, Guangdong, China</address><a class="text-link university-link" href="https://www.scut.edu.cn/en/" target="_blank" rel="noopener noreferrer">University website</a></div>
