@@ -69,6 +69,7 @@
     .seg-section g:nth-child(3n+1) polygon {fill:#406b92}
     .seg-section g:nth-child(3n) polygon {fill:#749db9}
     .urban-banner .pixel-scene {shape-rendering:crispEdges}
+    @media(max-width:540px) { .sky-platform { transform:translate(422px,-24px) } }
   </style>
 </head>
 <body>
@@ -142,6 +143,38 @@
   <path fill="#325478" d="M729 90v-5h7V55h3v30h7v5z"/>
   <path fill="#fff" d="M739 57h14v2h12v2h12v6h-12v2h-12v2h-14z"/>
   <path fill="#ed774c" d="M739 57h8v14h-8zM753 59h7v10h-7zM767 61h10v6h-10z"/>
+  <!-- Floating platform and collectible coins -->
+  <defs>
+    <g id="sky-brick">
+      <rect width="22" height="22" fill="#804e45"/>
+      <path fill="#eb9364" d="M2 2h8v5H2zM12 2h8v5h-8zM2 9h18v5H2zM2 16h8v4H2zM12 16h8v4h-8z"/>
+      <path fill="#ffc891" d="M2 2h8v2H2zM12 2h8v2h-8zM2 9h18v2H2z"/>
+    </g>
+    <g id="sky-coin">
+      <path fill="#ad672c" d="M4 0h8v2h2v3h2v10h-2v3h-2v2H4v-2H2v-3H0V5h2V2h2z"/>
+      <path fill="#ffbf34" d="M4 2h8v3h2v10h-2v2H4v-2H2V5h2z"/>
+      <path fill="#fff5a3" d="M4 5h2V3h4v2H6v8H4z"/>
+      <path fill="#e68a21" d="M10 6h2v8h-2z"/>
+    </g>
+  </defs>
+  <g class="sky-platform">
+  <use href="#sky-brick" x="476" y="175"/>
+  <use href="#sky-brick" x="498" y="175"/>
+  <use href="#sky-brick" x="542" y="175"/>
+  <g transform="translate(520 175)">
+    <rect width="22" height="22" fill="#a66a2c"/>
+    <rect x="2" y="2" width="18" height="18" fill="#ffb52e"/>
+    <path fill="#ffe590" d="M2 2h18v2H4v14H2z"/>
+    <path fill="#935127" d="M7 6h9v6h-3v2H9v-4h4V8H7zM9 16h4v3H9z"/>
+    <path fill="#fffbe1" d="M6 5h9v6h-3v2H8v-4h4V7H6zM8 15h4v3H8z"/>
+  </g>
+  <use href="#sky-coin" x="523" y="142"/>
+  </g>
+  <use href="#sky-coin" x="566" y="120"/>
+  <use href="#sky-coin" x="609" y="115"/>
+  <use href="#sky-coin" x="649" y="136"/>
+  <use href="#sky-coin" x="784" y="127"/>
+  <use href="#sky-coin" x="830" y="111"/>
   <!-- Rooftop ginger cat -->
   <g transform="translate(817 159.75) scale(2)">
     <path fill="#344960" d="M1 0h2v1H1zM10 0h2v1H10zM1 1h3v1H1zM9 1h3v1H9zM1 2h4v1H1zM8 2h4v1H8zM1 3h2v1H1zM5 3h3v1H5zM10 3h2v1H10zM0 4h1v1H0zM12 4h1v1H12zM0 5h1v1H0zM12 5h1v1H12zM0 6h1v1H0zM12 6h1v1H12zM17 6h3v1H17zM0 7h1v1H0zM3 7h1v1H3zM8 7h1v1H8zM12 7h1v1H12zM16 7h1v1H16zM20 7h1v1H20zM0 8h1v1H0zM12 8h1v1H12zM16 8h1v1H16zM19 8h1v1H19zM1 9h1v1H1zM13 9h1v1H13zM17 9h1v1H17zM20 9h1v1H20zM1 10h2v1H1zM14 10h1v1H14zM17 10h1v1H17zM20 10h1v1H20zM1 11h1v1H1zM14 11h1v1H14zM16 11h1v1H16zM19 11h1v1H19zM1 12h1v1H1zM14 12h2v1H14zM18 12h1v1H18zM1 13h1v1H1zM4 13h1v1H4zM7 13h1v1H7zM16 13h2v1H16zM1 14h15v1H1z"/>
