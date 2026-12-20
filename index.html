@@ -341,13 +341,13 @@
     shift(part('cap'),0,t<.8 && t>.35 ? 1 : 0);
     show(blade,t<2.15 || t>=7.3);
     blade.setAttribute('transform','rotate('+(-22-12*ramp(t,.65,.87)+34*ramp(t,.87,1.02)-22*ramp(t,1.6,1.91))+' 21 15)');
-    show(glint,t>=1 && t<1.16);
+    show(glint,!motion.matches && t>=1 && t<1.16);
     show(ray,t>=1.04 && t<1.58);
     shift(ray,38*ramp(t,1.04,1.54),0);
     show(enemy,t<1.68 || t>=7.43);
     shift(enemy,t>=1.54 && t<1.68 ? 2 : 0,t<1.54 ? -2*Math.abs(Math.sin(t*4)) : 0);
-    enemy.style.filter = t>=1.54 && t<1.68 ? 'brightness(0) invert(1)' : '';
-    show(flash,t>=1.55 && t<1.73);
+    enemy.style.filter = !motion.matches && t>=1.54 && t<1.68 ? 'brightness(0) invert(1)' : '';
+    show(flash,!motion.matches && t>=1.55 && t<1.73);
     const burst = ramp(t,1.64,2.14);
     for(const {el,x,y} of sparks) {
       show(el,burst>0 && burst<1);
@@ -360,7 +360,7 @@
     shift(score,-29,-7*ramp(t,4.9,6.18));
   }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = !motion.matches, elapsed = 0, last = 0, frame = 0;
+  let playing = true, elapsed = 0, last = 0, frame = 0;
   function tick(now) {
     if (!last || now-last>=1000/30) {
       if(last) elapsed = (elapsed+Math.min(now-last,125))%7800;
@@ -380,7 +380,7 @@
   }
   button.addEventListener('click',()=>{playing=!playing;sync()});
   document.addEventListener('visibilitychange',sync);
-  motion.addEventListener('change',()=>{playing=!motion.matches;sync()});
+  
   draw(0);
   sync();
 })();
