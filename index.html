@@ -60,47 +60,6 @@
     }
     @media print { .urban-banner { display:none !important; } }
   </style>
-  <style id="pixel-details">
-    .portrait-card { position:relative }
-    .portrait-frame .portrait { object-position:73% 40%; transform:scale(1.12); transform-origin:73% 40% }
-    .biography h2::before, .section-heading h2::before {
-      content:""; display:inline-block; width:1em; height:1.1em;
-      background:center/contain no-repeat;
-      vertical-align:-.16em; margin-right:.32em; pointer-events:none;
-    }
-    .portrait-link {
-      position:absolute; z-index:2; top:-21px; left:-10px; width:100%; max-width:300px;
-      pointer-events:none; overflow:visible; filter:drop-shadow(0 1px 1px #15324233);
-    }
-    .portrait-link :is(.sword-light,.glint,.stride,.dash,.raised,.sweep,.blink,.dust,.twinkle,.loot-score,.loot-rupee,.foe-bit,.hit-flash) {opacity:0}
-    .portrait-play {
-      position:absolute; right:10px; bottom:10px; width:28px; height:28px; padding:0;
-      border:1px solid #d6e2ed; border-radius:50%; background:#f5f9fd; color:#36536d;
-      font: bold 12px/1 sans-serif; cursor:pointer;
-    }
-    .portrait-play:focus-visible {outline:2px solid #36628a;outline-offset:2px}
-    .portrait-card figcaption {padding-right:36px}
-    @media(max-width:760px) { .portrait-link { left:-5px; top:-16px; max-width:none } }
-    @media print { .portrait-play {display:none} }
-    .biography h2::before, .section-heading h2::before {
-      width:.85em; height:.85em; vertical-align:-.03em;
-      animation: 5s steps(6,end) infinite;
-    }
-    .biography h2::before { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%2330263b%22%20d%3D%22M2%201h4v1H2zM10%201h4v1H10zM1%202h1v1H1zM6%202h1v1H6zM9%202h1v1H9zM14%202h1v1H14zM0%203h1v1H0zM7%203h2v1H7zM15%203h1v1H15zM0%204h1v1H0zM15%204h1v1H15zM0%205h1v1H0zM15%205h1v1H15zM0%206h1v1H0zM15%206h1v1H15zM0%207h1v1H0zM15%207h1v1H15zM1%208h1v1H1zM14%208h1v1H14zM2%209h1v1H2zM13%209h1v1H13zM3%2010h1v1H3zM12%2010h1v1H12zM4%2011h1v1H4zM11%2011h1v1H11zM5%2012h1v1H5zM10%2012h1v1H10zM6%2013h1v1H6zM9%2013h1v1H9zM7%2014h2v1H7z%22%2F%3E%3Cpath%20fill%3D%22%23fff0ae%22%20d%3D%22M2%203h2v1H2zM1%204h1v1H1zM4%204h1v1H4zM1%205h1v1H1zM3%205h1v1H3zM1%206h1v1H1z%22%2F%3E%3Cpath%20fill%3D%22%23fffefa%22%20d%3D%22M2%204h2v1H2zM2%205h1v1H2z%22%2F%3E%3Cpath%20fill%3D%22%23f94251%22%20d%3D%22M2%202h4v1H2zM10%202h4v1H10zM1%203h1v1H1zM4%203h3v1H4zM9%203h6v1H9zM5%204h9v1H5zM4%205h10v1H4zM2%206h11v1H2zM1%207h11v1H1zM2%208h9v1H2zM3%209h7v1H3zM4%2010h5v1H4zM5%2011h3v1H5zM6%2012h1v1H6z%22%2F%3E%3Cpath%20fill%3D%22%23aa193c%22%20d%3D%22M14%204h1v1H14zM14%205h1v1H14zM13%206h2v1H13zM12%207h3v1H12zM11%208h3v1H11zM10%209h3v1H10zM9%2010h3v1H9zM8%2011h3v1H8zM7%2012h3v1H7zM7%2013h2v1H7z%22%2F%3E%3C%2Fsvg%3E"); animation-name:heartPulse; animation-delay:-0s }
-    #publications-heading::before { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%2330263b%22%20d%3D%22M3%200h12v1H3zM2%201h1v1H2zM15%201h1v1H15zM2%202h1v1H2zM12%202h1v1H12zM14%202h2v1H14zM2%203h1v1H2zM12%203h2v1H12zM2%204h1v1H2zM12%204h1v1H12zM2%205h1v1H2zM12%205h1v1H12zM2%206h1v1H2zM12%206h1v1H12zM2%207h1v1H2zM12%207h1v1H12zM2%208h1v1H2zM12%208h1v1H12zM2%209h1v1H2zM13%209h1v1H13zM2%2010h1v1H2zM12%2010h1v1H12zM1%2011h8v1H1zM12%2011h1v1H12zM0%2012h1v1H0zM8%2012h1v1H8zM10%2012h1v1H10zM12%2012h1v1H12zM0%2013h1v1H0zM8%2013h1v1H8zM10%2013h1v1H10zM12%2013h1v1H12zM1%2014h1v1H1zM11%2014h1v1H11zM2%2015h9v1H2z%22%2F%3E%3Cpath%20fill%3D%22%23fff0ae%22%20d%3D%22M3%201h11v1H3zM3%202h1v1H3zM3%203h8v1H3zM3%204h2v1H3zM9%204h2v1H9zM3%205h8v1H3zM3%206h1v1H3zM9%206h2v1H9zM3%207h8v1H3zM3%208h2v1H3zM7%208h2v1H7zM3%209h5v1H3zM9%209h1v1H9zM3%2010h5v1H3zM1%2012h7v1H1z%22%2F%3E%3Cpath%20fill%3D%22%23f94251%22%20d%3D%22M9%208h3v1H9zM8%209h1v1H8zM10%209h1v1H10zM12%209h1v1H12zM8%2010h3v1H8zM9%2011h2v1H9zM9%2012h1v1H9zM11%2012h1v1H11zM9%2013h1v1H9zM11%2013h1v1H11z%22%2F%3E%3Cpath%20fill%3D%22%23aa193c%22%20d%3D%22M11%209h1v1H11zM11%2010h1v1H11zM11%2011h1v1H11z%22%2F%3E%3Cpath%20fill%3D%22%23f8c667%22%20d%3D%22M4%202h8v1H4zM11%203h1v1H11zM11%204h1v1H11zM11%205h1v1H11zM11%206h1v1H11zM11%207h1v1H11zM1%2013h7v1H1zM9%2014h1v1H9z%22%2F%3E%3Cpath%20fill%3D%22%23ab5a29%22%20d%3D%22M14%201h1v1H14zM13%202h1v1H13zM5%204h4v1H5zM4%206h5v1H4zM5%208h2v1H5zM2%2014h7v1H2zM10%2014h1v1H10z%22%2F%3E%3C%2Fsvg%3E"); animation-name:scrollNod; animation-delay:-1s }
-    #education-heading::before { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%2330263b%22%20d%3D%22M6%200h4v1H6zM5%201h1v1H5zM10%201h1v1H10zM4%202h1v1H4zM11%202h1v1H11zM3%203h1v1H3zM12%203h1v1H12zM2%204h1v1H2zM13%204h1v1H13zM2%205h1v1H2zM13%205h1v1H13zM2%206h1v1H2zM13%206h1v1H13zM2%207h1v1H2zM13%207h1v1H13zM2%208h1v1H2zM13%208h1v1H13zM2%209h1v1H2zM13%209h1v1H13zM2%2010h1v1H2zM13%2010h1v1H13zM2%2011h1v1H2zM13%2011h1v1H13zM3%2012h1v1H3zM12%2012h1v1H12zM4%2013h1v1H4zM11%2013h1v1H11zM5%2014h1v1H5zM10%2014h1v1H10zM6%2015h4v1H6z%22%2F%3E%3Cpath%20fill%3D%22%23fffefa%22%20d%3D%22M6%202h2v1H6zM5%203h1v1H5zM4%204h1v1H4zM3%205h1v1H3z%22%2F%3E%3Cpath%20fill%3D%22%2390ffd5%22%20d%3D%22M6%201h4v1H6zM5%202h1v1H5zM8%202h2v1H8zM4%203h1v1H4zM10%203h1v1H10zM3%204h1v1H3zM5%204h6v1H5zM5%205h1v1H5zM3%206h1v1H3zM5%206h1v1H5zM3%207h1v1H3zM5%207h1v1H5zM3%208h1v1H3zM5%208h1v1H5zM3%209h1v1H3zM5%209h1v1H5zM3%2010h1v1H3zM5%2010h1v1H5zM3%2011h1v1H3z%22%2F%3E%3Cpath%20fill%3D%22%2318c78a%22%20d%3D%22M10%202h1v1H10zM6%203h4v1H6zM11%203h1v1H11zM11%204h1v1H11zM4%205h1v1H4zM6%205h4v1H6zM11%205h1v1H11zM4%206h1v1H4zM6%206h4v1H6zM11%206h1v1H11zM4%207h1v1H4zM6%207h4v1H6zM11%207h1v1H11zM4%208h1v1H4zM6%208h4v1H6zM11%208h1v1H11zM4%209h1v1H4zM6%209h4v1H6zM11%209h1v1H11zM4%2010h1v1H4zM6%2010h4v1H6zM11%2010h1v1H11zM4%2011h2v1H4zM10%2011h2v1H10zM4%2012h2v1H4zM10%2012h1v1H10zM5%2013h5v1H5zM6%2014h3v1H6z%22%2F%3E%3Cpath%20fill%3D%22%23007862%22%20d%3D%22M12%204h1v1H12zM10%205h1v1H10zM12%205h1v1H12zM10%206h1v1H10zM12%206h1v1H12zM10%207h1v1H10zM12%207h1v1H12zM10%208h1v1H10zM12%208h1v1H12zM10%209h1v1H10zM12%209h1v1H12zM10%2010h1v1H10zM12%2010h1v1H12zM6%2011h4v1H6zM12%2011h1v1H12zM6%2012h4v1H6zM11%2012h1v1H11zM10%2013h1v1H10zM9%2014h1v1H9z%22%2F%3E%3C%2Fsvg%3E"); animation-name:gemGleam; animation-delay:-2s }
-    #contact-heading::before { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%2330263b%22%20d%3D%22M1%201h2v1H1zM13%201h2v1H13zM0%202h1v1H0zM3%202h2v1H3zM11%202h2v1H11zM15%202h1v1H15zM0%203h1v1H0zM5%203h1v1H5zM10%203h1v1H10zM15%203h1v1H15zM1%204h1v1H1zM6%204h4v1H6zM14%204h1v1H14zM1%205h1v1H1zM4%205h1v1H4zM11%205h1v1H11zM14%205h1v1H14zM2%206h2v1H2zM12%206h2v1H12zM3%207h1v1H3zM12%207h1v1H12zM3%208h1v1H3zM12%208h1v1H12zM2%209h2v1H2zM12%209h2v1H12zM1%2010h1v1H1zM4%2010h1v1H4zM11%2010h1v1H11zM14%2010h1v1H14zM1%2011h1v1H1zM5%2011h6v1H5zM14%2011h1v1H14zM1%2012h1v1H1zM4%2012h1v1H4zM11%2012h1v1H11zM14%2012h1v1H14zM2%2013h2v1H2zM12%2013h2v1H12z%22%2F%3E%3Cpath%20fill%3D%22%23fffefa%22%20d%3D%22M1%202h2v1H1zM13%202h2v1H13zM1%203h3v1H1zM12%203h3v1H12zM2%204h3v1H2zM11%204h3v1H11zM6%206h2v1H6zM5%207h4v1H5zM5%208h4v1H5zM6%209h2v1H6zM2%2011h2v1H2zM12%2011h2v1H12zM2%2012h1v1H2zM13%2012h1v1H13z%22%2F%3E%3Cpath%20fill%3D%22%23bcdffd%22%20d%3D%22M4%203h1v1H4zM11%203h1v1H11zM5%204h1v1H5zM10%204h1v1H10zM2%205h2v1H2zM12%205h2v1H12zM2%2010h2v1H2zM12%2010h2v1H12zM4%2011h1v1H4zM11%2011h1v1H11zM3%2012h1v1H3zM12%2012h1v1H12z%22%2F%3E%3Cpath%20fill%3D%22%234485e1%22%20d%3D%22M5%205h1v1H5zM10%205h1v1H10zM4%206h1v1H4zM11%206h1v1H11zM4%209h1v1H4zM11%209h1v1H11zM5%2010h1v1H5zM10%2010h1v1H10z%22%2F%3E%3Cpath%20fill%3D%22%235be8ff%22%20d%3D%22M6%205h4v1H6zM5%206h1v1H5zM8%206h3v1H8zM4%207h1v1H4zM9%207h3v1H9zM4%208h1v1H4zM9%208h3v1H9zM5%209h1v1H5zM8%209h3v1H8zM6%2010h4v1H6z%22%2F%3E%3C%2Fsvg%3E"); animation-name:fairyFloat; animation-delay:-3s }
-    @keyframes heartPulse { 0%,12%,24%,100% {transform:scale(1)} 6%,18% {transform:scale(1.13)} }
-    @keyframes scrollNod { 0%,24%,100% {transform:none} 8% {transform:rotate(-7deg)} 16% {transform:rotate(5deg)} }
-    @keyframes gemGleam { 0%,32%,100% {transform:none;filter:none} 16% {transform:translateY(-2px);filter:brightness(1.25) drop-shadow(0 0 2px #33db9970)} }
-    @keyframes fairyFloat { 0%,100% {transform:none} 25% {transform:translate(1px,-3px) rotate(5deg);filter:drop-shadow(0 0 3px #64dcff)} 65% {transform:translate(-1px,1px) rotate(-5deg)} }
-    @media (prefers-reduced-motion:reduce) {
-      .biography h2::before, .section-heading h2::before {animation:none}
-    }
-    @media print {
-      .portrait-link, .biography h2::before, .section-heading h2::before { display:none }
-    }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -164,8 +123,6 @@
             </div>
           </div>
           <figure class="portrait-card">
-            <svg class="portrait-link" viewBox="0 0 112 26" aria-hidden="true" focusable="false" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path class="ground" fill="#26344f" d="M3 24h18v1H3zM6 25h12v1H6z"/><g class="dust"><path fill="#fffcda" d="M-2 0h4v2h-4zM-5 -2h2v2h-2zM-8 1h1v1h-1z"/></g><g class="walker"><g class="dash"><path fill="#302438" d="M2 18h18v3h-8v-1H9v2H7v1H1v-3h1zM15 20h5v2h3v3h-8z"/><path fill="#ffe6ad" d="M6 19h4v1H6zM15 19h4v2h-4z"/><path fill="#be6a34" d="M3 19h3v3H2v-1h1zM16 21h3v2h3v1h-6z"/></g><g class="stride"><path fill="#302438" d="M7 18h9v1H7zM6 19h1v1H6zM11 19h1v1H11zM15 19h1v1H15zM5 20h1v1H5zM8 20h2v1H8zM11 20h1v1H11zM15 20h1v1H15zM5 21h1v1H5zM8 21h1v1H8zM11 21h1v1H11zM15 21h1v1H15zM6 22h2v1H6zM11 22h1v1H11zM16 22h1v1H16zM11 23h1v1H11zM17 23h1v1H17zM12 24h5v1H12z"/><path fill="#fffef2" d="M7 19h2v1H7zM12 19h1v1H12zM12 20h2v1H12z"/><path fill="#a7c8d0" d="M9 19h2v1H9zM13 19h2v1H13zM14 20h1v1H14z"/><path fill="#be6a34" d="M6 20h1v1H6zM12 21h2v1H12zM13 22h3v1H13z"/><path fill="#743b2d" d="M7 20h1v1H7zM6 21h2v1H6zM14 21h1v1H14zM12 22h1v1H12zM12 23h5v1H12z"/></g><g class="boots"><path fill="#302438" d="M6 18h12v1H6zM5 19h1v1H5zM11 19h2v1H11zM18 19h1v1H18zM5 20h1v1H5zM9 20h2v1H9zM13 20h1v1H13zM17 20h2v1H17zM4 21h1v1H4zM9 21h1v1H9zM13 21h1v1H13zM18 21h1v1H18zM4 22h1v1H4zM8 22h1v1H8zM13 22h1v1H13zM19 22h1v1H19zM3 23h1v1H3zM9 23h1v1H9zM13 23h1v1H13zM20 23h1v1H20zM4 24h6v1H4zM14 24h6v1H14z"/><path fill="#fffef2" d="M6 19h4v1H6zM14 19h3v1H14z"/><path fill="#a7c8d0" d="M10 19h1v1H10zM13 19h1v1H13zM17 19h1v1H17zM6 20h3v1H6zM14 20h3v1H14z"/><path fill="#be6a34" d="M5 21h2v1H5zM14 21h2v1H14zM5 22h2v1H5zM17 22h2v1H17zM5 23h1v1H5z"/><path fill="#964325" d="M7 21h2v1H7zM17 21h1v1H17z"/><path fill="#743b2d" d="M16 21h1v1H16zM7 22h1v1H7zM14 22h3v1H14zM4 23h1v1H4zM6 23h3v1H6zM14 23h6v1H14z"/></g><g class="lunge"><g class="tunic"><path fill="#302438" d="M9 11h9v1H9zM8 12h1v1H8zM18 12h1v1H18zM7 13h1v1H7zM18 13h1v1H18zM6 14h1v1H6zM19 14h1v1H19zM6 15h1v1H6zM18 15h1v1H18zM5 16h1v1H5zM18 16h1v1H18zM5 17h1v1H5zM18 17h1v1H18zM4 18h1v1H4zM17 18h1v1H17zM4 19h1v1H4zM17 19h1v1H17zM5 20h1v1H5zM16 20h1v1H16zM6 21h10v1H6z"/><path fill="#6aba39" d="M9 12h1v1H9zM11 12h2v1H11zM9 13h3v1H9zM8 14h2v1H8zM12 14h3v1H12zM18 14h1v1H18zM7 15h1v1H7zM11 15h4v1H11zM7 16h1v1H7zM5 18h1v1H5zM7 18h1v1H7zM13 18h1v1H13zM15 18h1v1H15zM5 19h8v1H5z"/><path fill="#b6ee53" d="M10 12h1v1H10zM8 13h1v1H8zM7 14h1v1H7zM6 18h1v1H6z"/><path fill="#25834a" d="M13 12h1v1H13zM12 13h1v1H12zM17 13h1v1H17zM10 14h2v1H10zM15 14h2v1H15zM8 15h2v1H8zM15 15h1v1H15zM6 16h1v1H6zM8 18h2v1H8zM14 18h1v1H14zM16 18h1v1H16zM13 19h3v1H13z"/><path fill="#fffef2" d="M14 12h3v1H14zM14 13h1v1H14z"/><path fill="#16574a" d="M17 12h1v1H17zM13 13h1v1H13zM17 14h1v1H17zM10 15h1v1H10zM16 15h2v1H16zM6 17h1v1H6zM10 18h3v1H10zM16 19h1v1H16zM6 20h10v1H6z"/><path fill="#a7c8d0" d="M15 13h2v1H15z"/><path fill="#743b2d" d="M8 16h4v1H8zM7 17h2v1H7zM11 17h1v1H11zM15 17h1v1H15z"/><path fill="#be6a34" d="M12 16h4v1H12zM9 17h2v1H9z"/><path fill="#ffd03e" d="M16 16h2v1H16zM17 17h1v1H17z"/><path fill="#964325" d="M12 17h3v1H12z"/><path fill="#fff293" d="M16 17h1v1H16z"/></g><g class="strike"><g class="steel"><path fill="#302438" d="M23 10h2v1H23zM23 11h1v1H23zM25 11h1v1H25zM22 12h1v1H22zM25 12h16v1H25zM17 13h2v1H17zM21 13h2v1H21zM24 13h1v1H24zM41 13h2v1H41zM16 14h1v1H16zM18 14h4v1H18zM24 14h1v1H24zM43 14h1v1H43zM16 15h1v1H16zM21 15h1v1H21zM24 15h1v1H24zM41 15h2v1H41zM17 16h2v1H17zM21 16h2v1H21zM24 16h17v1H24zM22 17h1v1H22zM25 17h1v1H25zM23 18h1v1H23zM25 18h1v1H25zM23 19h2v1H23z"/><path fill="#3160ae" d="M24 11h1v1H24zM24 12h1v1H24zM23 13h1v1H23zM22 14h1v1H22zM18 15h3v1H18zM22 15h1v1H22zM23 16h1v1H23zM24 17h1v1H24zM24 18h1v1H24z"/><path fill="#57cbf5" d="M23 12h1v1H23zM25 14h17v1H25zM23 17h1v1H23z"/><path fill="#a7c8d0" d="M25 13h1v1H25zM25 15h16v1H25z"/><path fill="#fffef2" d="M26 13h15v1H26zM42 14h1v1H42z"/><path fill="#ffd03e" d="M17 14h1v1H17zM23 14h1v1H23zM23 15h1v1H23z"/><path fill="#e68a26" d="M17 15h1v1H17z"/></g></g><g class="sleeve"><path fill="#302438" d="M11 13h5v1H11zM10 14h1v1H10zM16 14h2v1H16zM21 14h3v1H21zM9 15h1v1H9zM18 15h3v1H18zM24 15h1v1H24zM9 16h1v1H9zM20 16h1v1H20zM24 16h1v1H24zM10 17h1v1H10zM14 17h1v1H14zM19 17h5v1H19zM11 18h3v1H11zM15 18h4v1H15z"/><path fill="#b6ee53" d="M11 14h1v1H11zM11 15h1v1H11z"/><path fill="#6aba39" d="M12 14h4v1H12zM10 15h1v1H10zM12 15h2v1H12zM11 16h1v1H11z"/><path fill="#25834a" d="M14 15h2v1H14zM10 16h1v1H10zM12 16h2v1H12z"/><path fill="#fffef2" d="M16 15h1v1H16zM16 16h2v1H16z"/><path fill="#a7c8d0" d="M17 15h1v1H17zM15 16h1v1H15zM15 17h3v1H15z"/><path fill="#ffe6ad" d="M21 15h2v1H21z"/><path fill="#ffcb85" d="M23 15h1v1H23zM21 16h2v1H21z"/><path fill="#16574a" d="M14 16h1v1H14zM11 17h3v1H11z"/><path fill="#be6a34" d="M18 16h1v1H18z"/><path fill="#743b2d" d="M19 16h1v1H19zM18 17h1v1H18z"/><path fill="#df8354" d="M23 16h1v1H23z"/></g><g class="raised"><path fill="#302438" d="M14 14h5v-3h2V8h5v5h-2v3h-3v2h-7z"/><path fill="#6aba39" d="M15 15h5v2h-5z"/><path fill="#fffef2" d="M20 12h3v3h-3z"/><path fill="#ffcb85" d="M22 9h3v3h-3z"/></g><g class="cap"><path fill="#302438" d="M8 0h7v1H8zM5 1h3v1H5zM15 1h2v1H15zM3 2h2v1H3zM17 2h1v1H17zM1 3h2v1H1zM17 3h2v1H17zM0 4h1v1H0zM9 4h3v1H9zM19 4h1v1H19zM-1 5h1v1H-1zM7 5h2v1H7zM20 5h1v1H20zM-2 6h1v1H-2zM5 6h2v1H5zM21 6h1v1H21zM-3 7h1v1H-3zM2 7h4v1H2zM20 7h1v1H20zM-3 8h1v1H-3zM0 8h3v1H0zM5 8h1v1H5zM20 8h1v1H20zM-3 9h1v1H-3zM-1 9h1v1H-1zM2 9h1v1H2zM6 9h1v1H6zM19 9h1v1H19zM-3 10h2v1H-3zM3 10h1v1H3zM7 10h1v1H7zM16 10h2v1H16zM19 10h1v1H19zM4 11h1v1H4zM7 11h1v1H7zM17 11h1v1H17zM19 11h1v1H19zM4 12h1v1H4zM7 12h1v1H7zM17 12h1v1H17zM20 12h1v1H20zM3 13h1v1H3zM6 13h2v1H6zM19 13h1v1H19zM3 14h3v1H3zM7 14h3v1H7zM18 14h1v1H18zM10 15h8v1H10z"/><path fill="#b6ee53" d="M8 1h6v1H8zM5 2h2v1H5zM1 4h2v1H1zM0 5h1v1H0z"/><path fill="#6aba39" d="M14 1h1v1H14zM7 2h8v1H7zM16 2h1v1H16zM3 3h4v1H3zM9 3h3v1H9zM3 4h2v1H3zM8 4h1v1H8zM1 5h2v1H1zM-1 6h2v1H-1zM-2 7h1v1H-2z"/><path fill="#25834a" d="M15 2h1v1H15zM7 3h2v1H7zM12 3h5v1H12zM5 4h3v1H5zM3 5h3v1H3zM1 6h2v1H1zM-1 7h2v1H-1zM-2 8h2v1H-2z"/><path fill="#ffd03e" d="M12 4h7v1H12zM14 5h6v1H14zM7 6h3v1H7zM16 6h2v1H16zM19 6h2v1H19zM6 7h3v1H6zM11 7h1v1H11zM13 7h2v1H13zM16 7h1v1H16zM18 7h1v1H18zM6 8h2v1H6zM10 8h2v1H10zM14 8h2v1H14zM18 8h1v1H18zM7 9h1v1H7zM9 9h2v1H9zM8 10h2v1H8zM8 11h2v1H8zM8 12h1v1H8zM4 13h1v1H4zM8 13h1v1H8z"/><path fill="#16574a" d="M6 5h1v1H6zM3 6h2v1H3zM1 7h1v1H1zM-2 9h1v1H-2z"/><path fill="#fff293" d="M9 5h5v1H9zM10 6h6v1H10zM9 7h2v1H9zM15 7h1v1H15zM8 8h2v1H8zM8 9h1v1H8z"/><path fill="#e68a26" d="M18 6h1v1H18zM12 7h1v1H12zM17 7h1v1H17zM19 7h1v1H19zM12 8h2v1H12zM19 8h1v1H19zM11 9h2v1H11zM10 10h1v1H10zM5 12h1v1H5zM9 12h1v1H9zM5 13h1v1H5z"/><path fill="#ffcb85" d="M3 8h2v1H3zM16 8h1v1H16zM5 9h1v1H5zM13 9h2v1H13zM18 9h1v1H18zM5 10h1v1H5zM11 10h2v1H11zM5 11h1v1H5zM11 11h1v1H11zM10 12h1v1H10zM10 13h1v1H10zM18 13h1v1H18zM12 14h6v1H12z"/><path fill="#df8354" d="M17 8h1v1H17zM3 9h1v1H3zM15 9h1v1H15zM4 10h1v1H4zM6 10h1v1H6zM6 11h1v1H6zM10 11h1v1H10zM9 13h1v1H9zM10 14h2v1H10z"/><path fill="#ffe6ad" d="M4 9h1v1H4zM13 10h2v1H13zM18 10h1v1H18zM12 11h2v1H12zM18 11h1v1H18zM11 12h3v1H11zM18 12h2v1H18zM11 13h4v1H11zM17 13h1v1H17z"/><path fill="#964325" d="M16 9h2v1H16zM15 13h2v1H15z"/><path fill="#fffef2" d="M15 10h1v1H15zM14 11h2v1H14zM14 12h2v1H14z"/><path fill="#3160ae" d="M16 11h1v1H16zM16 12h1v1H16z"/><path fill="#57cbf5" d="M6 12h1v1H6z"/><g class="blink"><path fill="#ffe6ad" d="M14 10h5v3h-5z"/><path fill="#302438" d="M15 12v-1h3v1z"/></g></g></g></g><g class="sweep"><path fill="#c4faff" opacity=".85" d="M34 0h3v2h2v2h2v3h2v4h1v5h-2v-5h-1V8h-2V5h-2V3h-3z"/><path fill="#fff" d="M40 1h2v2h-2zM44 6h1v3h-1z"/></g><g class="twinkle"><path fill="#fff598" stroke="#ae7220" stroke-width=".4" d="M100 0h1v2h2v1h-2v2h-1V3h-2V2h2zM114 5h1v2h2v1h-2v2h-1V8h-2V7h2z"/></g><g class="sword-light"><path fill="#fff" d="M45 11h2v1H45zM45 12h1v1H45zM45 13h1v1H45zM47 13h12v1H47zM40 14h2v1H40zM44 14h2v1H44zM47 14h14v1H47zM40 15h1v1H40zM42 15h4v1H42zM60 15h2v1H60zM40 16h1v1H40zM45 16h2v1H45zM48 16h12v1H48zM40 17h2v1H40zM45 17h1v1H45zM45 18h2v1H45z"/><path fill="#a6dcf6" d="M46 12h1v1H46zM46 13h1v1H46zM46 14h1v1H46zM41 15h1v1H41zM46 15h14v1H46zM41 16h4v1H41zM47 16h1v1H47zM46 17h1v1H46z"/></g><path class="glint" fill="#fffdf0" d="M45 9h1v3h2v1h-2v3h-1v-3h-2v-1h2zM39 18h2v2h-2zM49 17h1v1h-1z"/><g transform="translate(6 0)"><g class="portrait-foe"><path fill="#271c42" d="M93 7h2v1H93zM105 7h2v1H105zM93 8h1v1H93zM95 8h1v1H95zM104 8h1v1H104zM106 8h1v1H106zM93 9h1v1H93zM96 9h8v1H96zM106 9h1v1H106zM93 10h1v1H93zM96 10h1v1H96zM103 10h1v1H103zM106 10h1v1H106zM94 11h2v1H94zM104 11h2v1H104zM93 12h1v1H93zM106 12h1v1H106zM92 13h1v1H92zM107 13h1v1H107zM92 14h1v1H92zM96 14h2v1H96zM102 14h2v1H102zM107 14h1v1H107zM91 15h1v1H91zM95 15h1v1H95zM98 15h4v1H98zM104 15h1v1H104zM108 15h1v1H108zM91 16h1v1H91zM95 16h1v1H95zM98 16h4v1H98zM104 16h1v1H104zM108 16h1v1H108zM91 17h1v1H91zM96 17h8v1H96zM108 17h1v1H108zM91 18h1v1H91zM98 18h4v1H98zM108 18h1v1H108zM91 19h1v1H91zM97 19h1v1H97zM99 19h2v1H99zM102 19h1v1H102zM108 19h1v1H108zM92 20h1v1H92zM98 20h1v1H98zM101 20h1v1H101zM107 20h1v1H107zM91 21h1v1H91zM94 21h4v1H94zM102 21h4v1H102zM108 21h1v1H108zM91 22h1v1H91zM95 22h1v1H95zM98 22h4v1H98zM104 22h1v1H104zM108 22h1v1H108zM92 23h3v1H92zM105 23h3v1H105z"/><path fill="#9458de" d="M97 10h6v1H97zM96 11h1v1H96zM99 11h5v1H99zM94 12h1v1H94zM97 12h9v1H97zM93 13h1v1H93zM96 13h11v1H96zM93 14h3v1H93zM98 14h4v1H98zM104 14h3v1H104zM92 15h3v1H92zM105 15h2v1H105zM92 16h3v1H92zM105 16h2v1H105zM92 17h4v1H92zM104 17h3v1H104zM92 18h6v1H92zM102 18h4v1H102zM93 19h4v1H93zM103 19h2v1H103zM95 20h3v1H95zM99 20h2v1H99zM102 20h1v1H102zM92 21h1v1H92zM107 21h1v1H107z"/><path fill="#593496" d="M107 15h1v1H107zM107 16h1v1H107zM107 17h1v1H107zM106 18h2v1H106zM92 19h1v1H92zM105 19h3v1H105zM93 20h2v1H93zM103 20h4v1H103zM93 21h1v1H93zM98 21h4v1H98zM106 21h1v1H106zM92 22h3v1H92zM105 22h3v1H105z"/><path fill="#dba3ff" d="M97 11h2v1H97zM95 12h2v1H95zM94 13h2v1H94z"/><path fill="#fff9df" d="M94 9h1v1H94zM105 9h1v1H105zM96 15h2v1H96zM102 15h2v1H102zM98 19h1v1H98zM101 19h1v1H101z"/><path fill="#ffb338" d="M94 8h1v1H94zM105 8h1v1H105zM96 16h2v1H96zM102 16h2v1H102z"/><path fill="#ed8a39" d="M95 9h1v1H95zM104 9h1v1H104zM94 10h2v1H94zM104 10h2v1H104z"/></g><path class="hit-flash" fill="#fffada" stroke="#ffac36" stroke-width=".65" d="M97 2l2 9 8-5-5 7 9 2-9 2 5 7-9-5-3 6-1-7-11-1 9-4-5-8 8 6z"/><path class="foe-bit" style="--dx:-14px;--dy:-9px" fill="#ffb33e" d="M98 12h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/><path class="foe-bit" style="--dx:-7px;--dy:-13px" fill="#8748d5" d="M98 14h2v2h-2z"/><path class="foe-bit" style="--dx:4px;--dy:-12px" fill="#fff6a3" d="M98 14h2v2h-2z"/><path class="foe-bit" style="--dx:10px;--dy:-6px" fill="#ffb33e" d="M98 12h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/><path class="foe-bit" style="--dx:10px;--dy:6px" fill="#8748d5" d="M98 14h2v2h-2z"/><path class="foe-bit" style="--dx:4px;--dy:9px" fill="#fff6a3" d="M98 14h2v2h-2z"/><path class="foe-bit" style="--dx:-8px;--dy:9px" fill="#ffb33e" d="M98 12h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/><path class="foe-bit" style="--dx:-16px;--dy:4px" fill="#8748d5" d="M98 14h2v2h-2z"/><path class="foe-bit" style="--dx:-19px;--dy:-2px" fill="#fff6a3" d="M98 14h2v2h-2z"/><g class="loot-rupee"><path transform="translate(93.5 9) scale(.75)" fill="#30263b" d="M6 0h4v1H6zM5 1h1v1H5zM10 1h1v1H10zM4 2h1v1H4zM11 2h1v1H11zM3 3h1v1H3zM12 3h1v1H12zM2 4h1v1H2zM13 4h1v1H13zM2 5h1v1H2zM13 5h1v1H13zM2 6h1v1H2zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h1v1H2zM13 8h1v1H13zM2 9h1v1H2zM13 9h1v1H13zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM3 12h1v1H3zM12 12h1v1H12zM4 13h1v1H4zM11 13h1v1H11zM5 14h1v1H5zM10 14h1v1H10zM6 15h4v1H6z"/><path transform="translate(93.5 9) scale(.75)" fill="#fffefa" d="M6 2h2v1H6zM5 3h1v1H5zM4 4h1v1H4zM3 5h1v1H3z"/><path transform="translate(93.5 9) scale(.75)" fill="#90ffd5" d="M6 1h4v1H6zM5 2h1v1H5zM8 2h2v1H8zM4 3h1v1H4zM10 3h1v1H10zM3 4h1v1H3zM5 4h6v1H5zM5 5h1v1H5zM3 6h1v1H3zM5 6h1v1H5zM3 7h1v1H3zM5 7h1v1H5zM3 8h1v1H3zM5 8h1v1H5zM3 9h1v1H3zM5 9h1v1H5zM3 10h1v1H3zM5 10h1v1H5zM3 11h1v1H3z"/><path transform="translate(93.5 9) scale(.75)" fill="#18c78a" d="M10 2h1v1H10zM6 3h4v1H6zM11 3h1v1H11zM11 4h1v1H11zM4 5h1v1H4zM6 5h4v1H6zM11 5h1v1H11zM4 6h1v1H4zM6 6h4v1H6zM11 6h1v1H11zM4 7h1v1H4zM6 7h4v1H6zM11 7h1v1H11zM4 8h1v1H4zM6 8h4v1H6zM11 8h1v1H11zM4 9h1v1H4zM6 9h4v1H6zM11 9h1v1H11zM4 10h1v1H4zM6 10h4v1H6zM11 10h1v1H11zM4 11h2v1H4zM10 11h2v1H10zM4 12h2v1H4zM10 12h1v1H10zM5 13h5v1H5zM6 14h3v1H6z"/><path transform="translate(93.5 9) scale(.75)" fill="#007862" d="M12 4h1v1H12zM10 5h1v1H10zM12 5h1v1H12zM10 6h1v1H10zM12 6h1v1H12zM10 7h1v1H10zM12 7h1v1H12zM10 8h1v1H10zM12 8h1v1H12zM10 9h1v1H10zM12 9h1v1H12zM10 10h1v1H10zM12 10h1v1H12zM6 11h4v1H6zM12 11h1v1H12zM6 12h4v1H6zM11 12h1v1H11zM10 13h1v1H10zM9 14h1v1H9z"/></g><g class="loot-score"><path d="M87 5h1v1H87zM93 5h1v1H93zM98 5h3v1H98zM104 5h3v1H104zM87 6h1v1H87zM92 6h2v1H92zM97 6h1v1H97zM101 6h1v1H101zM103 6h1v1H103zM107 6h1v1H107zM85 7h5v1H85zM93 7h1v1H93zM97 7h1v1H97zM101 7h1v1H101zM103 7h1v1H103zM107 7h1v1H107zM87 8h1v1H87zM93 8h1v1H93zM97 8h1v1H97zM101 8h1v1H101zM103 8h1v1H103zM107 8h1v1H107zM87 9h1v1H87zM93 9h1v1H93zM97 9h1v1H97zM101 9h1v1H101zM103 9h1v1H103zM107 9h1v1H107zM93 10h1v1H93zM97 10h1v1H97zM101 10h1v1H101zM103 10h1v1H103zM107 10h1v1H107zM91 11h5v1H91zM98 11h3v1H98zM104 11h3v1H104z" stroke="#352036" stroke-width="1.25" fill="#352036"/><path d="M87 5h1v1H87zM93 5h1v1H93zM98 5h3v1H98zM104 5h3v1H104zM87 6h1v1H87zM92 6h2v1H92zM97 6h1v1H97zM101 6h1v1H101zM103 6h1v1H103zM107 6h1v1H107zM85 7h5v1H85zM93 7h1v1H93zM97 7h1v1H97zM101 7h1v1H101zM103 7h1v1H103zM107 7h1v1H107zM87 8h1v1H87zM93 8h1v1H93zM97 8h1v1H97zM101 8h1v1H101zM103 8h1v1H103zM107 8h1v1H107zM87 9h1v1H87zM93 9h1v1H93zM97 9h1v1H97zM101 9h1v1H101zM103 9h1v1H103zM107 9h1v1H107zM93 10h1v1H93zM97 10h1v1H97zM101 10h1v1H101zM103 10h1v1H103zM107 10h1v1H107zM91 11h5v1H91zM98 11h3v1H98zM104 11h3v1H104z" fill="#ffeb70"/></g></g></svg>
-            <button hidden class="portrait-play" type="button" aria-label="Play portrait animation"></button>
             <div class="portrait-frame"><img class="portrait" src="./assets/yue-xu-chongqing-2025.jpg" width="1659" height="1689" alt="Yue Xu presenting at the 2025 National Conference on Structural Wind Engineering in Chongqing" fetchpriority="high"></div>
             <figcaption><span>Guangzhou, China</span><span class="portrait-caption-detail">South China University of Technology</span></figcaption>
           </figure>
@@ -181,7 +138,7 @@
       </section>
 
       <section id="publications" aria-labelledby="publications-heading">
-        <div class="section-heading"><h2 id="publications-heading">Selected publications</h2><a class="section-note" href="https://scholar.google.com/citations?user=XvSV9uUAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a></div>
+        <div class="section-heading"><h2 id="publications-heading"><span class="section-index" aria-hidden="true">01</span>Selected publications</h2><a class="section-note" href="https://scholar.google.com/citations?user=XvSV9uUAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a></div>
         <ol class="publication-list">
           <li>
             <div class="publication-feature">
@@ -279,7 +236,7 @@
       </section>
 
       <section id="education" aria-labelledby="education-heading">
-        <div class="section-heading"><h2 id="education-heading">Education</h2></div>
+        <div class="section-heading"><h2 id="education-heading"><span class="section-index" aria-hidden="true">02</span>Education</h2></div>
         <div class="education-grid">
         <div class="education-item"><p class="education-date">2026 — Present</p><div><h3>South China University of Technology</h3><p>Ph.D. in Civil Engineering</p><p class="education-detail">Supervisor: Prof. Yi Yang</p></div></div>
         <div class="education-item"><p class="education-date">2023</p><div><h3>Changsha University of Science and Technology</h3><p>Bachelor’s degree in Civil Engineering</p></div></div>
@@ -287,7 +244,7 @@
       </section>
 
       <section id="contact" aria-labelledby="contact-heading">
-        <div class="section-heading"><h2 id="contact-heading">Contact &amp; affiliation</h2></div>
+        <div class="section-heading"><h2 id="contact-heading"><span class="section-index" aria-hidden="true">03</span>Contact &amp; affiliation</h2></div>
         <div class="contact-grid">
         <dl class="contact-details"><div><dt>Email</dt><dd><a href="mailto:ctxuyue@mail.scut.edu.cn">ctxuyue@mail.scut.edu.cn</a></dd></div><div><dt>Academic profile</dt><dd><a href="https://scholar.google.com/citations?user=XvSV9uUAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/yuexu1240-dev" target="_blank" rel="noopener noreferrer">yuexu1240-dev</a></dd></div></dl>
         <div class="contact-block"><span class="contact-label">ACADEMIC AFFILIATION</span><address>Wind Tunnel Laboratory<br>State Key Laboratory of Subtropical Building and Urban Science<br>School of Civil Engineering and Transportation<br>South China University of Technology<br>Guangzhou, Guangdong, China</address><a class="text-link university-link" href="https://www.scut.edu.cn/en/" target="_blank" rel="noopener noreferrer">University website</a></div>
@@ -313,111 +270,6 @@
   </dialog>
   <p id="copy-status" role="status" aria-live="polite" class="sr-only"></p>
   <script src="./script.js?v=20261212-detail"></script>
-  <script id="portrait-motion">
-(() => {
-  const scene = document.querySelector('.portrait-link');
-  const button = document.querySelector('.portrait-play');
-  const part = name => scene.querySelector('.' + name);
-  const hero = part('walker'), torso = part('lunge'), blade = part('strike');
-  const boots = part('boots'), stride = part('stride'), enemy = part('portrait-foe');
-  const ray = part('sword-light'), flash = part('hit-flash'), glint = part('glint');
-  const gem = part('loot-rupee'), score = part('loot-score');
-  const sparks = [...scene.querySelectorAll('.foe-bit')].map(el => ({
-    el, x:parseFloat(el.style.getPropertyValue('--dx')), y:parseFloat(el.style.getPropertyValue('--dy'))
-  }));
-  const shift = (el,x,y) => el.setAttribute('transform','translate('+Math.round(x)+' '+Math.round(y)+')');
-  const show = (el,on) => el.style.opacity = on ? 1 : 0;
-  const ramp = (t,start,end) => Math.min(1,Math.max(0,(t-start)/(end-start)));
-  const hat = part('cap'), arm = part('sleeve'), blink = part('blink');
-  const trail = part('sweep'), dust = part('dust'), shadow = part('ground');
-  const lifted = part('raised'), star = part('twinkle'), dash = part('dash');
-  const arc = p => 4*p*(1-p);
-  function draw(t) {
-    const p = (a,b) => ramp(t,a,b);
-    const pulse = (a,b,c,d) => p(a,b)-p(c,d);
-    const walk = p(2.3,4.1), back = p(6.2,7.85);
-    const run = (walk>0 && walk<1) || (back>0 && back<1);
-    const reverse = back>0 && back<1;
-    const x = Math.round(83*(walk-back));
-    const phase = (walk+back)*20, pose = Math.floor(phase)%4;
-    const crouch = pulse(.47,.78,.88,1.05);
-    const thrust = pulse(.88,1.06,1.32,1.75);
-    const bend = pulse(4.07,4.32,4.43,4.72);
-    const cheer = arc(p(5.04,5.55));
-    const vault = arc(p(6.72,7.19));
-    const lift = pulse(4.38,4.72,5.55,5.85);
-    const air = Math.round((motion.matches?3:6)*(cheer+vault));
-    const tuck = air>1;
-    const bob = run && pose%2===1 ? 1 : 0;
-    const facing = reverse ? ' scale(-1 1)' : '';
-    hero.setAttribute('transform','translate('+(x+(reverse?24:0))+' '+(-air)+')'+facing);
-    shift(shadow,x,0);
-    shadow.style.opacity = .24-air*.022;
-    show(stride,tuck || (run && pose%2===1));
-    show(dash,!tuck && run && pose===2);
-    show(boots,!tuck && (!run || pose===0));
-    const squash = crouch+bend+pulse(4.9,5.04,5.04,5.15)+pulse(5.53,5.59,5.59,5.76);
-    shift(torso,3*thrust-2*crouch+Number(run),2*squash-bob);
-    const tilt = Math.round(7*bend-7*lift+5*thrust+(run?bob*5:0));
-    hat.setAttribute('transform','translate(0 '+(t<.35||t>8.18?0:-1)+') rotate('+tilt+' 12 14)');
-    show(blink,(t>.31 && t<.43) || (t>5.14 && t<5.43) || (t>7.92 && t<8.06));
-    const carry = t>=4.52 && t<5.73;
-    show(arm,!carry); show(lifted,carry);
-    const swing = tuck ? -12 : run ? 29+Math.round(35*Math.sin(phase*Math.PI/2)) : Math.round(12*bend);
-    arm.setAttribute('transform','rotate('+swing+' 12 15)');
-    show(blade,t<2.1 || t>=7.88);
-    const angle = -22-27*p(.52,.87)+58*p(.87,1.06)-9*p(1.06,1.21)-22*p(1.58,1.91)+44*p(1.91,2.1)-44*p(2.1,2.28);
-    blade.setAttribute('transform','rotate('+Math.round(angle)+' 21 15)');
-    show(trail,t>.91 && t<1.15 && !motion.matches);
-    show(glint,!motion.matches && t>=1 && t<1.16);
-    show(ray,t>=1.04 && t<1.58);
-    shift(ray,3+35*p(1.04,1.54),0);
-    const puff = phase%2/2;
-    show(dust,run && !tuck && puff<.78 && !motion.matches);
-    dust.setAttribute('transform','translate('+Math.round(x+(reverse?22+5*puff:2-5*puff))+' '+Math.round(22-3*puff)+')'+facing);
-    show(enemy,t<1.68 || t>=8.02);
-    shift(enemy,t>=1.54 && t<1.68 ? 2 : 0,t<1.54 ? -3*arc((t*1.6)%1) : 0);
-    enemy.style.filter = !motion.matches && t>=1.54 && t<1.68 ? 'brightness(0) invert(1)' : '';
-    show(flash,!motion.matches && t>=1.55 && t<1.73);
-    const burst = p(1.64,2.14);
-    for(const {el,x,y} of sparks) {
-      show(el,burst>0 && burst<1);
-      if(burst>0 && burst<1) shift(el,x*burst,y*burst);
-    }
-    const drop = p(1.78,2.42), collect = p(4.32,4.76);
-    show(gem,t>=1.78 && t<4.89);
-    shift(gem,3*collect,3*drop-9*arc(drop)-2*arc(p(2.42,2.65))-13*collect);
-    show(star,t>4.68 && t<5.25 && !motion.matches);
-    shift(star,0,-4*p(4.68,5.25));
-    score.style.opacity = t<4.9 ? 0 : 1-p(5.87,6.18);
-    shift(score,-37,-7*p(4.9,6.18));
-  }
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = true, elapsed = 0, last = 0, frame = 0;
-  function tick(now) {
-    if (!last || now-last>=1000/30) {
-      if(last) elapsed = (elapsed+Math.min(now-last,125))%8500;
-      last = now;
-      draw(elapsed/1000);
-    }
-    frame = requestAnimationFrame(tick);
-  }
-  function sync() {
-    cancelAnimationFrame(frame);
-    last = 0;
-    button.hidden = false;
-    button.textContent = playing ? 'Ⅱ' : '▶';
-    button.title = playing ? 'Pause portrait animation' : 'Play portrait animation';
-    button.setAttribute('aria-label',button.title);
-    if(playing && !document.hidden) frame = requestAnimationFrame(tick);
-  }
-  button.addEventListener('click',()=>{playing=!playing;sync()});
-  document.addEventListener('visibilitychange',sync);
-  
-  draw(0);
-  sync();
-})();
-</script>
   <script id="urban-animation-control">
 (() => {
   const banner=document.querySelector('.urban-banner');
